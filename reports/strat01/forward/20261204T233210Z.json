@@ -1,0 +1,122 @@
+{
+  "any_order_broadcast": false,
+  "calls_made": 8,
+  "chain": "Base",
+  "chain_id": 8453,
+  "collected_utc": "2026-12-04T23:32:10+00:00",
+  "data": {
+    "asof_bar_signal_exists": false,
+    "block": 66183781,
+    "block_header_rpc_sha256": "6ef4e58b7bf8a2178a351510e035ae7b8607ae6fda57ef55be970bec45d47fe5",
+    "block_timestamp": 1796427131,
+    "first_seen_sample_count": 2,
+    "fixed_new_OOS_start": 1793059200,
+    "mode": "FORWARD_OBSERVATION",
+    "net_wallet_pnl_usdc": null,
+    "network_cost_source": {
+      "actual_L1_fee_usdc": null,
+      "actual_L2_fee_usdc": null,
+      "actual_failed_attempt_cost_usdc": null,
+      "actual_fee_paid_proven": false,
+      "actual_gas_used": null,
+      "actual_network_fee_usdc": null,
+      "actual_router_unsigned_transaction_bytes": null,
+      "execution_fee_or_fill_proven": false,
+      "gas_oracle": "0x420000000000000000000000000000000000000F",
+      "gas_oracle_first_seen_unix": 1796427132,
+      "gas_oracle_rpc_sha256": "32519ccaaf4676daafcf8b06dd29c9b50e32fbfa7577d541d3e485bbbceab5fa",
+      "l1_upper_bound_wei": "5831997426457",
+      "l2_basefee_per_gas_wei": "187254553",
+      "status": "HYPOTHETICAL_SIZE_ONLY_PINNED_BLOCK_COST_SOURCE",
+      "unsigned_tx_size_assumption_bytes": 300
+    },
+    "observed_at_utc": "2026-12-04T23:32:10+00:00",
+    "price_source_semantic": "SOURCE_CAPTURE_NOT_FOLLOWER_ORDER",
+    "prospective_day_count": 0,
+    "provider_candles": [
+      {
+        "approved_as_execution_price": false,
+        "asset": "WETH",
+        "bar_closed_at": 1796414400,
+        "bar_count": 1,
+        "bars": [
+          {
+            "ohlcv": {
+              "c": 1546.168900697137,
+              "h": 1565.4597868642186,
+              "l": 1528.185034494819,
+              "o": 1556.251226506269,
+              "v": 5866533.961271994
+            },
+            "source_line_sha256": "adca98a31a027e80be18b22a72ea0c27e32d84e6db2745383a4d19bf8c7a771a",
+            "ts": 1796400000
+          }
+        ],
+        "first_observed_at": 1796427131,
+        "internal_pair_id_unverified": 4564367,
+        "requested_bar_start": 1796400000,
+        "source_publication_at_original_bar_close_proven": false,
+        "source_sha256": "2a7ef0f8dde9f3b12c3eb8c305f5fd5be2438cf2597728d653d1d60d6451a919",
+        "status": "SINGLE_BAR_FIRST_SEEN_POTENTIALLY_DELAYED"
+      },
+      {
+        "approved_as_execution_price": false,
+        "asset": "cbBTC",
+        "bar_closed_at": 1796414400,
+        "bar_count": 1,
+        "bars": [
+          {
+            "ohlcv": {
+              "c": 48681.81334000396,
+              "h": 51387.90393752139,
+              "l": 48463.24824831275,
+              "o": 51106.06033815329,
+              "v": 9356696.811711019
+            },
+            "source_line_sha256": "034331a2b9fcbd08565c1468d4823d7fc6f2e301c9961e1627d2ebc36ebba325",
+            "ts": 1796400000
+          }
+        ],
+        "first_observed_at": 1796427131,
+        "internal_pair_id_unverified": 4705508,
+        "requested_bar_start": 1796400000,
+        "source_publication_at_original_bar_close_proven": false,
+        "source_sha256": "e20b18dde4d14d18a49b90762cfa09aa2acd0fe1bd01dec618a426b0e0aa8e7b",
+        "status": "SINGLE_BAR_FIRST_SEEN_POTENTIALLY_DELAYED"
+      }
+    ],
+    "quotes": [
+      {
+        "asset": "WETH",
+        "error": "BoundedError:INVALID_RPC_RESPONSE",
+        "status": "UNAVAILABLE"
+      },
+      {
+        "asset": "cbBTC",
+        "error": "BoundedError:INVALID_RPC_RESPONSE",
+        "status": "UNAVAILABLE"
+      }
+    ],
+    "realized_profit_verified": false,
+    "requested_last_closed_bar": 1796400000
+  },
+  "financial_decision": "NO-GO",
+  "genuine_prospective_paper_days_qualified": 0,
+  "live_trading": "DISABLED",
+  "mode": "forward",
+  "positive_compounding_verified": false,
+  "real_trading_enabled": false,
+  "request_budget": 8,
+  "runner_provenance": {
+    "actions_run_attempt": 1,
+    "actions_run_head_sha": "8a180d97d6a00c1c192280574936689250c96581",
+    "actions_run_id": 47447504515,
+    "actions_run_url": "https://github.com/DashSaman/Arz/actions/runs/47447504515",
+    "nominal_cron_time_is_first_seen": false,
+    "runner_reported_event_name": "schedule",
+    "schedule_event_independently_attested": false,
+    "status": "GITHUB_RUNNER_REPORTED_PENDING_INDEPENDENT_RUN_VERIFICATION"
+  },
+  "schema_version": 1,
+  "status": "SOURCE_OBSERVATION_NOT_FINANCIAL_BACKTEST"
+}
