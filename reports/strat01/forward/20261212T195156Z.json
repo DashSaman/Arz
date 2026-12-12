@@ -1,0 +1,82 @@
+{
+  "any_order_broadcast": false,
+  "calls_made": 8,
+  "chain": "Base",
+  "chain_id": 8453,
+  "collected_utc": "2026-12-12T19:51:56+00:00",
+  "data": {
+    "asof_bar_signal_exists": false,
+    "block": 69573709,
+    "block_header_rpc_sha256": "dcda9b980187bb18aa1c5a2aee3512264d1e1d0342fffd8c7c4fb4e31aca3da9",
+    "block_timestamp": 1797105117,
+    "first_seen_sample_count": 0,
+    "fixed_new_OOS_start": 1793059200,
+    "mode": "FORWARD_OBSERVATION",
+    "net_wallet_pnl_usdc": null,
+    "network_cost_source": {
+      "actual_L1_fee_usdc": null,
+      "actual_L2_fee_usdc": null,
+      "actual_failed_attempt_cost_usdc": null,
+      "actual_gas_used": null,
+      "actual_network_fee_usdc": null,
+      "actual_router_unsigned_transaction_bytes": null,
+      "execution_fee_or_fill_proven": false,
+      "gas_oracle": "0x420000000000000000000000000000000000000F",
+      "l1_upper_bound_wei": null,
+      "l2_basefee_per_gas_wei": "5000000",
+      "reason": "BoundedError:INVALID_RPC_RESPONSE",
+      "status": "UNAVAILABLE",
+      "unsigned_tx_size_assumption_bytes": 300
+    },
+    "observed_at_utc": "2026-12-12T19:51:56+00:00",
+    "price_source_semantic": "SOURCE_CAPTURE_NOT_FOLLOWER_ORDER",
+    "prospective_day_count": 0,
+    "provider_candles": [
+      {
+        "approved_as_execution_price": false,
+        "asset": "WETH",
+        "error": "BoundedError:HTTP_500",
+        "status": "UNAVAILABLE"
+      },
+      {
+        "approved_as_execution_price": false,
+        "asset": "cbBTC",
+        "error": "BoundedError:HTTP_500",
+        "status": "UNAVAILABLE"
+      }
+    ],
+    "quotes": [
+      {
+        "asset": "WETH",
+        "error": "BoundedError:INVALID_RPC_RESPONSE",
+        "status": "UNAVAILABLE"
+      },
+      {
+        "asset": "cbBTC",
+        "error": "BoundedError:INVALID_RPC_RESPONSE",
+        "status": "UNAVAILABLE"
+      }
+    ],
+    "realized_profit_verified": false,
+    "requested_last_closed_bar": 1797076800
+  },
+  "financial_decision": "NO-GO",
+  "genuine_prospective_paper_days_qualified": 0,
+  "live_trading": "DISABLED",
+  "mode": "forward",
+  "positive_compounding_verified": false,
+  "real_trading_enabled": false,
+  "request_budget": 8,
+  "runner_provenance": {
+    "actions_run_attempt": 1,
+    "actions_run_head_sha": "717709eeebf316f041d4c891f920774a3c431bb7",
+    "actions_run_id": 49018708665,
+    "actions_run_url": "https://github.com/DashSaman/Arz/actions/runs/49018708665",
+    "nominal_cron_time_is_first_seen": false,
+    "runner_reported_event_name": "schedule",
+    "schedule_event_independently_attested": false,
+    "status": "GITHUB_RUNNER_REPORTED_PENDING_INDEPENDENT_RUN_VERIFICATION"
+  },
+  "schema_version": 1,
+  "status": "SOURCE_OBSERVATION_NOT_FINANCIAL_BACKTEST"
+}
