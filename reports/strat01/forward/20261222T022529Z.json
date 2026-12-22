@@ -1,0 +1,68 @@
+{
+  "any_order_broadcast": false,
+  "calls_made": 5,
+  "chain": "Base",
+  "chain_id": 8453,
+  "collected_utc": "2026-12-22T02:25:29+00:00",
+  "data": {
+    "asof_bar_signal_exists": false,
+    "base_rpc_error": "ValueError:Not a completed Base post-cutoff head",
+    "first_seen_sample_count": 0,
+    "fixed_new_OOS_start": 1793059200,
+    "mode": "FORWARD_OBSERVATION",
+    "net_wallet_pnl_usdc": null,
+    "observed_at_utc": "2026-12-22T02:25:29+00:00",
+    "price_source_semantic": "SOURCE_CAPTURE_NOT_FOLLOWER_ORDER",
+    "prospective_day_count": 0,
+    "provider_candles": [
+      {
+        "approved_as_execution_price": false,
+        "asset": "WETH",
+        "bar_closed_at": 1797897600,
+        "bar_count": 0,
+        "bars": [],
+        "first_observed_at": 1797906329,
+        "internal_pair_id_unverified": 4564367,
+        "requested_bar_start": 1797883200,
+        "source_publication_at_original_bar_close_proven": false,
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "MISSING_CANDLE_AMBIGUOUS"
+      },
+      {
+        "approved_as_execution_price": false,
+        "asset": "cbBTC",
+        "bar_closed_at": 1797897600,
+        "bar_count": 0,
+        "bars": [],
+        "first_observed_at": 1797906329,
+        "internal_pair_id_unverified": 4705508,
+        "requested_bar_start": 1797883200,
+        "source_publication_at_original_bar_close_proven": false,
+        "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "MISSING_CANDLE_AMBIGUOUS"
+      }
+    ],
+    "quotes": [],
+    "realized_profit_verified": false,
+    "requested_last_closed_bar": 1797883200
+  },
+  "financial_decision": "NO-GO",
+  "genuine_prospective_paper_days_qualified": 0,
+  "live_trading": "DISABLED",
+  "mode": "forward",
+  "positive_compounding_verified": false,
+  "real_trading_enabled": false,
+  "request_budget": 8,
+  "runner_provenance": {
+    "actions_run_attempt": 1,
+    "actions_run_head_sha": "572414394e89ca67f564fec81dbb474adf4b3f23",
+    "actions_run_id": 50953766645,
+    "actions_run_url": "https://github.com/DashSaman/Arz/actions/runs/50953766645",
+    "nominal_cron_time_is_first_seen": false,
+    "runner_reported_event_name": "schedule",
+    "schedule_event_independently_attested": false,
+    "status": "GITHUB_RUNNER_REPORTED_PENDING_INDEPENDENT_RUN_VERIFICATION"
+  },
+  "schema_version": 1,
+  "status": "SOURCE_OBSERVATION_NOT_FINANCIAL_BACKTEST"
+}
