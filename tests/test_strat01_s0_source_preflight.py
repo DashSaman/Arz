@@ -178,7 +178,9 @@ for i in range(32):
             with patch_future(asof),self.assertRaisesRegex(ValueError,"Both"):
                 p.preflight({p.MARKET_IDS[0]:eth},asof)
         elif kind==3:
-            with self.assertRaises(ValueError):
+            # The fixture's dates eventually become historical. Model the
+            # actual-clock boundary explicitly instead of depending on today's date.
+            with patch_future(asof-1),self.assertRaisesRegex(ValueError,"Future/invalid observation cutoff"):
                 p.check_market_bars(eth,p.MARKET_IDS[0],asof=asof)
         elif kind==4:
             with patch_future(asof),self.assertRaises(ValueError):
