@@ -78,6 +78,18 @@ class ActualScheduleAuditContractTests(unittest.TestCase):
         self.assertIn("23 0,4,8,12,16,20 * * *",self.forward)
         self.assertIn("cancel-in-progress: false",self.forward)
 
+    def test_hosted_capture_triggers_share_concurrency_and_reject_stale_main(self):
+        self.assertIn("(github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'readonly-capture'",self.forward)
+        future=self.forward.split("  future_capture:",1)[1]
+        self.assertIn("&& github.ref == 'refs/heads/main'",future)
+        verify=future.index("- name: Refuse stale queued capture before market requests")
+        decide=future.index("- name: Decide current slot")
+        capture=future.index("- name: Capture one observed-at-runtime sample")
+        self.assertLess(verify,decide)
+        self.assertLess(decide,capture)
+        self.assertIn('git fetch --no-tags --depth=1 origin refs/heads/main',future[verify:decide])
+        self.assertIn('test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"',future[verify:decide])
+
     def test_scheduled_job_rejects_source_tampering_before_rpc(self):
         guard=self.forward.index("- name: Fail-closed source, in-run audit contract")
         capture=self.forward.index("- name: Capture one observed-at-runtime sample")
