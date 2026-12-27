@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "environment": "isolated selected checkout subset; no full-tree CI asserted",
+  "scope": "local focused numerical diagnostics on pinned saved ledgers only",
+  "command": "PYTHONPATH=. python3 -m unittest discover -s tests -p test_strat01_geometric_robustness.py -v",
+  "local_focused_tests_passed": 13,
+  "local_focused_failures": 0,
+  "local_exit_code": 0,
+  "second_run_byte_identical": true,
+  "files_sha256": {
+    "scripts/strat01_geometric_robustness.py": "495365ab8f3dad2b649ea20610139dbb189e15d72b36c32e9059d701d401b8c0",
+    "tests/test_strat01_geometric_robustness.py": "354bda666cdb4267e1f6c54dade348ce3ef76526f033f7e4ac54fd8b62b92251",
+    "reports/strat01/2026-12-28-independent-geometry/diagnostic.json": "530fcb888e1b344a39ce7e537a95a0884ad0161ecea14026e81e6f642f89789c"
+  },
+  "financial_decision": "NO-GO",
+  "live_trading": "DISABLED",
+  "capital_authorized_usd": 0
+}
