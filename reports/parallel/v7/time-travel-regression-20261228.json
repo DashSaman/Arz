@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "V7_CURRENT_MAIN_TIME_DEPENDENT_TEST_REGRESSION",
+  "as_of_utc": "2026-12-27T23:48:10.606Z",
+  "failed_candidate": "529ada029d353516a81f2dcbc08b7a3cf9f9d9ab",
+  "failed_workflow_runs": [
+    52190195314,
+    52190195214
+  ],
+  "full_suite": {
+    "tests": 1703,
+    "failures": 4,
+    "skipped": 4
+  },
+  "failed_tests": [
+    "test_strat01_s0_source_preflight.SyntheticFutureMarketTests.test_unqualified_or_rejected_window_003",
+    "test_strat01_s0_source_preflight.SyntheticFutureMarketTests.test_unqualified_or_rejected_window_011",
+    "test_strat01_s0_source_preflight.SyntheticFutureMarketTests.test_unqualified_or_rejected_window_019",
+    "test_strat01_s0_source_preflight.SyntheticFutureMarketTests.test_unqualified_or_rejected_window_027"
+  ],
+  "root_cause": "Real wall clock had advanced past the frozen synthetic future cutoffs, so the legitimate runtime check did not refuse historical cutoffs. The tests relied on historical execution date.",
+  "repair": "Mock _utc_now_unix to one second before the tested cutoff, and require the exact runtime future-cutoff error. Runtime implementation unchanged.",
+  "local_reproduction": {
+    "target": "tests/test_strat01_s0_source_preflight.py",
+    "frozen_fixture_source": "Exact candidate snapshots",
+    "before": {
+      "methods": 137,
+      "failures": 4
+    },
+    "after": {
+      "methods": 137,
+      "failures": 0,
+      "skips": 0
+    }
+  },
+  "financial_decision": "NO_GO",
+  "live_trading": "DISABLED",
+  "authorized_real_capital_usdc": 0,
+  "financial_proof": "NOT_ESTABLISHED",
+  "no_runtime_financial_changes": true,
+  "exact_post_repair_ci": "PENDING_WHEN_RECORDED"
+}
