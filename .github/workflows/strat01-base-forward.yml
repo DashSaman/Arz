@@ -163,6 +163,40 @@ jobs:
           print("ARZ_COMPLETE_PAIR_BAR="+str(checked["two_asset_bar_received"]))
           PY
           echo "audit=$audit" >> "$GITHUB_OUTPUT"
+      - name: Append registered source-only shadow observation (never fill)
+        if: steps.slot.outputs.capture == 'true'
+        id: shadow
+        continue-on-error: true
+        env:
+          SOURCE_FILE: ${{ steps.capture.outputs.file }}
+          AUDIT_FILE: ${{ steps.audit.outputs.audit }}
+        run: |
+          set -eu
+          python - <<'PY_SHADOW'
+          import json, os, time
+          from pathlib import Path
+          from scripts.strat01_prospective_shadow_ledger import registration, receipt, append, SAFETY
+          root=Path('reports/strat01/prospective-shadow-source-only-v1')
+          if not (root/'registration.json').is_file():
+              raise SystemExit('Registered shadow cohort missing; preserve source and require review')
+          src=Path(os.environ['SOURCE_FILE'])
+          aud=Path(os.environ['AUDIT_FILE'])
+          _,reg,_=registration(root)
+          rec=receipt(src,aud)
+          if rec['bar_close'] < reg['first_eligible_close_unix'] or rec['first_seen_unix'] < reg['registered_at_unix']:
+              result={'result':'PRE_REGISTRATION_RECEIPT_NOT_APPENDED', **SAFETY}
+          else:
+              result=append(root,src.parent,aud.parent,src.name,int(time.time()))
+          assert result['financial_decision']=='NO-GO' and result['live_trading']=='DISABLED'
+          assert result['paper_qualified_days']==0 and result['hypothetical_fills']==0
+          Path('/tmp/arz-source-only-shadow-result.json').write_text(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+'\n')
+          if result['result']=='APPENDED_PROSPECTIVE_DIAGNOSTIC_NO_FILL':
+              record=root/'events'/(str(rec['bar_start'])+'.json')
+              assert record.is_file() and not record.is_symlink()
+              with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as f:
+                  f.write('shadow_file='+str(record)+'\n')
+          print(result['result'])
+          PY_SHADOW
       - name: Commit validated source and its financial refusal audit together
         if: steps.slot.outputs.capture == 'true'
         run: |
@@ -174,9 +208,19 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$file" "$audit"
+          shadow="${{ steps.shadow.outputs.shadow_file }}"
+          if [ -n "$shadow" ]; then
+            test "${{ steps.shadow.outcome }}" = "success"
+            case "$shadow" in reports/strat01/prospective-shadow-source-only-v1/events/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].json) ;; *) exit 1 ;; esac
+            test -s "$shadow"
+            git add -- "$shadow"
+          fi
           git diff --cached --quiet && exit 1
           git commit -m "evidence: first-seen Base capture plus in-run NO-GO audit (no orders)"
           git push origin HEAD:main
+      - name: Report shadow failure after preserving independent source evidence
+        if: steps.shadow.outcome == 'failure'
+        run: exit 1
       - name: Preserve both files even when audit, push or branch permissions fail
         if: always()
         uses: actions/upload-artifact@v4
@@ -184,6 +228,7 @@ jobs:
           name: arz-prospective-capture-plus-investment-audit
           path: |
             /tmp/arz-source-slot-decision.json
+            /tmp/arz-source-only-shadow-result.json
             reports/strat01/forward/*.json
             reports/strat01/audits/*.json
           if-no-files-found: warn

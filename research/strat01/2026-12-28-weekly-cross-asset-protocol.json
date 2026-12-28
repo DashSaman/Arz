@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "protocol_id": "ARZ-WEEKLY-CROSS-ASSET-REGIME-2026-12-28-V1",
+  "status": "FROZEN_BEFORE_NEW_VARIANT_OUTCOMES_REUSED_HISTORY_ONLY",
+  "parent_main_sha": "429bb3a35756bba2351cad7a3222f56450e59b8c",
+  "prior_known_evidence": {
+    "native_original_report_sha256": "3b2ac1236a33e4fb595c044c6ac3b8c4314b4077c18c95a35974536d68363092",
+    "native_cost_aware_report_sha256": "6215f7c89284034e3d027e413ab46f3dd6904e0a4a591634af8ed8cb8960be5d",
+    "proxy_cost_aware_report_sha256": "065b9e93436513e2fea80e860638829a130de77d6370d2224f62d9323c05ebfb",
+    "known_before_freeze": "Original 24 native scenarios all negative; slower causal SMA and volatility sizing improved observed risk but 300-day native stress and base remained negative. The 62-day positives had zero closed trades. Long known CEX proxy variants exhibited positive historical return but failed cycle-count and adjusted lower-bound standards. No parameter tuning, no repetition of the same SMA family, no assumption profit must exist.",
+    "economic_hypothesis": "Cross-asset relative momentum can exploit sustained relative market strength; absolute momentum can keep capital out when prices are generally falling. Requiring strength in both correlated assets tests broad risk-on regimes rather than a single idiosyncratic rally; dividing trailing return by historical volatility and scaling entry budget tests whether measured prior risk improves defensiveness. Weekly decisions reduce frequency relative to daily/4h decisions; differences in opportunity, asset switching and realized stop timing can still increase turnover, so matched results must be reported, not assumed."
+  },
+  "input_contract": {
+    "legacy_loader_sha256": "6f690e1fd919a20841060d8fcb4c8af0a49d9702fe97a74312d1a0c8c4917b19",
+    "inputs": {
+      "NATIVE": {"dataset_class": "BASE_DEX_CANDLES_UNVERIFIED", "csv_sha256": "0d6e9aebff641b1e7cb929e35fc5903cc8b0efe55e595eaab93e680bb1cd46cf", "manifest_sha256": "72e5d09e405d396f5da1b87fdb61c99362efe09f5df8713c0a5794fcf3480dc9", "classification": "Authentic historical pool candles via authorized connector; not execution quotes, not independently reconstructed complete swaps or untouched OOS"},
+      "CEX_PROXY": {"dataset_class": "CEX_PROXY", "csv_sha256": "c7caace04fb3dcc952a53e04a4c90b10e4c9381af031ae295531c9fae46707f0", "manifest_sha256": "60253b26d69e1c61503c956337ffc9016c3fbf9ce4daffe411de9eed1e454924", "classification": "Third-party mirror labeled Binance OHLCV; BTCUSDT and ETHUSDT stand-ins; not native DEX or untouched OOS"}
+    },
+    "coverage": "Use exactly each dataset's longest contiguous synchronized 4h timestamp-only segment after 194 warmup bars; tie earliest, round start up and end down to complete UTC days. One full continuous run per model/cost/data; no overlapping resets or opportunistic subperiod selection. Reject missing warmup, alignment or gap; no interpolation.",
+    "nonoverlap_temporal_diagnostics": "From each full continuous account curve partition actual calendar days into native calendar-quarter bins and CEX calendar-year bins; partial edge bins flagged, state/equity/stop carried through boundaries, never reset. Compute return, geometric daily, daily-mark drawdown from local peak, fills/cycles/cost, held days for each bin. Product fold equity ratios equals whole equity ratio. These are descriptive chronological partitions of a reused history, not independent samples or certified holdouts."
+  },
+  "market_signals": {
+    "asset_order_tie_break": ["WETH", "cbBTC"],
+    "cadence": "UTC Monday midnight only (computed from actual calendar timestamp), no discretionary entries or signals on other days; risk monitoring every 4h open and completed close",
+    "signal": "Use 29 past completed UTC daily closes sampled 6 bars apart from the 194 completed 4h bars through decision boundary. For each asset compute 28-day log return and population standard deviation of 28 daily log returns. Strict positive absolute log return eligibility, no short or hedge. If no eligible risk-on asset target cash. Candidate rotation selects highest eligible score every Monday.",
+    "variants": {
+      "weekly_relative_absolute": {"breadth": "any", "rank": "28-day log return", "sizing": "fixed 20% of cash, capped"},
+      "weekly_breadth_absolute": {"breadth": "both must be strictly positive", "rank": "28-day log return", "sizing": "fixed 20% of cash, capped"},
+      "weekly_relative_risk_adjusted": {"breadth": "any", "rank": "28-day log return / max(0.01,population_sd_28_daily_log_returns)", "sizing": "min(0.20,0.004/max(0.01,population_sd_28_daily_log_returns)); at entry only"},
+      "weekly_breadth_risk_adjusted": {"breadth": "both must be strictly positive", "rank": "28-day log return / max(0.01,population_sd_28_daily_log_returns)", "sizing": "min(0.20,0.004/max(0.01,population_sd_28_daily_log_returns)); at entry only"}
+    }
+  },
+  "benchmark_contract": {
+    "cash_only": "100% cash throughout, zero hypothetical fills",
+    "hold_WETH_stop": "Single $20 all-in BUY after first scoring boundary with same four-hour delay and same 8% soft risk lock, no re-entry",
+    "hold_cbBTC_stop": "Same risk-matched fixed buy of cbBTC instead",
+    "hold_WETH_passive": "Same initial entry, no risk stop; unmanaged passive asset comparator, not an eligible strategy or risk approval",
+    "hold_cbBTC_passive": "Same unmanaged passive comparator for cbBTC",
+    "inference": "Benchmarks descriptive only, no candidate qualification or inferential claims. No costs duplicated: same charge whenever model executes a leg."
+  },
+  "portfolio": {
+    "initial_usd": 100,
+    "one_position_only": true,
+    "no_leverage": true,
+    "maximum_all_in_buy_usd": 20,
+    "maximum_fraction_of_available_cash": 0.20,
+    "cash_floor_usd": 10,
+    "minimum_buy_notional_usd": 5,
+    "soft_stop_drawdown": 0.08,
+    "hard_drawdown_diagnostic": 0.10,
+    "limit_note": "BUY all-in debit cap, not sale gross or guarantee of max invested marked equity. No unlimited reinvestment, no production permission."
+  },
+  "causal_execution": {
+    "signal_time": "Only completed closes at decision t, earliest BUY or SELL fill t+4h at modeled open; no current/new-bar OHLC used to rank. Price observations at open used only for valuation and risk lock.",
+    "rotation": "If current asset differs from weekly target, schedule SELL t+4h. On successful modeled sale only, schedule distinct BUY t+8h with the same frozen Monday target and fraction; risk lock can veto this BUY. No concurrent positions, no two fills on same open. If exit infeasible, no new asset buy; absent a stop, reconsider next Monday. No resizing same incumbent (entry-size only).",
+    "stop": "Monitor exit-cost-adjusted open/close marks. Permanent 8% early risk lock for candidates and matched stop-hold benchmarks, no same-boundary stop liquidation; schedule SELL next boundary, stop detected at close processed at subsequent boundary then delayed one full bar. No buys after lock, even if already queued. Stop gaps may exceed threshold; infeasible sale remains marked and retried on following boundaries.",
+    "terminal": "No fabricated terminal execution; mark remaining position net hypothetical exit cost, not a closed cycle. Preserve pending unfilled instruction disclosure."
+  },
+  "costs_per_leg_assumed": {
+    "mid": {"relative": 0.0015, "fixed_usd": 0.01},
+    "double_mid": {"relative": 0.003, "fixed_usd": 0.02},
+    "stress": {"relative": 0.003, "fixed_usd": 0.05}
+  },
+  "cost_scope": "Identical assumed positive fee scenarios as prior models, not measured execution; missing real gas, failed swaps, MEV, spread, route and size-adjusted impact. No executable +60s quote claim.",
+  "run_family_counts": {
+    "datasets": 2,
+    "candidates": 4,
+    "benchmarks": 5,
+    "costs": 3,
+    "total_continuous_model_rows": 54,
+    "candidate_rows": 24,
+    "benchmark_rows": 30
+  },
+  "inference": {
+    "candidate_only_methods": ["circular 7-day moving-block bootstrap", "circular 30-day moving-block bootstrap"],
+    "minimum_days": "four blocks each",
+    "replications_each": 20000,
+    "seed": 20261228,
+    "multiplicity": "2 datasets x 4 candidates x 3 costs x 2 block lengths = 48 candidate descriptive comparisons",
+    "adjusted_tail_alpha": 0.0010416666666666667,
+    "limitations": "Known reused data and correlation, descriptive empirical tails; temporal partitions not independent, no significance or future-profit guarantee."
+  },
+  "candidate_rejection": {
+    "closed_cycle_count_min": 100,
+    "closed_profit_factor_min": 1.5,
+    "max_observed_open_close_drawdown_max": 0.10,
+    "positive_geometric_daily": true,
+    "positive_both_bonferroni_bounds": true,
+    "all_cost_and_dataset_rule": "A full numerical research conjunction requires all numerical gates in both exact datasets under every assumed cost setting; this does not promote a candidate. Benchmarks and partitions descriptive only. No ranking/search/threshold change after results; report all rejections and the cash benchmark."
+  },
+  "accounting": "Exit-cost-adjusted whole-account open/close marks; full UTC calendar day logs including inactivity; all-in BUY debit; profit factor null if loss-free; closed-cycle PnL/cash and calendar compound identity checked; aggregate reports, no raw price/fill ledgers. Fold timing by fill boundary, not by signal. All runs start fresh at $100 only once per dataset/model/cost, partitions preserve continuous account.",
+  "decision_contract": {"financial_decision": "NO_GO", "live_trading": "DISABLED", "authorized_capital_usd": 0, "profitability_proved": false, "fresh_untouched_oos_verified": false, "verified_execution_costs": false, "independent_closed_cycles_verified": false, "qualified_prospective_days": 0}
+}

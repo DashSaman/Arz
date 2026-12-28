@@ -1,0 +1,14 @@
+{
+  "classification":"INDEPENDENT_PRIMARY_CEX_SOURCE_CROSSCHECK_OF_FROZEN_WEEKLY_HYPOTHESES_NOT_UNTOUCHED_OOS",
+  "parent_main_sha":"429bb3a35756bba2351cad7a3222f56450e59b8c",
+  "weekly_protocol_sha256":"784e17b9ef10af44c5bbaee6e8cf37f7ca783683ddfd1fbe284f3d9db47b7dcc",
+  "weekly_code_sha256":"046a964ae4a3019f2528763ff49c5df1682e6143e0c2d5685137ad2f26cdb515",
+  "source":"Coinbase Exchange spot USD BTC-USD and ETH-USD, attached provider connector, hourly granularity",
+  "requested_start":"2026-01-29T00:00:00Z",
+  "requested_end_exclusive":"2026-12-28T00:00:00Z",
+  "aggregation":"exact 4 UTC-consecutive hourly bars per 4h bucket; never interpolate, completed buckets only; USD not USDC",
+  "evaluation":"same fixed calendar window and existing weekly protocol without parameter changes; disclose overlapping calendar and indirect CEX source; compare all weekly rules and cost cases, no selecting winner",
+  "live_trading":"DISABLED",
+  "qualified_demo_days":0,
+  "no_purchase":true
+}

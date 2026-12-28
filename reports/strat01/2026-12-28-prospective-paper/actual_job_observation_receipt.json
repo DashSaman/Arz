@@ -1,0 +1,258 @@
+{
+  "classification": "DIRECT_GITHUB_JOB_METADATA_AND_LOG_MARKERS_NOT_EXECUTION",
+  "repo": "DashSaman/Arz",
+  "reviewed_commit": "429bb3a35756bba2351cad7a3222f56450e59b8c",
+  "latest_schedule_runs": [
+    {
+      "run_id": 52170995005,
+      "url": "https://github.com/DashSaman/Arz/actions/runs/52170995005",
+      "job_id": 161325843865,
+      "job_conclusion": "success",
+      "step_results": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fail-closed source, in-run audit contract and trading guards",
+          "conclusion": "success"
+        },
+        {
+          "name": "Decide current slot at actual UTC runner clock (not nominal cron)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Capture one observed-at-runtime sample",
+          "conclusion": "success"
+        },
+        {
+          "name": "Audit the captured source and fail closed BEFORE any git push",
+          "conclusion": "success"
+        },
+        {
+          "name": "Commit validated source and its financial refusal audit together",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve both files even when audit, push or branch permissions fail",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "observed_log_markers": [
+        "2026-12-27T21:02:32.4803668Z ARZ_CAPTURE_IN_RUN_AUDIT=PASS_NO_GO",
+        "2026-12-27T21:02:32.4803945Z ARZ_CAPTURE_FIRST_SEEN=2026-12-27T21:02:31+00:00",
+        "2026-12-27T21:02:32.4804210Z ARZ_COMPLETE_PAIR_BAR=False"
+      ],
+      "source_runtime_collected_utc": "2026-12-27T21:02:31+00:00",
+      "amount_of_calls_made": 8,
+      "source_candle_status_by_asset": {
+        "WETH": {
+          "status": "MISSING_CANDLE_AMBIGUOUS",
+          "bar_count": 0
+        },
+        "cbBTC": {
+          "status": "MISSING_CANDLE_AMBIGUOUS",
+          "bar_count": 0
+        }
+      },
+      "quote_status_by_asset": {
+        "WETH": {
+          "status": "UNAVAILABLE",
+          "error": "BoundedError:INVALID_RPC_RESPONSE"
+        },
+        "cbBTC": {
+          "status": "UNAVAILABLE",
+          "error": "BoundedError:INVALID_RPC_RESPONSE"
+        }
+      },
+      "broadcast": false
+    },
+    {
+      "run_id": 52169252878,
+      "url": "https://github.com/DashSaman/Arz/actions/runs/52169252878",
+      "job_id": 161320225846,
+      "job_conclusion": "success",
+      "step_results": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "name": "Fail-closed source, in-run audit contract and trading guards",
+          "conclusion": "success"
+        },
+        {
+          "name": "Decide current slot at actual UTC runner clock (not nominal cron)",
+          "conclusion": "success"
+        },
+        {
+          "name": "Capture one observed-at-runtime sample",
+          "conclusion": "success"
+        },
+        {
+          "name": "Audit the captured source and fail closed BEFORE any git push",
+          "conclusion": "success"
+        },
+        {
+          "name": "Commit validated source and its financial refusal audit together",
+          "conclusion": "success"
+        },
+        {
+          "name": "Preserve both files even when audit, push or branch permissions fail",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ],
+      "observed_log_markers": [
+        "2026-12-27T20:47:59.1117578Z ARZ_CAPTURE_IN_RUN_AUDIT=PASS_NO_GO",
+        "2026-12-27T20:47:59.1117910Z ARZ_CAPTURE_FIRST_SEEN=2026-12-27T20:47:57+00:00",
+        "2026-12-27T20:47:59.1118197Z ARZ_COMPLETE_PAIR_BAR=False"
+      ],
+      "source_runtime_collected_utc": "2026-12-27T20:47:57+00:00",
+      "amount_of_calls_made": 8,
+      "source_candle_status_by_asset": {
+        "WETH": {
+          "status": "MISSING_CANDLE_AMBIGUOUS",
+          "bar_count": 0
+        },
+        "cbBTC": {
+          "status": "MISSING_CANDLE_AMBIGUOUS",
+          "bar_count": 0
+        }
+      },
+      "quote_status_by_asset": {
+        "WETH": {
+          "status": "READ_ONLY_SNAPSHOT_NOT_ORDER",
+          "error": null
+        },
+        "cbBTC": {
+          "status": "READ_ONLY_SNAPSHOT_NOT_ORDER",
+          "error": null
+        }
+      },
+      "broadcast": false
+    }
+  ],
+  "paper_ci": {
+    "run_id": 52191637600,
+    "url": "https://github.com/DashSaman/Arz/actions/runs/52191637600",
+    "jobs": [
+      {
+        "job_id": 161392520523,
+        "name": "offline-replay",
+        "conclusion": "success",
+        "step_results": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "conclusion": "success"
+          },
+          {
+            "name": "Compile simulation-only components",
+            "conclusion": "success"
+          },
+          {
+            "name": "Test shared balance and fail-closed operations",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify canonical research control",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ],
+        "observed_log_markers": [
+          "2026-12-27T23:59:51.6621286Z Ran 6 tests in 0.003s",
+          "2026-12-27T23:59:51.6622532Z OK",
+          "2026-12-27T23:59:51.8491363Z Ran 12 tests in 0.058s",
+          "2026-12-27T23:59:51.8491796Z OK"
+        ]
+      },
+      {
+        "job_id": 161392520775,
+        "name": "isolated-container",
+        "conclusion": "success",
+        "step_results": [
+          {
+            "name": "Set up job",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "conclusion": "success"
+          },
+          {
+            "name": "Verify isolated Compose syntax with no real host",
+            "conclusion": "success"
+          },
+          {
+            "name": "Build reviewed no-credential image",
+            "conclusion": "success"
+          },
+          {
+            "name": "Generate offline inventory SBOM from the built image",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run no-network nonroot image and verify safety refusal",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success"
+          }
+        ],
+        "observed_log_markers": [
+          "2026-12-28T00:00:03.3811972Z {\"last_operation_result\": \"COLLECTOR_UNHEALTHY\", \"financial_decision\": \"NO-GO\"}",
+          "2026-12-28T00:00:04.2039810Z ISOLATED_CONTAINER_SAFE_NO_FILL:PASS"
+        ]
+      }
+    ],
+    "note": "Actual CI isolated no-network test, NOT independently hosted runtime or prospective market observation."
+  },
+  "financial_decision": "NO-GO",
+  "live_trading": "DISABLED",
+  "paper_qualified_days": 0,
+  "source_only": true
+}

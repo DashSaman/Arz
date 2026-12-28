@@ -1,0 +1,33 @@
+{
+  "actual_fills": 0,
+  "audit_sha256": "0ab1b69f56f82bc7ef4b3f6b8df0c80d33ebe1316660b57e491bc8242dbfd4f7",
+  "bar_close": 1798401600,
+  "bar_start": 1798387200,
+  "classification": "RETROSPECTIVE_SOURCE_INSPECTION_NOT_NEW_PROSPECTIVE_OBSERVATION",
+  "complete_pair": false,
+  "execution_costs_verified": false,
+  "financial_decision": "NO-GO",
+  "first_seen_unix": 1798405351,
+  "first_seen_utc": "2026-12-27T21:02:31Z",
+  "hypothetical_fills": 0,
+  "live_trading": "DISABLED",
+  "paper_qualified_days": 0,
+  "pnl_usdc": null,
+  "real_capital_authorized_usd": 0,
+  "reason": "NO_FILL_NO_COMPLETE_PAIRED_SOURCE",
+  "runner_clock_independently_attested_by_this_tool": false,
+  "runner_reported_event_name": "schedule",
+  "runner_reported_run_id": 52170995005,
+  "source_candle_status": {
+    "WETH": "MISSING_CANDLE_AMBIGUOUS",
+    "cbBTC": "MISSING_CANDLE_AMBIGUOUS"
+  },
+  "source_filename": "20261227T210231Z.json",
+  "source_original_publication_proven": false,
+  "source_quote_status": {
+    "WETH": "UNAVAILABLE",
+    "cbBTC": "UNAVAILABLE"
+  },
+  "source_sha256": "ee33619cdad9c73ec5e2a7f044d590b3efacf9756e31e04d71aed337d05c900b",
+  "timely_pair": false
+}
