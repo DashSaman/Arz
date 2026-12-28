@@ -1,0 +1,97 @@
+{
+  "asset_rows": 3996,
+  "capital_authorized_usd": 0,
+  "classification": "NATIVE_BASE_DEX_INDEXED_HISTORICAL_CANDLES_NOT_EXECUTION_PROOF",
+  "complete_synchronized_4h_pairs": 1998,
+  "cost_verified": false,
+  "csv_sha256": "0d6e9aebff641b1e7cb929e35fc5903cc8b0efe55e595eaab93e680bb1cd46cf",
+  "cutoff_utc": "2026-12-28T00:00:00Z",
+  "financial_decision": "NO-GO",
+  "first_open_utc": "2026-01-29T00:00:00Z",
+  "history_warmup_194_met": true,
+  "last_complete_end_utc": "2026-12-28T00:00:00Z",
+  "last_open_utc": "2026-12-27T20:00:00Z",
+  "live_trading": "DISABLED",
+  "longest_contiguous_pairs": 1998,
+  "markets": {
+    "WETH": {
+      "pool": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+      "token": "0x4200000000000000000000000000000000000006"
+    },
+    "cbBTC": {
+      "pool": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+      "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    }
+  },
+  "missing_grid_intervals": 0,
+  "new_paid_service_purchased": false,
+  "onchain_log_reconstruction_verified": false,
+  "profitability_proved": false,
+  "prospective_paper_days_qualified": 0,
+  "quote_token": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+  "replay_manifest_sha256": "72e5d09e405d396f5da1b87fdb61c99362efe09f5df8713c0a5794fcf3480dc9",
+  "schema_version": 1,
+  "source_pages": [
+    {
+      "asset": "WETH",
+      "metadata_sha256": "b9ddf34e17711a5ce080f039fbd24c3b3f0994e22980ea6be8328cf85c45f324",
+      "newest_utc": "2026-12-28T00:00:00Z",
+      "normalized_page_sha256": "d0a6c18279936fbec2a7d7cbd62e165980c487300967521d33cf5a9dc2e93ba6",
+      "observed_at_ms": 1798418554115,
+      "oldest_utc": "2026-07-14T12:00:00Z",
+      "page": "first",
+      "record_count": 1000,
+      "request_before_utc": "2026-12-28T00:00:00Z",
+      "source_url": "https://api.geckoterminal.com/api/v2/networks/base/pools/0xd0b53d9277642d899df5c87a3966a349a798f224/ohlcv/hour?aggregate=4&limit=1000&currency=token&before_timestamp=1798416000&token=0x4200000000000000000000000000000000000006"
+    },
+    {
+      "asset": "WETH",
+      "metadata_sha256": "ba4a8fd9a19ada464b05fceb349bb27f424992f5071c71a4dd6422d0ddc285bd",
+      "newest_utc": "2026-07-14T12:00:00Z",
+      "normalized_page_sha256": "b5822c4105a6c7022a0ca12acc72427004136f90aca659eacb8d05dfde2fe4bc",
+      "observed_at_ms": 1798418635358,
+      "oldest_utc": "2026-01-29T00:00:00Z",
+      "page": "second",
+      "record_count": 1000,
+      "request_before_utc": "2026-07-14T12:00:00Z",
+      "source_url": "https://api.geckoterminal.com/api/v2/networks/base/pools/0xd0b53d9277642d899df5c87a3966a349a798f224/ohlcv/hour?aggregate=4&limit=1000&currency=token&before_timestamp=1784030400&token=0x4200000000000000000000000000000000000006"
+    },
+    {
+      "asset": "WETH",
+      "deduplicated_exact_overlaps": 1,
+      "incomplete_or_after_cutoff_excluded": 1,
+      "unique_completed": 1998
+    },
+    {
+      "asset": "cbBTC",
+      "metadata_sha256": "af33dffdb9186daa1fa3e24b8e16d2bc7be280de72d4b80f0c43f09337679a08",
+      "newest_utc": "2026-12-28T00:00:00Z",
+      "normalized_page_sha256": "dd8ea7dc8626a317b06d8c0f127d31360dd24e2a2f096d075eb03aaf917dd174",
+      "observed_at_ms": 1798418554358,
+      "oldest_utc": "2026-07-14T12:00:00Z",
+      "page": "first",
+      "record_count": 1000,
+      "request_before_utc": "2026-12-28T00:00:00Z",
+      "source_url": "https://api.geckoterminal.com/api/v2/networks/base/pools/0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef/ohlcv/hour?aggregate=4&limit=1000&currency=token&before_timestamp=1798416000&token=0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    {
+      "asset": "cbBTC",
+      "metadata_sha256": "5a22a5da05ce0e3a8adca930ce3baf37a5627a62d25c64b390b2dd74f58acf81",
+      "newest_utc": "2026-07-14T12:00:00Z",
+      "normalized_page_sha256": "0f3a3010a743bd0838a4017111e45e348815b877494c25856d747ea8593ca9e6",
+      "observed_at_ms": 1798418635378,
+      "oldest_utc": "2026-01-29T00:00:00Z",
+      "page": "second",
+      "record_count": 1000,
+      "request_before_utc": "2026-07-14T12:00:00Z",
+      "source_url": "https://api.geckoterminal.com/api/v2/networks/base/pools/0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef/ohlcv/hour?aggregate=4&limit=1000&currency=token&before_timestamp=1784030400&token=0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+    },
+    {
+      "asset": "cbBTC",
+      "deduplicated_exact_overlaps": 1,
+      "incomplete_or_after_cutoff_excluded": 1,
+      "unique_completed": 1998
+    }
+  ],
+  "upstream_raw_http_bytes_verified": false
+}

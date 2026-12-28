@@ -1,0 +1,36 @@
+{
+  "actual_fee_or_execution_verified_by_parser": false,
+  "actual_full_onchain_swap_export_obtained": false,
+  "actual_provider_candle_inputs_reassembled": true,
+  "authorized_capital_usd": 0,
+  "classification": "INDEPENDENT_PROVIDER_COMPARISON_AND_OFFLINE_SWAP_PARSER_REGRESSION",
+  "commands": [
+    "python -m unittest discover -s tests -p 'test_strat01_*.py' (from staged repository root)",
+    "repeat pinned private cross-provider comparison and binary cmp output"
+  ],
+  "files": {
+    "docs/en/strat01_native_data_crosscheck_20261228.md": "39917c3b1524ba8a77f4882e88e3229896673735bed62c30a197b98a5be4f06f",
+    "docs/fa/strat01_native_data_crosscheck_20261228.md": "f497aa875f728fabead055f96de8c13b013836b2b7f42e76e1c08c1a10240578",
+    "reports/native_provider_crosscheck.json": "cc4b4c9c37f166e4fc03820f8083aad53bd833144845d580179c67e3938c1060",
+    "scripts/strat01_base_swap_reconstruction.py": "c6dd33f365c67f6395fbf38b73ff278a59e386fd5f9a301f108aec42935ed2c0",
+    "scripts/strat01_native_provider_crosscheck.py": "b7ee9ed2959904491ef5143266543256a61bba164e99ab027ebd26e800cb81a2",
+    "tests/test_strat01_base_swap_reconstruction.py": "3ec7c4f557d4c31da8ffac09714b5b93d572b722dce57959a20746138b6bd621",
+    "tests/test_strat01_native_provider_crosscheck.py": "d66e75bb1b0ec348c4b1756a1a53b1431cee9619a4c749cbf90fd8597623d6cd"
+  },
+  "financial_decision": "NO-GO",
+  "live_trading": "DISABLED",
+  "provider_comparator_report_repeated_byte_identical": true,
+  "review_date_utc": "2026-12-28",
+  "schema_version": 1,
+  "source_provider_completeness_crypto_verified": false,
+  "test_result": {
+    "count": 24,
+    "crosscheck_synthetic_methods": 9,
+    "elapsed_s": 0.133,
+    "errors": 0,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 24,
+    "reconstructor_synthetic_methods": 15
+  }
+}

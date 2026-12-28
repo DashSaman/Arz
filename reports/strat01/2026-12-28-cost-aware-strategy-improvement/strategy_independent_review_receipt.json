@@ -1,0 +1,47 @@
+{
+  "authorized_capital_usd": 0,
+  "classification": "INDEPENDENT_FROZEN_CODE_STATIC_TRACE_AND_SYNTHETIC_REGRESSION_ONLY",
+  "command": "python -m unittest discover -s tests -p 'test_strat01_cost_aware*.py' from isolated staged repo root, with the exact legacy module and protocol",
+  "financial_decision": "NO-GO",
+  "fresh_untouched_oos_verified": false,
+  "limitations": [
+    "Static inspection and engineered regression paths are not formal proof of every program behavior or historical executable fills.",
+    "No untouched out-of-sample, independent cycles, exact DEX follower execution or complete costs proven. Inputs remain research classifications from frozen source manifests.",
+    "The strategy uses open and close marks only; intrabar high-low tails, first-trade candle openings, fill delays, liquidity, slippage and costs remain unverified. A gap may cross 10% drawdown before exit.",
+    "Terminal marked proceeds subtract assumed exit fee and floor at zero, not actual sale; an infeasible exit can remain open.",
+    "360 Bonferroni multiplier is within each fixed report across block lengths, cost settings, strategies and windows, not a simultaneous significance claim over prior experiments, proxy and native datasets. Nonstationarity, overlapping windows, retrospective rule design and limited tail resolution remain.",
+    "No strategy parameters, source data or original regression tests modified. No trading or funds authorized."
+  ],
+  "live_trading": "DISABLED",
+  "manual_code_trace_checks": {
+    "cash_and_cost": "one all-in entry debit, fee included once, cash reserve and cap; sale gross minus fee, cycle basis subtraction; terminal and day marks hypothetical exit costs not added to realized paid-cost counter; independent per-leg reconciliation of every modeled daily mark",
+    "coverage_and_stats": "strict loader hashes and timestamp-only longest-window selection; no missing candle interpolation; each window separate reset; adjusted 360 family comparisons per dataset report, not joint correction across all research",
+    "fill_timing": "only pending instruction exactly one full 4h step after decision; no same-open roundtrip; no fictitious terminal trade",
+    "risk_stop": "open gap can permanently lock buys and schedule sale, never retroactive same-open newly-triggered sale; previous close observation processed before next decision; sale executes only subsequent boundary",
+    "signal_input": "history initialized from 194 previous completed bars; decision before current close is appended; signal target and volatility sizing use only prior completed history"
+  },
+  "no_observed_failure_in_reviewed_timing_cash_stop_invariants": true,
+  "profitability_proved": false,
+  "qualified_prospective_days": 0,
+  "review_date_utc": "2026-12-28",
+  "reviewed_exact_files_sha256": {
+    "2026-12-28-cost-aware-strategy-improvement-protocol.json": "0c7cd222eaadfca23af150775e16527a98877798787283b74040d2fcc92c8f34",
+    "strat01_cost_aware_improvement.py": "18760790019d4e1dbaf68ddc135807482c3c577ca3a3e6055b6675a114443804",
+    "strat01_historical_compounding.py": "6f690e1fd919a20841060d8fcb4c8af0a49d9702fe97a74312d1a0c8c4917b19",
+    "test_strat01_cost_aware_improvement.py": "f9334a93e068cb3d8c3b10fada8f8e8301ec4cae34c46ca456e2c34bc9af568a",
+    "test_strat01_cost_aware_independent_review.py": "0d61358b1d7b6516d307ce3d6127ea0f5eb29d47f66f262d34edf41f988d6b66"
+  },
+  "schema_version": 1,
+  "test_result": {
+    "all_12_strategy_cost_ledger_and_future_mutation_cases_passed": true,
+    "all_4_soft_stop_and_terminal_case_variants_passed": true,
+    "count": 17,
+    "errors": 0,
+    "exit_code": 0,
+    "failed": 0,
+    "independent_review_methods": 3,
+    "original_frozen_test_methods": 14,
+    "passed": 17
+  },
+  "verified_execution_costs": false
+}

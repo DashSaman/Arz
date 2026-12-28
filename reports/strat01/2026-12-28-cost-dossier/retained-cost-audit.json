@@ -1,0 +1,106 @@
+{
+  "actual_total_execution_cost_usdc": null,
+  "classification": "GIT_PINNED_RETAINED_READ_ONLY_COHORT_AUDIT_NOT_EXECUTION_PROOF",
+  "complete_executable_costs_verified": false,
+  "counts": {
+    "all_quote_records": 538,
+    "delay_flag_true_records": 0,
+    "files_with_quote_records": 269,
+    "hypothetical_oracle_records": 260,
+    "matched_capture_files": 275,
+    "missing_oracle_records": 6,
+    "nonnull_actual_network_fee_records": 0,
+    "records_with_nonnull_actual_L1_usd": 0,
+    "records_with_nonnull_actual_L2_usd": 0,
+    "records_with_nonnull_failed_attempt_cost_usdc": 0,
+    "records_with_nonnull_quote_to_inclusion_slippage_usdc": 0,
+    "records_with_nonnull_realized_pnl_usdc": 0,
+    "records_with_nonnull_signal_observed_time": 0,
+    "unavailable_oracle_records": 9
+  },
+  "financial_decision": "NO-GO",
+  "gas_scenario_partial": {
+    "classification": "OBSERVED_BASE_FEE_AND_L1_SIZE_SCENARIO_WITH_HYPOTHETICAL_L2_GAS_NOT_PAID",
+    "same_block_weth_buy_proxy_blocks": 251,
+    "scenarios": [
+      {
+        "assumed_l2_gas_units": 100000,
+        "assumed_unsigned_tx_bytes": 300,
+        "maximum_usdc_atomic_ceiling": 94394,
+        "median_usdc_atomic_ceiling": 866,
+        "minimum_usdc_atomic_ceiling": 680,
+        "observed_blocks": 251
+      },
+      {
+        "assumed_l2_gas_units": 200000,
+        "assumed_unsigned_tx_bytes": 300,
+        "maximum_usdc_atomic_ceiling": 178966,
+        "median_usdc_atomic_ceiling": 1727,
+        "minimum_usdc_atomic_ceiling": 1353,
+        "observed_blocks": 251
+      },
+      {
+        "assumed_l2_gas_units": 350000,
+        "assumed_unsigned_tx_bytes": 300,
+        "maximum_usdc_atomic_ceiling": 305825,
+        "median_usdc_atomic_ceiling": 3017,
+        "minimum_usdc_atomic_ceiling": 2335,
+        "observed_blocks": 251
+      }
+    ],
+    "unique_gas_oracle_blocks": 260,
+    "unknown": [
+      "actual_router_gas_used",
+      "actual_tx_size",
+      "l2_priority_fee",
+      "operator_fee",
+      "actual_L1_paid",
+      "real_ETH_USDC_conversion",
+      "approval",
+      "failure",
+      "slippage",
+      "MEV",
+      "operations"
+    ],
+    "warning": "Uses biased same-block 20-USDC WETH quote-implied conversion and assumes transaction bytes/gas units. The values omit unknowns; they are neither actual total nor safe upper/lower bounds and cannot calibrate or approve investment."
+  },
+  "historical_same_block_probe": {
+    "block": 53047410,
+    "limitation": "Same-block read-only Quoter reverse; no +60s causal signal or paid network cost; not a fill.",
+    "rows": [
+      {
+        "asset": "WETH",
+        "buy_usdc_atomic": 20000000,
+        "quote_gap_usdc_atomic_ex_network": 20015,
+        "reverse_usdc_atomic": 19979985
+      },
+      {
+        "asset": "cbBTC",
+        "buy_usdc_atomic": 20000000,
+        "quote_gap_usdc_atomic_ex_network": 20629,
+        "reverse_usdc_atomic": 19979371
+      }
+    ],
+    "run_url": "https://github.com/DashSaman/Arz/actions/runs/40142483424",
+    "source_commit": "3c18794231354b5e1ce2a92fedf88ba7067b301b",
+    "source_git_blob_sha1": "7319cd3c3436df496bfd41684207427422795610",
+    "source_main_merged": false,
+    "source_pr": 28,
+    "source_sha256": "64f7e6baae304b1d79b04d66fca253ead186bf94e28f4f7918a41dcc17690dae"
+  },
+  "live_trading": "DISABLED",
+  "manifest_sha256": "963c75c28d2d13ce82bc1ec7d6fada3ab9a4dd90dd482521e57dbe47a86ad7c9",
+  "new_market_requests": 0,
+  "paid_execution_fee_observations": 0,
+  "pinned_main": "9843ccd2eb640a4c81c88b97903afe43bedc6c3c",
+  "qualified_signal_plus60_buy_sell_pairs": 0,
+  "real_capital_authorized_usdc": 0,
+  "same_block_read_only_buy_snapshot_counts": {
+    "WETH": 251,
+    "cbBTC": 259
+  },
+  "unavailable_quote_record_counts": {
+    "WETH": 18,
+    "cbBTC": 10
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "protocol_id": "ARZ-COST-AWARE-STRATEGY-IMPROVEMENT-2026-12-28-V1",
+  "status": "FROZEN_BEFORE_NEW_VARIANT_OUTCOMES_REUSED_HISTORY_DIAGNOSTIC_ONLY",
+  "parent_main_sha": "9843ccd2eb640a4c81c88b97903afe43bedc6c3c",
+  "prior_evidence_and_reason": {
+    "previous_replay": "reports/strat01/2026-12-28-historical-compound/cex_summary.json",
+    "previous_full_attempt_report_sha256": "486880d0e02acd40e1d7bb69eaffe6689dc736c118b18e237108bfb50dc56399",
+    "observations_known_before_protocol": "Prior fixed four-hour proxy replay: 84 completed, 96 coverage skips, 34 positive, zero positive adjusted lower bounds, zero full numerical conjunctions. Trend strongest raw long-span observation but lost the 2022 fold and exceeded 10% drawdown; rotation cost-fragile; mean reversion stress negative. No native verified fills/costs, no untouched OOS.",
+    "design_rationale": "Conservative comparative design, no optimization: slower daily entry and exit decisions reduce transaction churn; a 1% positive spread hysteresis avoids tiny flips; lagged vol-based entry budget shrinks exposure on high-volatility assets; a 20-day momentum confirmation is a separate fixed hypothesis. Matched fast trend control, common smaller cap, explicit fill delay and early-risk stop isolate new rules rather than comparing unlike runs. Cash benchmark. Numeric choices are round research hypotheses fixed now, not estimates of optimal performance."
+  },
+  "asset_order_tie_break": ["WETH", "cbBTC"],
+  "timeframe_hours": 4,
+  "warmup_bars": 194,
+  "source": {
+    "dataset_class_expected": "CEX_PROXY",
+    "raw_normalized_csv_sha256": "c7caace04fb3dcc952a53e04a4c90b10e4c9381af031ae295531c9fae46707f0",
+    "loader": "scripts/strat01_historical_compounding.py, reuse exact validation and coverage rules",
+    "source_scope": "Third-party mirror labeled Binance OHLCV; BTCUSDT and ETHUSDT proxy not Base DEX execution. Prior-known dataset only. No raw-data redistribution or claim of untouched holdout."
+  },
+  "fixed_strategies": {
+    "fast_control_12_48": {
+      "decision_cadence": "all 4h UTC boundaries",
+      "score": "mean(last 12 completed closes)/mean(last 48 completed closes)-1",
+      "entry_rule": "score > 0",
+      "hold_rule": "score > 0",
+      "sizing": "fixed 20% of available cash, capped"
+    },
+    "slow_daily_hysteresis": {
+      "decision_cadence": "UTC midnight only",
+      "score": "mean(last 30 completed closes)/mean(last 120 completed closes)-1",
+      "entry_rule": "score > 0.01",
+      "hold_rule": "score > 0",
+      "sizing": "fixed 20% of available cash, capped"
+    },
+    "slow_daily_vol": {
+      "decision_cadence": "UTC midnight only",
+      "score": "mean(last 30 completed closes)/mean(last 120 completed closes)-1",
+      "entry_rule": "score > 0.01",
+      "hold_rule": "score > 0",
+      "sizing": "min(0.20, 0.004 / max(0.01, population_sd(last 30 daily log returns))); sample 31 completed UTC daily closes, ending prior to decision fill; entry only, no rebalance"
+    },
+    "slow_dual_daily_vol": {
+      "decision_cadence": "UTC midnight only",
+      "score": "mean(last 30 completed closes)/mean(last 120 completed closes)-1",
+      "extra": "completed-bar close ratio c[-1]/c[-121]-1 (20-day return)",
+      "entry_rule": "score > 0.01 and 20-day return > 0.02",
+      "hold_rule": "score > 0 and 20-day return > 0",
+      "sizing": "same as slow_daily_vol"
+    }
+  },
+  "selection": "one position, cash if no eligible entry; when flat choose largest score among eligible entrants (earlier configured asset on ties); hold incumbent while eligible even if another asset ranks higher, otherwise sell only, then reconsider entry on next scheduled decision; no same-open sell and buy.",
+  "causal_execution": {
+    "decision": "At boundary t use only closed history through the bar ending at t; no future bar or current opening price in alpha score. A signal places a single model instruction due at t+4h.",
+    "fill": "Fill on next 4h bar open (explicit extra boundary delay). Model, not verified +60-second DEX quote; gap can breach stop. No fill at signal close, no same-open switching sales and buys, no fictitious terminal trade.",
+    "risk_veto": "Mark observed opens and completed closes exit-cost-adjusted. A permanent 8% soft drawdown lock prevents all future buys and schedules liquidation for next boundary (risk observations at close are processed at next boundary, then lagged liquidation). A buy scheduled earlier can be vetoed by the risk lock; no same-boundary liquidation newly triggered. Hard 10% risk threshold for diagnostics unchanged."
+  },
+  "capital": {
+    "initial_account_usd": 100,
+    "maximum_buy_fraction_of_cash": 0.20,
+    "max_all_in_buy_debit_usd": 20,
+    "cash_reserve_usd": 10,
+    "minimum_buy_notional_usd": 5,
+    "no_leverage": true,
+    "no_auto_funding": true,
+    "soft_stop_drawdown": 0.08,
+    "hard_drawdown_diagnostic": 0.10,
+    "note": "The $20 cap applies to all-in BUY debit; appreciated gross sale may exceed $20. The fixed cap can limit incremental redeployment; compound account return is measured, not assumed unrestricted."
+  },
+  "assumed_costs_per_leg": {
+    "mid": {"relative": 0.0015, "fixed_usd": 0.01},
+    "double_mid": {"relative": 0.003, "fixed_usd": 0.02},
+    "stress": {"relative": 0.003, "fixed_usd": 0.05}
+  },
+  "cost_scope": "Same assumed positive per-leg proxy costs as prior test for matched comparability; not measured execution, missing real gas, failed transactions, MEV, spread, route, or price impact. Require causal verified actual cost evidence separately.",
+  "windows": {
+    "family": "Exactly all 15 prior fixed historical windows from 2026-12-28-historical-compounding-protocol.json, including timestamp-only longest contiguous rule",
+    "coverage": "194 contiguous paired warmup bars plus every scoring bar; missing data explicitly SKIPPED, no interpolation or narrowing. All windows reset to 100. Annual folds are retrospective chronological diagnostics, not independent samples or walk-forward training folds."
+  },
+  "accounting": "Exit-cost-adjusted whole-account open/close marks; full UTC calendar day logs including inactivity; notional buy costs included in all-in debit; open ending exposure marked but not counted as realized closed cycle; exact cash and cycle conservation; total and geometric daily net return; closed-position profit factor null if loss-free; measured turnover and cost drag; no raw fills published.",
+  "statistical_inference": {
+    "methods": ["circular 7-day moving-block bootstrap", "circular 30-day moving-block bootstrap"],
+    "minimum_days": "four blocks for each method",
+    "reps_each": 20000,
+    "seed": 20261228,
+    "multiplicity": "15 windows × 4 strategies × 3 cost settings × 2 block lengths = 360 predeclared descriptive comparisons including skips",
+    "adjusted_tail_alpha": 0.0001388888888888889,
+    "limitations": "Conservative empirical tail resolution; nonstationarity, overlapping windows and dependence remain; not an untouched holdout or proof of prospective significance."
+  },
+  "numeric_diagnostics": {
+    "closed_cycle_count_at_least": 100,
+    "closed_cycle_pf_at_least": 1.5,
+    "observed_open_close_max_drawdown_at_most": 0.10,
+    "positive_geometric_daily": true,
+    "positive_both_bonferroni_adjusted_lower_bounds": true,
+    "comparison_report": "Report matched control turnover, costs, geometric return and drawdown deltas for each available window/cost. Report all candidates, no selection. Separate year 2021–2025 sign consistency and mid/stress conjunction; no claim of independence."
+  },
+  "decision_contract": {
+    "financial_decision": "NO_GO",
+    "live_trading": "DISABLED",
+    "real_capital_authorized_usd": 0,
+    "profitability_proved": false,
+    "fresh_untouched_oos_verified": false,
+    "verified_source_execution_costs": false,
+    "independent_closed_cycles_verified": false,
+    "qualified_prospective_days": 0
+  }
+}

@@ -1,0 +1,709 @@
+{
+  "schema_version": 1,
+  "classification": "NATIVE_HISTORICAL_POOL_CANDLE_REPLAY_AND_SEPARATE_CEX_PROXY_DIAGNOSTIC_NOT_PROFITABILITY_PROOF",
+  "parent_main_sha": "9843ccd2eb640a4c81c88b97903afe43bedc6c3c",
+  "frozen_protocol_sha256": "0c7cd222eaadfca23af150775e16527a98877798787283b74040d2fcc92c8f34",
+  "frozen_native_receipt_sha256": "86dc6592f4e383a25259ad1dc118768600afa8ed5d69c5db8ffbb431f3d3ea87",
+  "implementation_sha256": "18760790019d4e1dbaf68ddc135807482c3c577ca3a3e6055b6675a114443804",
+  "tests": {
+    "classification": "SYNTHETIC_SOFTWARE_REGRESSION_ONLY",
+    "passed": 14,
+    "failed": 0,
+    "test_sha256": "f9334a93e068cb3d8c3b10fada8f8e8301ec4cae34c46ca456e2c34bc9af568a",
+    "local_command": "PYTHONPATH=historical_compound_release:strategy-improvement-local python -m unittest discover -s strategy-improvement-local/tests -p test_*.py -v",
+    "independence_note": "14 local synthetic tests; do not describe as GitHub CI before that occurs."
+  },
+  "native_pair_coverage": {
+    "completed_synchronized_pairs": 1998,
+    "bar_open_first_utc": "2026-01-29T00:00:00Z",
+    "last_complete_end_utc": "2026-12-28T00:00:00Z",
+    "warmup_bars": 194,
+    "longest_scored_days": 300,
+    "longest_scored_start_utc": "2026-03-03T00:00:00Z",
+    "recent_scored_days": 62,
+    "recent_scored_start_utc": "2026-10-27T00:00:00Z",
+    "csv_sha256": "0d6e9aebff641b1e7cb929e35fc5903cc8b0efe55e595eaab93e680bb1cd46cf",
+    "manifest_sha256": "72e5d09e405d396f5da1b87fdb61c99362efe09f5df8713c0a5794fcf3480dc9"
+  },
+  "reports": {
+    "native_original": {
+      "file": "native_original_attempts.json",
+      "sha256": "3b2ac1236a33e4fb595c044c6ac3b8c4314b4077c18c95a35974536d68363092",
+      "byte_identical_reexecution": true,
+      "exit_code_first": 0,
+      "exit_code_repeat": 0,
+      "expected_attempts": 180,
+      "completed": 24,
+      "skips": 156,
+      "positive": 0,
+      "negative": 24,
+      "zero": 0,
+      "all_numeric_gates_pass": 0,
+      "positive_adjusted_7day": 0,
+      "positive_adjusted_30day": 0,
+      "numeric_diagnostic_counts": {
+        "closed_cycle_count_at_least_100_not_independence": 0,
+        "closed_cycle_profit_factor_at_least_1_5": 0,
+        "max_observed_drawdown_at_most_10pct": 11,
+        "positive_geometric_daily": 0,
+        "positive_bonferroni_lower_descriptive": 0
+      },
+      "positive_with_no_closed_cycles": 0,
+      "actual_bootstrap_replicates_per_run": 480000,
+      "stress_rows": [
+        {
+          "window": "RECENT_AFTER_OCT26",
+          "strategy": "trend_12_48",
+          "days": 62,
+          "total_account_net_return": -0.06172191392708115,
+          "geometric_daily_net_return": -0.0010270352521831868,
+          "max_observed_open_close_drawdown": 0.08105750977897197,
+          "closed_position_cycles": 6,
+          "closed_cycle_profit_factor": 0.0,
+          "modeled_paid_costs_usd": 1.567990099487297,
+          "ending_open_asset": "WETH",
+          "geometric_daily_bootstrap_lower_bonferroni_descriptive": -0.0029394087257596678
+        },
+        {
+          "window": "RECENT_AFTER_OCT26",
+          "strategy": "momentum_12_2pct",
+          "days": 62,
+          "total_account_net_return": -0.059744434982464734,
+          "geometric_daily_net_return": -0.0009931123918601502,
+          "max_observed_open_close_drawdown": 0.07974646120288353,
+          "closed_position_cycles": 14,
+          "closed_cycle_profit_factor": 0.22827665276250234,
+          "modeled_paid_costs_usd": 3.38344067995977,
+          "ending_open_asset": null,
+          "geometric_daily_bootstrap_lower_bonferroni_descriptive": -0.002885868401296104
+        },
+        {
+          "window": "RECENT_AFTER_OCT26",
+          "strategy": "mean_reversion_24_z15",
+          "days": 62,
+          "total_account_net_return": -0.09551031908854402,
+          "geometric_daily_net_return": -0.00161779290869998,
+          "max_observed_open_close_drawdown": 0.1018478140558714,
+          "closed_position_cycles": 8,
+          "closed_cycle_profit_factor": 0.15821788219615857,
+          "modeled_paid_costs_usd": 1.9537937684075022,
+          "ending_open_asset": null,
+          "geometric_daily_bootstrap_lower_bonferroni_descriptive": -0.005760316295998929
+        },
+        {
+          "window": "RECENT_AFTER_OCT26",
+          "strategy": "rotation_12_positive",
+          "days": 62,
+          "total_account_net_return": -0.10369954548761195,
+          "geometric_daily_net_return": -0.0017642417880925159,
+          "max_observed_open_close_drawdown": 0.10369954548761195,
+          "closed_position_cycles": 32,
+          "closed_cycle_profit_factor": 0.07840816514273881,
+          "modeled_paid_costs_usd": 7.739041071989839,
+          "ending_open_asset": null,
+          "geometric_daily_bootstrap_lower_bonferroni_descriptive": -0.003314721457933148
+        },
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "trend_12_48",
+          "days": 300,
+          "total_account_net_return": -0.07977651064442826,
+          "geometric_daily_net_return": -0.00027709065405010625,
+          "max_observed_open_close_drawdown": 0.10339269151931507,
+          "closed_position_cycles": 5,
+          "closed_cycle_profit_factor": 0.1247121267002746,
+          "modeled_paid_costs_usd": 1.2192062184375425,
+          "ending_open_asset": null,
+          "geometric_daily_bootstrap_lower_bonferroni_descriptive": -0.0013449826797440109
+        },
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "momentum_12_2pct",
+          "days": 300,
+          "total_account_net_return": -0.08953691437246858,
+          "geometric_daily_net_return": -0.0003126242015488466,
+          "max_observed_open_close_drawdown": 0.1009720112494481,
+          "closed_position_cycles": 28,
+          "closed_cycle_profit_factor": 0.17993710620601522,
+          "modeled_paid_costs_usd": 6.8202560546510105,
+          "ending_open_asset": null,
+          "geometric_daily_bootstrap_lower_bonferroni_descriptive": -0.0008631797109438031
+        },
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "mean_reversion_24_z15",
+          "days": 300,
+          "total_account_net_return": -0.09782367154123595,
+          "geometric_daily_net_return": -0.0003430921035328731,
+          "max_observed_open_close_drawdown": 0.10160125211247817,
+          "closed_position_cycles": 40,
+          "closed_cycle_profit_factor": 0.3932571939808939,
+          "modeled_paid_costs_usd": 9.733320737687402,
+          "ending_open_asset": null,
+          "geometric_daily_bootstrap_lower_bonferroni_descriptive": -0.0011605271362347084
+        },
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "rotation_12_positive",
+          "days": 300,
+          "total_account_net_return": -0.08915006008712567,
+          "geometric_daily_net_return": -0.0003112086161276472,
+          "max_observed_open_close_drawdown": 0.10081566734044978,
+          "closed_position_cycles": 44,
+          "closed_cycle_profit_factor": 0.27286162202790115,
+          "modeled_paid_costs_usd": 10.748908013718035,
+          "ending_open_asset": null,
+          "geometric_daily_bootstrap_lower_bonferroni_descriptive": -0.0008409946419863058
+        }
+      ],
+      "consistency": null
+    },
+    "native_improved": {
+      "file": "native_improved_attempts.json",
+      "sha256": "6215f7c89284034e3d027e413ab46f3dd6904e0a4a591634af8ed8cb8960be5d",
+      "byte_identical_reexecution": true,
+      "exit_code_first": 0,
+      "exit_code_repeat": 0,
+      "expected_attempts": 180,
+      "completed": 24,
+      "skips": 156,
+      "positive": 7,
+      "negative": 17,
+      "zero": 0,
+      "all_numeric_gates_pass": 0,
+      "positive_adjusted_7day": 0,
+      "positive_adjusted_30day": 0,
+      "numeric_diagnostic_counts": {
+        "closed_count_at_least_100_not_independence": 0,
+        "closed_pf_at_least_1_5": 0,
+        "observed_max_drawdown_at_most_10pct": 24,
+        "positive_geometric_daily": 7,
+        "positive_both_adjusted_bounds": 0
+      },
+      "positive_with_no_closed_cycles": 7,
+      "actual_bootstrap_replicates_per_run": 720000,
+      "stress_rows": [
+        {
+          "window": "RECENT_AFTER_OCT26",
+          "strategy": "fast_control_12_48",
+          "days": 62,
+          "total_account_net_return": -0.04434151361252181,
+          "geometric_daily_net_return": -0.0007312592989459936,
+          "max_observed_open_close_drawdown": 0.05999399405655281,
+          "closed_position_cycles": 6,
+          "closed_cycle_profit_factor": 0.0,
+          "modeled_paid_costs_usd": 1.3937778241810321,
+          "ending_open_asset": "WETH",
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": -0.001451062188309072,
+              "bonferroni_lower": -0.00241231894024421
+            },
+            "30": {
+              "nominal_lower": null,
+              "bonferroni_lower": null
+            }
+          },
+          "gross_executed_notional_turnover_usd": 247.92594139367736
+        },
+        {
+          "window": "RECENT_AFTER_OCT26",
+          "strategy": "slow_daily_hysteresis",
+          "days": 62,
+          "total_account_net_return": 0.007166784549529348,
+          "geometric_daily_net_return": 0.00011518768513081901,
+          "max_observed_open_close_drawdown": 0.009395457590711143,
+          "closed_position_cycles": 0,
+          "closed_cycle_profit_factor": null,
+          "modeled_paid_costs_usd": 0.10967098703888337,
+          "ending_open_asset": "WETH",
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": -5.544714877100715e-07,
+              "bonferroni_lower": -6.15286119074865e-05
+            },
+            "30": {
+              "nominal_lower": null,
+              "bonferroni_lower": null
+            }
+          },
+          "gross_executed_notional_turnover_usd": 19.890329012961118
+        },
+        {
+          "window": "RECENT_AFTER_OCT26",
+          "strategy": "slow_daily_vol",
+          "days": 62,
+          "total_account_net_return": 0.003165783634592856,
+          "geometric_daily_net_return": 5.098167198189827e-05,
+          "max_observed_open_close_drawdown": 0.005282427144269186,
+          "closed_position_cycles": 0,
+          "closed_cycle_profit_factor": null,
+          "modeled_paid_costs_usd": 0.08043748978059048,
+          "ending_open_asset": "WETH",
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": -6.595666761064082e-06,
+              "bonferroni_lower": -3.1520465649304695e-05
+            },
+            "30": {
+              "nominal_lower": null,
+              "bonferroni_lower": null
+            }
+          },
+          "gross_executed_notional_turnover_usd": 10.145829926863492
+        },
+        {
+          "window": "RECENT_AFTER_OCT26",
+          "strategy": "slow_dual_daily_vol",
+          "days": 62,
+          "total_account_net_return": -0.0006947666073250369,
+          "geometric_daily_net_return": -1.1209744742773175e-05,
+          "max_observed_open_close_drawdown": 0.0029201788886386026,
+          "closed_position_cycles": 0,
+          "closed_cycle_profit_factor": null,
+          "modeled_paid_costs_usd": 0.07989582945401118,
+          "ending_open_asset": "WETH",
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": -3.24021043141775e-05,
+              "bonferroni_lower": -5.6317246977739024e-05
+            },
+            "30": {
+              "nominal_lower": null,
+              "bonferroni_lower": null
+            }
+          },
+          "gross_executed_notional_turnover_usd": 9.965276484670392
+        },
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "fast_control_12_48",
+          "days": 300,
+          "total_account_net_return": -0.012540256368348546,
+          "geometric_daily_net_return": -4.2064278541575644e-05,
+          "max_observed_open_close_drawdown": 0.08724111050505567,
+          "closed_position_cycles": 5,
+          "closed_cycle_profit_factor": 0.6059545608347016,
+          "modeled_paid_costs_usd": 1.0910561198504098,
+          "ending_open_asset": null,
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": -0.00020100321407333713,
+              "bonferroni_lower": -0.000462332815650319
+            },
+            "30": {
+              "nominal_lower": -0.00015401124707092273,
+              "bonferroni_lower": -0.00039764036037336705
+            }
+          },
+          "gross_executed_notional_turnover_usd": 197.01870661680329
+        },
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "slow_daily_hysteresis",
+          "days": 300,
+          "total_account_net_return": -0.016348834808238788,
+          "geometric_daily_net_return": -5.4944996139265666e-05,
+          "max_observed_open_close_drawdown": 0.061801670403284104,
+          "closed_position_cycles": 7,
+          "closed_cycle_profit_factor": 0.5395627645876686,
+          "modeled_paid_costs_usd": 1.6301140428529748,
+          "ending_open_asset": "WETH",
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": -0.00032562733351547136,
+              "bonferroni_lower": -0.0007226110688632036
+            },
+            "30": {
+              "nominal_lower": -0.00025006708579099565,
+              "bonferroni_lower": -0.0004889747595855112
+            }
+          },
+          "gross_executed_notional_turnover_usd": 293.3713476176583
+        },
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "slow_daily_vol",
+          "days": 300,
+          "total_account_net_return": -0.014463705676031391,
+          "geometric_daily_net_return": -4.8563236543466776e-05,
+          "max_observed_open_close_drawdown": 0.03444548666239855,
+          "closed_position_cycles": 7,
+          "closed_cycle_profit_factor": 0.490879038379646,
+          "modeled_paid_costs_usd": 1.3569415937130067,
+          "ending_open_asset": "WETH",
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": -0.00021773090313773202,
+              "bonferroni_lower": -0.00047908163013437395
+            },
+            "30": {
+              "nominal_lower": -0.00018211305756706813,
+              "bonferroni_lower": -0.0003523555692750201
+            }
+          },
+          "gross_executed_notional_turnover_usd": 202.3138645710022
+        },
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "slow_dual_daily_vol",
+          "days": 300,
+          "total_account_net_return": -0.016742070049740043,
+          "geometric_daily_net_return": -5.627775855774894e-05,
+          "max_observed_open_close_drawdown": 0.02534174277180623,
+          "closed_position_cycles": 8,
+          "closed_cycle_profit_factor": 0.5119096688616176,
+          "modeled_paid_costs_usd": 1.5579476677722628,
+          "ending_open_asset": "WETH",
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": -0.0002173698299849711,
+              "bonferroni_lower": -0.000456224708420043
+            },
+            "30": {
+              "nominal_lower": -0.00019560427635586735,
+              "bonferroni_lower": -0.0003840177046835026
+            }
+          },
+          "gross_executed_notional_turnover_usd": 235.98255592408748
+        }
+      ],
+      "consistency": {
+        "fast_control_12_48": {
+          "annual_folds": {
+            "mid": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            },
+            "double_mid": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            },
+            "stress": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            }
+          },
+          "both_mid_stress_positive_windows": 0,
+          "both_mid_stress_all_numeric_pass_windows": 0
+        },
+        "slow_daily_hysteresis": {
+          "annual_folds": {
+            "mid": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            },
+            "double_mid": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            },
+            "stress": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            }
+          },
+          "both_mid_stress_positive_windows": 1,
+          "both_mid_stress_all_numeric_pass_windows": 0
+        },
+        "slow_daily_vol": {
+          "annual_folds": {
+            "mid": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            },
+            "double_mid": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            },
+            "stress": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            }
+          },
+          "both_mid_stress_positive_windows": 1,
+          "both_mid_stress_all_numeric_pass_windows": 0
+        },
+        "slow_dual_daily_vol": {
+          "annual_folds": {
+            "mid": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            },
+            "double_mid": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            },
+            "stress": {
+              "available": 0,
+              "positive": 0,
+              "negative": 0,
+              "zero": 0
+            }
+          },
+          "both_mid_stress_positive_windows": 0,
+          "both_mid_stress_all_numeric_pass_windows": 0
+        }
+      }
+    },
+    "proxy_improved": {
+      "file": "proxy_improved_attempts.json",
+      "sha256": "065b9e93436513e2fea80e860638829a130de77d6370d2224f62d9323c05ebfb",
+      "byte_identical_reexecution": true,
+      "exit_code_first": 0,
+      "exit_code_repeat": 0,
+      "expected_attempts": 180,
+      "completed": 84,
+      "skips": 96,
+      "positive": 58,
+      "negative": 26,
+      "zero": 0,
+      "all_numeric_gates_pass": 0,
+      "positive_adjusted_7day": 0,
+      "positive_adjusted_30day": 0,
+      "numeric_diagnostic_counts": {
+        "closed_count_at_least_100_not_independence": 0,
+        "closed_pf_at_least_1_5": 49,
+        "observed_max_drawdown_at_most_10pct": 84,
+        "positive_geometric_daily": 58,
+        "positive_both_adjusted_bounds": 0
+      },
+      "positive_with_no_closed_cycles": 0,
+      "actual_bootstrap_replicates_per_run": 3360000,
+      "stress_rows": [
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "fast_control_12_48",
+          "days": 2115,
+          "total_account_net_return": 0.4962459672940265,
+          "geometric_daily_net_return": 0.0001905426344777038,
+          "max_observed_open_close_drawdown": 0.08280436642044331,
+          "closed_position_cycles": 71,
+          "closed_cycle_profit_factor": 2.1350100949848865,
+          "modeled_paid_costs_usd": 15.769462336719823,
+          "ending_open_asset": null,
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": 5.097670796677324e-05,
+              "bonferroni_lower": -0.00010762801864433031
+            },
+            "30": {
+              "nominal_lower": 3.877482551557109e-05,
+              "bonferroni_lower": -0.00010685983804344318
+            }
+          },
+          "gross_executed_notional_turnover_usd": 2889.820778906598
+        },
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "slow_daily_hysteresis",
+          "days": 2115,
+          "total_account_net_return": 0.10996227677422477,
+          "geometric_daily_net_return": 4.9327944648613236e-05,
+          "max_observed_open_close_drawdown": 0.08201225774007892,
+          "closed_position_cycles": 5,
+          "closed_cycle_profit_factor": 2.6290266508543154,
+          "modeled_paid_costs_usd": 1.133097846961987,
+          "ending_open_asset": null,
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": -2.9159634430015457e-05,
+              "bonferroni_lower": -0.00013258300288227116
+            },
+            "30": {
+              "nominal_lower": -3.663465731578078e-05,
+              "bonferroni_lower": -0.0001493683302012322
+            }
+          },
+          "gross_executed_notional_turnover_usd": 211.03261565399566
+        },
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "slow_daily_vol",
+          "days": 2115,
+          "total_account_net_return": 0.24712317374245263,
+          "geometric_daily_net_return": 0.00010442126139103656,
+          "max_observed_open_close_drawdown": 0.08586347871333422,
+          "closed_position_cycles": 13,
+          "closed_cycle_profit_factor": 4.481415027041583,
+          "modeled_paid_costs_usd": 2.298309790990325,
+          "ending_open_asset": null,
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": -3.4254683713735367e-06,
+              "bonferroni_lower": -0.00013287406307834225
+            },
+            "30": {
+              "nominal_lower": -9.764953492069266e-06,
+              "bonferroni_lower": -0.00013558772821889724
+            }
+          },
+          "gross_executed_notional_turnover_usd": 332.7699303301084
+        },
+        {
+          "window": "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS",
+          "strategy": "slow_dual_daily_vol",
+          "days": 2115,
+          "total_account_net_return": 0.2633773968164441,
+          "geometric_daily_net_return": 0.00011054445879150887,
+          "max_observed_open_close_drawdown": 0.08586664880045514,
+          "closed_position_cycles": 13,
+          "closed_cycle_profit_factor": 5.53470454427519,
+          "modeled_paid_costs_usd": 2.332515394279377,
+          "ending_open_asset": null,
+          "block_lower_descriptive": {
+            "7": {
+              "nominal_lower": 4.2388174286782e-06,
+              "bonferroni_lower": -0.00012359544319459157
+            },
+            "30": {
+              "nominal_lower": 9.102713267949236e-07,
+              "bonferroni_lower": -0.00011846311115154985
+            }
+          },
+          "gross_executed_notional_turnover_usd": 344.17179809312563
+        }
+      ],
+      "consistency": {
+        "fast_control_12_48": {
+          "annual_folds": {
+            "mid": {
+              "available": 5,
+              "positive": 3,
+              "negative": 2,
+              "zero": 0
+            },
+            "double_mid": {
+              "available": 5,
+              "positive": 2,
+              "negative": 3,
+              "zero": 0
+            },
+            "stress": {
+              "available": 5,
+              "positive": 2,
+              "negative": 3,
+              "zero": 0
+            }
+          },
+          "both_mid_stress_positive_windows": 4,
+          "both_mid_stress_all_numeric_pass_windows": 0
+        },
+        "slow_daily_hysteresis": {
+          "annual_folds": {
+            "mid": {
+              "available": 5,
+              "positive": 3,
+              "negative": 2,
+              "zero": 0
+            },
+            "double_mid": {
+              "available": 5,
+              "positive": 3,
+              "negative": 2,
+              "zero": 0
+            },
+            "stress": {
+              "available": 5,
+              "positive": 3,
+              "negative": 2,
+              "zero": 0
+            }
+          },
+          "both_mid_stress_positive_windows": 5,
+          "both_mid_stress_all_numeric_pass_windows": 0
+        },
+        "slow_daily_vol": {
+          "annual_folds": {
+            "mid": {
+              "available": 5,
+              "positive": 3,
+              "negative": 2,
+              "zero": 0
+            },
+            "double_mid": {
+              "available": 5,
+              "positive": 3,
+              "negative": 2,
+              "zero": 0
+            },
+            "stress": {
+              "available": 5,
+              "positive": 3,
+              "negative": 2,
+              "zero": 0
+            }
+          },
+          "both_mid_stress_positive_windows": 5,
+          "both_mid_stress_all_numeric_pass_windows": 0
+        },
+        "slow_dual_daily_vol": {
+          "annual_folds": {
+            "mid": {
+              "available": 5,
+              "positive": 3,
+              "negative": 2,
+              "zero": 0
+            },
+            "double_mid": {
+              "available": 5,
+              "positive": 3,
+              "negative": 2,
+              "zero": 0
+            },
+            "stress": {
+              "available": 5,
+              "positive": 3,
+              "negative": 2,
+              "zero": 0
+            }
+          },
+          "both_mid_stress_positive_windows": 5,
+          "both_mid_stress_all_numeric_pass_windows": 0
+        }
+      }
+    }
+  },
+  "publication_note": "Raw source not redistributed; upstream provider historical candles are not measured wallet trades or complete cost proof. Original diagnostic status string retains legacy proxy wording while native manifest identifies exact pool candle dataset.",
+  "decision": {
+    "financial_decision": "NO_GO",
+    "live_trading": "DISABLED",
+    "authorized_capital_usd": 0,
+    "profitability_proved": false,
+    "fresh_untouched_oos_verified": false,
+    "verified_execution_costs": false,
+    "independent_closed_cycles_verified": false,
+    "qualified_prospective_days": 0
+  },
+  "combined_new_runs": {
+    "attempts": 540,
+    "completed": 132,
+    "skips": 408,
+    "positive": 65,
+    "negative": 67,
+    "all_numeric_gates_pass": 0,
+    "actual_replicates_per_run_set": 4560000,
+    "not_independent_samples": true
+  }
+}
