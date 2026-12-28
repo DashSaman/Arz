@@ -1,0 +1,2763 @@
+{
+  "schema_version": 1,
+  "classification": "RETAINED_COMPLETE_GITHUB_TREE_ARCHIVE_PATHS_METADATA_ONLY",
+  "commit_sha": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+  "tree_complete": true,
+  "entries": [
+    {
+      "path": "reports/strat01/audits/20261027T095359Z.json",
+      "git_blob_sha1": "6912c80a7dcd5aa7ae0d4964389e49f80d7665ed",
+      "size": 2175
+    },
+    {
+      "path": "reports/strat01/audits/20261027T180617Z.json",
+      "git_blob_sha1": "c4c776d66d092b95b14e0699bb56a029825903dd",
+      "size": 3411
+    },
+    {
+      "path": "reports/strat01/audits/20261027T235127Z.json",
+      "git_blob_sha1": "ef72d6ccbf57cca82fc1f58b8badb767ba8de320",
+      "size": 3887
+    },
+    {
+      "path": "reports/strat01/audits/20261028T055616Z.json",
+      "git_blob_sha1": "ba66408cc1425ffe328e59ce50c8d16d09be3cfb",
+      "size": 4765
+    },
+    {
+      "path": "reports/strat01/audits/20261028T151317Z.json",
+      "git_blob_sha1": "eb6db4d7bbbb0a6fbb74fd0d79d2d7c99ea9edab",
+      "size": 5393
+    },
+    {
+      "path": "reports/strat01/audits/20261028T211054Z.json",
+      "git_blob_sha1": "79a7a99775075c97e4f9f847d93cfa2cda887117",
+      "size": 6019
+    },
+    {
+      "path": "reports/strat01/audits/20261029T060125Z.json",
+      "git_blob_sha1": "e54657caca5d537a65af406aa24ca1bc9d43203d",
+      "size": 6645
+    },
+    {
+      "path": "reports/strat01/audits/20261029T151825Z.json",
+      "git_blob_sha1": "77b3d3d0071d29a155c09f67da8cc4a9141eab68",
+      "size": 7273
+    },
+    {
+      "path": "reports/strat01/audits/20261029T211429Z.json",
+      "git_blob_sha1": "cd1f564c188051b836013b7a3d2d4bcaf1f111f1",
+      "size": 7899
+    },
+    {
+      "path": "reports/strat01/audits/20261030T060154Z.json",
+      "git_blob_sha1": "42eb58739b9938c954a53424692c5e3392c67094",
+      "size": 8528
+    },
+    {
+      "path": "reports/strat01/audits/20261030T150712Z.json",
+      "git_blob_sha1": "f8ba65e4686b0be3ea21bbbfafaad8ad2dd43c43",
+      "size": 9156
+    },
+    {
+      "path": "reports/strat01/audits/20261030T205350Z.json",
+      "git_blob_sha1": "ce57815536e825ce4bd0c312c4332a5184849979",
+      "size": 9785
+    },
+    {
+      "path": "reports/strat01/audits/20261031T055708Z.json",
+      "git_blob_sha1": "27cd6659b99775f50fa378336bf8d1b778f3d63f",
+      "size": 10411
+    },
+    {
+      "path": "reports/strat01/audits/20261031T143559Z.json",
+      "git_blob_sha1": "37eb0a69b5923b985caf9d4fdedf0f93036a1cd0",
+      "size": 11037
+    },
+    {
+      "path": "reports/strat01/audits/20261031T164206Z.json",
+      "git_blob_sha1": "f375811de1d6fb6875d750080eb421bee0e2f624",
+      "size": 11644
+    },
+    {
+      "path": "reports/strat01/audits/20261031T200616Z.json",
+      "git_blob_sha1": "c91b9702faa69d2e6cc2adc0ddd3493bdf170c4a",
+      "size": 12122
+    },
+    {
+      "path": "reports/strat01/audits/20261031T232828Z.json",
+      "git_blob_sha1": "9c3e6879946ec8d61b0193855e5733a187e530a9",
+      "size": 12600
+    },
+    {
+      "path": "reports/strat01/audits/20261101T003741Z.json",
+      "git_blob_sha1": "5c62ef19c0bf8f6e85ad0464b4ebf617d4cfc340",
+      "size": 13065
+    },
+    {
+      "path": "reports/strat01/audits/20261101T044629Z.json",
+      "git_blob_sha1": "fcaa8db697132d7d62917e2a00072e2f1a3eb984",
+      "size": 13677
+    },
+    {
+      "path": "reports/strat01/audits/20261101T062536Z.json",
+      "git_blob_sha1": "c69acbab767ce023b6cd4a590ae6dc539f853eeb",
+      "size": 14211
+    },
+    {
+      "path": "reports/strat01/audits/20261101T083900Z.json",
+      "git_blob_sha1": "039070bf145dc63d7eef3cfe115e090326d15d7d",
+      "size": 14767
+    },
+    {
+      "path": "reports/strat01/audits/20261101T124945Z.json",
+      "git_blob_sha1": "4cf3f9ab32fe8b14fedbd1679e5113b24f1d304d",
+      "size": 15323
+    },
+    {
+      "path": "reports/strat01/audits/20261101T161651Z.json",
+      "git_blob_sha1": "16a92d573e888bc80d3a08ccbbeb427c6b227f2c",
+      "size": 15879
+    },
+    {
+      "path": "reports/strat01/audits/20261101T203711Z.json",
+      "git_blob_sha1": "ab1899bdc6baad332a6f369527a4a927436fcc8d",
+      "size": 16448
+    },
+    {
+      "path": "reports/strat01/audits/20261102T062710Z.json",
+      "git_blob_sha1": "163584459056f917bb99ed5f7576b5e5c1c9ef10",
+      "size": 17074
+    },
+    {
+      "path": "reports/strat01/audits/20261102T065233Z.json",
+      "git_blob_sha1": "18c23cbe227e8cbe00e79d4c662e1caf7008874d",
+      "size": 17610
+    },
+    {
+      "path": "reports/strat01/audits/20261102T183140Z.json",
+      "git_blob_sha1": "0633f16c8742b7165abcdb3929797d0dffc1b405",
+      "size": 18236
+    },
+    {
+      "path": "reports/strat01/audits/20261102T185048Z.json",
+      "git_blob_sha1": "b29be9fac628021b53e86d222899f8c140ad16dc",
+      "size": 18772
+    },
+    {
+      "path": "reports/strat01/audits/20261103T022801Z.json",
+      "git_blob_sha1": "0b9c1977d44bede4709a3ceb5e2ea35e4a774c15",
+      "size": 19398
+    },
+    {
+      "path": "reports/strat01/audits/20261103T023927Z.json",
+      "git_blob_sha1": "659635aef96c9d55bac4e7af49ee8e989c125350",
+      "size": 19932
+    },
+    {
+      "path": "reports/strat01/audits/20261103T120450Z.json",
+      "git_blob_sha1": "8473beaf47ab5793e86eac12509fbc5d9c433496",
+      "size": 20555
+    },
+    {
+      "path": "reports/strat01/audits/20261103T193907Z.json",
+      "git_blob_sha1": "79abce9fa0b44338fc8a12ca9bbe91883cab7fb5",
+      "size": 21127
+    },
+    {
+      "path": "reports/strat01/audits/20261103T195021Z.json",
+      "git_blob_sha1": "40de840b1e9bf1995c5c9a81a06de8078970452e",
+      "size": 21663
+    },
+    {
+      "path": "reports/strat01/audits/20261104T004228Z.json",
+      "git_blob_sha1": "908a6cd3eef78b60b5f19e8399af241c6732a7d9",
+      "size": 22288
+    },
+    {
+      "path": "reports/strat01/audits/20261104T121807Z.json",
+      "git_blob_sha1": "1ec7f2ab0b1e9f78683fb5bd77350b789f870e11",
+      "size": 22913
+    },
+    {
+      "path": "reports/strat01/audits/20261104T195435Z.json",
+      "git_blob_sha1": "e8677c8ab86a5fa741fd07c38c951feb9c14e165",
+      "size": 23485
+    },
+    {
+      "path": "reports/strat01/audits/20261104T200333Z.json",
+      "git_blob_sha1": "20cde2a0907c7c9039beda97486aed8b392a459b",
+      "size": 24052
+    },
+    {
+      "path": "reports/strat01/audits/20261105T005630Z.json",
+      "git_blob_sha1": "bb951b12beb785d2f3d09882a12dd91348bac045",
+      "size": 24621
+    },
+    {
+      "path": "reports/strat01/audits/20261105T123241Z.json",
+      "git_blob_sha1": "6129568fc2cda658ad18d4f98686fb051be8b23b",
+      "size": 25246
+    },
+    {
+      "path": "reports/strat01/audits/20261105T201817Z.json",
+      "git_blob_sha1": "556c12b790611496998e88c76f88769b0fa45e65",
+      "size": 25871
+    },
+    {
+      "path": "reports/strat01/audits/20261106T010828Z.json",
+      "git_blob_sha1": "feee430d508d9f73ca2dcccad7c1039a199ca1c9",
+      "size": 26441
+    },
+    {
+      "path": "reports/strat01/audits/20261106T070015Z.json",
+      "git_blob_sha1": "4e966c81fd79031af1e9f6789f3e54cf01db0f9d",
+      "size": 27013
+    },
+    {
+      "path": "reports/strat01/audits/20261106T123006Z.json",
+      "git_blob_sha1": "a41c3c142afd36db3b075d24a69f83121fd12a8c",
+      "size": 27638
+    },
+    {
+      "path": "reports/strat01/audits/20261106T160023Z.json",
+      "git_blob_sha1": "a96c37072f89dbad6bac7846866f042a338a46f2",
+      "size": 28203
+    },
+    {
+      "path": "reports/strat01/audits/20261106T213739Z.json",
+      "git_blob_sha1": "c0afba691752777aef771c9d3534c8170c3011c5",
+      "size": 28773
+    },
+    {
+      "path": "reports/strat01/audits/20261107T002208Z.json",
+      "git_blob_sha1": "4ed5c2c9a8b19be0a6ade9e69822ba494262b672",
+      "size": 29342
+    },
+    {
+      "path": "reports/strat01/audits/20261107T061418Z.json",
+      "git_blob_sha1": "e2219a4c81bcca9374f0dbdbdd724c9b326b9a6e",
+      "size": 29912
+    },
+    {
+      "path": "reports/strat01/audits/20261107T063751Z.json",
+      "git_blob_sha1": "50e84e89a15c834e9d961263ca5c0915a49a0ce3",
+      "size": 30446
+    },
+    {
+      "path": "reports/strat01/audits/20261107T145717Z.json",
+      "git_blob_sha1": "728dfa8138c34702604e37aa855c9e8fbe4f4e3c",
+      "size": 31074
+    },
+    {
+      "path": "reports/strat01/audits/20261107T151112Z.json",
+      "git_blob_sha1": "c92d748655c62a63f4ded5c897ae6cc577ba11fa",
+      "size": 31610
+    },
+    {
+      "path": "reports/strat01/audits/20261107T201835Z.json",
+      "git_blob_sha1": "b3bbfe28a1ef2af5fcf432f3e7ee982801ef331b",
+      "size": 32235
+    },
+    {
+      "path": "reports/strat01/audits/20261108T061947Z.json",
+      "git_blob_sha1": "d9d03fb86cffd79b114710d19293fd039da16e68",
+      "size": 32861
+    },
+    {
+      "path": "reports/strat01/audits/20261108T064325Z.json",
+      "git_blob_sha1": "0985b4e1186ad5d6903a59aac800db363a453696",
+      "size": 33395
+    },
+    {
+      "path": "reports/strat01/audits/20261108T152250Z.json",
+      "git_blob_sha1": "1650e75b1a2b84b5dd23f10c1388a0d0de7cf319",
+      "size": 33873
+    },
+    {
+      "path": "reports/strat01/audits/20261108T153620Z.json",
+      "git_blob_sha1": "d377d593d6cbac319a290fd3035968e27893b057",
+      "size": 34351
+    },
+    {
+      "path": "reports/strat01/audits/20261108T203707Z.json",
+      "git_blob_sha1": "dd498a7d0027419995914694e4ec7f57c5d6ee65",
+      "size": 34976
+    },
+    {
+      "path": "reports/strat01/audits/20261109T000754Z.json",
+      "git_blob_sha1": "bb2589329f89954391aa495a17b98b10452f0e24",
+      "size": 35543
+    },
+    {
+      "path": "reports/strat01/audits/20261109T065315Z.json",
+      "git_blob_sha1": "ece730cb57c8ad6027363541160371cd32e1fc1e",
+      "size": 36115
+    },
+    {
+      "path": "reports/strat01/audits/20261109T071351Z.json",
+      "git_blob_sha1": "6f105b3f7d1e73f335ca0892beb3e53f9702938b",
+      "size": 36651
+    },
+    {
+      "path": "reports/strat01/audits/20261109T185553Z.json",
+      "git_blob_sha1": "2a192f37009d0e8e10e48064f9c5db4ffb8511e5",
+      "size": 37279
+    },
+    {
+      "path": "reports/strat01/audits/20261109T191037Z.json",
+      "git_blob_sha1": "d21ac6cae6ecfe1324cad881948cf88c70d39930",
+      "size": 37815
+    },
+    {
+      "path": "reports/strat01/audits/20261110T024746Z.json",
+      "git_blob_sha1": "0fd15c3121206f6a13274eaca1ab33125947c6f9",
+      "size": 38443
+    },
+    {
+      "path": "reports/strat01/audits/20261110T025628Z.json",
+      "git_blob_sha1": "7f01b07aab0d8d05f421d036999834989e289567",
+      "size": 38979
+    },
+    {
+      "path": "reports/strat01/audits/20261110T124705Z.json",
+      "git_blob_sha1": "1b4c5d006b95ec64c341745748bc2e9ce1060a40",
+      "size": 39604
+    },
+    {
+      "path": "reports/strat01/audits/20261110T215101Z.json",
+      "git_blob_sha1": "265f3a634aa4dcd4a3f8f227f243c4cd2a32e92f",
+      "size": 40230
+    },
+    {
+      "path": "reports/strat01/audits/20261110T215759Z.json",
+      "git_blob_sha1": "464fdafc93a6b7124beca8c837e210892536c0b1",
+      "size": 40764
+    },
+    {
+      "path": "reports/strat01/audits/20261111T064641Z.json",
+      "git_blob_sha1": "52fa2068fc94ae8e4c74796cc99219b4e846baa3",
+      "size": 41392
+    },
+    {
+      "path": "reports/strat01/audits/20261111T071047Z.json",
+      "git_blob_sha1": "de01a1aa0f575e52220c34b6eca9977ab3add118",
+      "size": 41928
+    },
+    {
+      "path": "reports/strat01/audits/20261111T162015Z.json",
+      "git_blob_sha1": "7ae711b11f4e4fd35ad92f545c4b1f71aa41de0b",
+      "size": 42553
+    },
+    {
+      "path": "reports/strat01/audits/20261111T225056Z.json",
+      "git_blob_sha1": "61f0b29e27228ad598edd5c4e07de343ce4ab6cc",
+      "size": 43125
+    },
+    {
+      "path": "reports/strat01/audits/20261111T230454Z.json",
+      "git_blob_sha1": "0a0655aed624c92d08967dd5aeefda0adf0a76c7",
+      "size": 43661
+    },
+    {
+      "path": "reports/strat01/audits/20261112T072559Z.json",
+      "git_blob_sha1": "c0cbddc5578ec17fedbe49e946032eb387c67bb6",
+      "size": 44289
+    },
+    {
+      "path": "reports/strat01/audits/20261112T074428Z.json",
+      "git_blob_sha1": "78b0f432b411915ceaed593451772ba7cde5826a",
+      "size": 44825
+    },
+    {
+      "path": "reports/strat01/audits/20261112T165404Z.json",
+      "git_blob_sha1": "d8447e043cbb125c627909f181874a8c7a96b0ca",
+      "size": 45450
+    },
+    {
+      "path": "reports/strat01/audits/20261113T011315Z.json",
+      "git_blob_sha1": "19cc3c99248a0ab03bedee4c981d31eee6f7fba7",
+      "size": 46076
+    },
+    {
+      "path": "reports/strat01/audits/20261113T012854Z.json",
+      "git_blob_sha1": "5680007fb2164df48783ff6e244f189e48914f8e",
+      "size": 46610
+    },
+    {
+      "path": "reports/strat01/audits/20261113T122255Z.json",
+      "git_blob_sha1": "7a6b4a684b2c86075a400f6d94181a7aadaf0a08",
+      "size": 47235
+    },
+    {
+      "path": "reports/strat01/audits/20261113T195517Z.json",
+      "git_blob_sha1": "2f798c5d529622e54af03413d0cdee7097bfcae8",
+      "size": 47807
+    },
+    {
+      "path": "reports/strat01/audits/20261113T200402Z.json",
+      "git_blob_sha1": "c0b0e4e02154c5e82390ec1361ea7cf2894877ce",
+      "size": 48374
+    },
+    {
+      "path": "reports/strat01/audits/20261114T005558Z.json",
+      "git_blob_sha1": "32a4b80dd10edfc53f41e9cf0a3464a146acb12d",
+      "size": 48943
+    },
+    {
+      "path": "reports/strat01/audits/20261114T113701Z.json",
+      "git_blob_sha1": "c7136cac5a2b6317403b3c311a4e1e1f1ab6d2ec",
+      "size": 49571
+    },
+    {
+      "path": "reports/strat01/audits/20261114T114609Z.json",
+      "git_blob_sha1": "d4ebbadef2bdd6661b75bc96af892966382a00da",
+      "size": 50107
+    },
+    {
+      "path": "reports/strat01/audits/20261114T181809Z.json",
+      "git_blob_sha1": "a5af18a2ab0b9fb51e130bf99e52a0108253c1dd",
+      "size": 50733
+    },
+    {
+      "path": "reports/strat01/audits/20261114T183011Z.json",
+      "git_blob_sha1": "a9c2f1a37c0ccffb7eb25e4bcfc7b6159b8aee22",
+      "size": 51267
+    },
+    {
+      "path": "reports/strat01/audits/20261114T235851Z.json",
+      "git_blob_sha1": "9310195942ebe6dff3f058161d85173b2fed6253",
+      "size": 51839
+    },
+    {
+      "path": "reports/strat01/audits/20261115T001924Z.json",
+      "git_blob_sha1": "939d9e3e8c3fda16c0d0eb3c58c7a4eeb42e5871",
+      "size": 52408
+    },
+    {
+      "path": "reports/strat01/audits/20261115T064951Z.json",
+      "git_blob_sha1": "d73501df6d4ced75eecd64e686d787d5039e9bbb",
+      "size": 52980
+    },
+    {
+      "path": "reports/strat01/audits/20261115T071324Z.json",
+      "git_blob_sha1": "eb6d138d12c5217d79e02b4ee71aa1d5244eac35",
+      "size": 53516
+    },
+    {
+      "path": "reports/strat01/audits/20261115T154346Z.json",
+      "git_blob_sha1": "0d0e1510683a93ed0005d3702578f889745ea9df",
+      "size": 54144
+    },
+    {
+      "path": "reports/strat01/audits/20261115T155310Z.json",
+      "git_blob_sha1": "041802fbe2984ff78f9534a53d9794d85fc8c104",
+      "size": 54680
+    },
+    {
+      "path": "reports/strat01/audits/20261115T210633Z.json",
+      "git_blob_sha1": "2b5ce8e21f7a4565508415d8482f701d3f9a23f0",
+      "size": 55306
+    },
+    {
+      "path": "reports/strat01/audits/20261115T211851Z.json",
+      "git_blob_sha1": "24acb76bde9c2daae5eebd6d8bf6a1af69721577",
+      "size": 55840
+    },
+    {
+      "path": "reports/strat01/audits/20261116T064906Z.json",
+      "git_blob_sha1": "f33fe698c9d3f5a3380a638b5a02aaa9780b28b0",
+      "size": 56468
+    },
+    {
+      "path": "reports/strat01/audits/20261116T071920Z.json",
+      "git_blob_sha1": "d9efad4a91543e69c18f9519e3abae6bcfe0e36d",
+      "size": 57004
+    },
+    {
+      "path": "reports/strat01/audits/20261116T184109Z.json",
+      "git_blob_sha1": "39aaf5c923ed1bb0790ce5e8298566069890cb52",
+      "size": 57630
+    },
+    {
+      "path": "reports/strat01/audits/20261116T185633Z.json",
+      "git_blob_sha1": "68ba82084fcdf427f1e7147fc8e20cdc74b05a81",
+      "size": 58166
+    },
+    {
+      "path": "reports/strat01/audits/20261117T025915Z.json",
+      "git_blob_sha1": "3073cfcca4c58b85cc3855e425818556859341d8",
+      "size": 58794
+    },
+    {
+      "path": "reports/strat01/audits/20261117T031147Z.json",
+      "git_blob_sha1": "9d5cc895fe647314cb4c7eb29bcf112bded6bbfd",
+      "size": 59330
+    },
+    {
+      "path": "reports/strat01/audits/20261117T133813Z.json",
+      "git_blob_sha1": "76e03b382cb1340d69e5d078489f1c40efb10c1f",
+      "size": 59956
+    },
+    {
+      "path": "reports/strat01/audits/20261117T135303Z.json",
+      "git_blob_sha1": "ae6880757c1cede92cb2e6362d0d23223434277b",
+      "size": 60492
+    },
+    {
+      "path": "reports/strat01/audits/20261117T233412Z.json",
+      "git_blob_sha1": "1b88e5fc1a1919617ca9510b9ea7bba29e6d93ee",
+      "size": 61120
+    },
+    {
+      "path": "reports/strat01/audits/20261117T233923Z.json",
+      "git_blob_sha1": "f03d39cd64bcaeb52b711b9c784ef85994a325a4",
+      "size": 61656
+    },
+    {
+      "path": "reports/strat01/audits/20261118T074255Z.json",
+      "git_blob_sha1": "5c94c45e9f14b4f28e230f4ab9841cbb475ef5d6",
+      "size": 62284
+    },
+    {
+      "path": "reports/strat01/audits/20261118T075751Z.json",
+      "git_blob_sha1": "848d10f0932e8facaf9eb923f244d86b0a99ebbd",
+      "size": 62820
+    },
+    {
+      "path": "reports/strat01/audits/20261118T172150Z.json",
+      "git_blob_sha1": "3ae7f428cdd124e36542f57beddd67dc375da93e",
+      "size": 63446
+    },
+    {
+      "path": "reports/strat01/audits/20261118T173446Z.json",
+      "git_blob_sha1": "56a7510f5ef8d17f772aede9f6aca16ab9ef0efe",
+      "size": 63980
+    },
+    {
+      "path": "reports/strat01/audits/20261119T015450Z.json",
+      "git_blob_sha1": "eaefa09e3c3f64de78476b8dbf2b6ba3c443fd58",
+      "size": 64606
+    },
+    {
+      "path": "reports/strat01/audits/20261119T015958Z.json",
+      "git_blob_sha1": "55aed591cd7a8f6a7754f7b0ea5fa1113d6b238e",
+      "size": 65140
+    },
+    {
+      "path": "reports/strat01/audits/20261119T133134Z.json",
+      "git_blob_sha1": "afd42c84531e9f94930f834eb7ce1b5502cc62ad",
+      "size": 65766
+    },
+    {
+      "path": "reports/strat01/audits/20261119T135528Z.json",
+      "git_blob_sha1": "4d97a9f2aca59981766a378a5a8d4e09c1a73da8",
+      "size": 66300
+    },
+    {
+      "path": "reports/strat01/audits/20261119T230714Z.json",
+      "git_blob_sha1": "1a8daaeb03d6d7c3defd7567a91e60d6763c692a",
+      "size": 66928
+    },
+    {
+      "path": "reports/strat01/audits/20261119T231425Z.json",
+      "git_blob_sha1": "a182934ccf1bca882b4add91756eb67741e62db3",
+      "size": 67464
+    },
+    {
+      "path": "reports/strat01/audits/20261120T072951Z.json",
+      "git_blob_sha1": "5149ac7b68c947051822f4e132a653e23ec95591",
+      "size": 68092
+    },
+    {
+      "path": "reports/strat01/audits/20261120T074613Z.json",
+      "git_blob_sha1": "5daf0ebd42bd3b10317da19799de73134ac229af",
+      "size": 68628
+    },
+    {
+      "path": "reports/strat01/audits/20261120T170143Z.json",
+      "git_blob_sha1": "c567a83ebaf3c75c4ca830cfe7d4fa558d976c47",
+      "size": 69254
+    },
+    {
+      "path": "reports/strat01/audits/20261120T171837Z.json",
+      "git_blob_sha1": "1b50c61333b4ec1d8482724a23161d483336fdfe",
+      "size": 69788
+    },
+    {
+      "path": "reports/strat01/audits/20261121T013604Z.json",
+      "git_blob_sha1": "ea9d1d3da22f4396920548c239dceeda4068d8d5",
+      "size": 70414
+    },
+    {
+      "path": "reports/strat01/audits/20261121T014520Z.json",
+      "git_blob_sha1": "b2990665a3c18411826e37c152786990cddfbf0a",
+      "size": 70948
+    },
+    {
+      "path": "reports/strat01/audits/20261121T124948Z.json",
+      "git_blob_sha1": "7cfe98421d262e6999fbe86e231f256e9814ea84",
+      "size": 71573
+    },
+    {
+      "path": "reports/strat01/audits/20261121T214333Z.json",
+      "git_blob_sha1": "1c2f26e98ffe7bf4d023e49ecb356ab37e80ea79",
+      "size": 72199
+    },
+    {
+      "path": "reports/strat01/audits/20261121T215358Z.json",
+      "git_blob_sha1": "a39fae446bde18c4bf241da61d9dc9f5dc683d9d",
+      "size": 72733
+    },
+    {
+      "path": "reports/strat01/audits/20261122T070657Z.json",
+      "git_blob_sha1": "3ab307331d4e5d433a42a42205e435e5f3f326ce",
+      "size": 73361
+    },
+    {
+      "path": "reports/strat01/audits/20261122T072852Z.json",
+      "git_blob_sha1": "34412d18600c81c83c2921635b051fe1ae7a5ff8",
+      "size": 73897
+    },
+    {
+      "path": "reports/strat01/audits/20261122T162631Z.json",
+      "git_blob_sha1": "cd5b36c6bca5349a65ce7776c2689add81f5bb9a",
+      "size": 74522
+    },
+    {
+      "path": "reports/strat01/audits/20261122T220535Z.json",
+      "git_blob_sha1": "24d9b5c5ea8ac0e41e2bd0c7241c5b47dfc57af3",
+      "size": 75092
+    },
+    {
+      "path": "reports/strat01/audits/20261123T005751Z.json",
+      "git_blob_sha1": "52e15c18cff6d6a1eecb54a784f4fab3b56ccf09",
+      "size": 75661
+    },
+    {
+      "path": "reports/strat01/audits/20261123T081631Z.json",
+      "git_blob_sha1": "29e1d768ef9e2b1244748b70afb71c2463a8bd80",
+      "size": 76284
+    },
+    {
+      "path": "reports/strat01/audits/20261123T145725Z.json",
+      "git_blob_sha1": "2d555635054cfcc09838b40076cfceb955eb497f",
+      "size": 76856
+    },
+    {
+      "path": "reports/strat01/audits/20261123T203511Z.json",
+      "git_blob_sha1": "e23d308d0835339a0434226e61b2b94674a9b0a3",
+      "size": 77481
+    },
+    {
+      "path": "reports/strat01/audits/20261124T025734Z.json",
+      "git_blob_sha1": "33ac56052544a1c00533e9c51e725f73800997c1",
+      "size": 78053
+    },
+    {
+      "path": "reports/strat01/audits/20261124T045935Z.json",
+      "git_blob_sha1": "6f0edd6eaff71e171b859555670014c99e1158a5",
+      "size": 78622
+    },
+    {
+      "path": "reports/strat01/audits/20261124T145934Z.json",
+      "git_blob_sha1": "a99b0bbb1d50ceb82d42b9625dcf5ee82c6e721c",
+      "size": 79250
+    },
+    {
+      "path": "reports/strat01/audits/20261124T194257Z.json",
+      "git_blob_sha1": "ac8eb31f59fe57ae33c183befd39a1c5b1324745",
+      "size": 79822
+    },
+    {
+      "path": "reports/strat01/audits/20261125T005347Z.json",
+      "git_blob_sha1": "491fbe8840d6952ffa650823207100e4226307e6",
+      "size": 80447
+    },
+    {
+      "path": "reports/strat01/audits/20261125T143827Z.json",
+      "git_blob_sha1": "0cb3bd88d530d4417b6d22e07bbc4e3bbf247ad8",
+      "size": 81073
+    },
+    {
+      "path": "reports/strat01/audits/20261125T145844Z.json",
+      "git_blob_sha1": "9dcb2c8066c7105a8cfb7afb9099b1cfaed2ac17",
+      "size": 81609
+    },
+    {
+      "path": "reports/strat01/audits/20261126T003133Z.json",
+      "git_blob_sha1": "807d0b97cbbff05b482e9a7db49d0fd30ccf4196",
+      "size": 82234
+    },
+    {
+      "path": "reports/strat01/audits/20261126T085505Z.json",
+      "git_blob_sha1": "197031a877cb7aa48fc899bc77918e0df3399a0d",
+      "size": 82744
+    },
+    {
+      "path": "reports/strat01/audits/20261126T140159Z.json",
+      "git_blob_sha1": "eeeecc740602035eaca9cb016e388c06fee239c5",
+      "size": 83370
+    },
+    {
+      "path": "reports/strat01/audits/20261126T215642Z.json",
+      "git_blob_sha1": "ea7f282393d0bfc6463ca2be86c2f5f8f5f8e4d5",
+      "size": 83996
+    },
+    {
+      "path": "reports/strat01/audits/20261127T004052Z.json",
+      "git_blob_sha1": "8ed3b341639dc7a7fce4e78d54a1fe85e2c8dd4c",
+      "size": 84565
+    },
+    {
+      "path": "reports/strat01/audits/20261127T090633Z.json",
+      "git_blob_sha1": "0d0a55680256d1768ae886792e70069b3f6f5fc9",
+      "size": 85191
+    },
+    {
+      "path": "reports/strat01/audits/20261127T140015Z.json",
+      "git_blob_sha1": "306f1fb97590b58884b5ee2d37f07befaaf78ca1",
+      "size": 85762
+    },
+    {
+      "path": "reports/strat01/audits/20261127T213910Z.json",
+      "git_blob_sha1": "0c99dc2a6e34e2d24565b3b9d643d7f369050ad9",
+      "size": 86388
+    },
+    {
+      "path": "reports/strat01/audits/20261128T000704Z.json",
+      "git_blob_sha1": "12dcb5a3d3987fe5c117f1b8b24609b3eb2d248b",
+      "size": 86955
+    },
+    {
+      "path": "reports/strat01/audits/20261128T080538Z.json",
+      "git_blob_sha1": "dd46a049872ebf23714a32163ea76e3749911118",
+      "size": 87578
+    },
+    {
+      "path": "reports/strat01/audits/20261128T165856Z.json",
+      "git_blob_sha1": "cd9db4896bd25bf38712da8ef3040d3f6493dcd5",
+      "size": 88203
+    },
+    {
+      "path": "reports/strat01/audits/20261129T012450Z.json",
+      "git_blob_sha1": "84540621dd506ca73b51ad6d901604cb0bc59425",
+      "size": 88829
+    },
+    {
+      "path": "reports/strat01/audits/20261129T014005Z.json",
+      "git_blob_sha1": "166e5736be3e2c849ac68127e2b850b4e2a53275",
+      "size": 89363
+    },
+    {
+      "path": "reports/strat01/audits/20261129T133433Z.json",
+      "git_blob_sha1": "eb41741db0710de963d3ae0fd8e0d3fd7a6e2edf",
+      "size": 89989
+    },
+    {
+      "path": "reports/strat01/audits/20261129T134752Z.json",
+      "git_blob_sha1": "34bf7ab0bae1c4d7afede19f75ddbed088b4047f",
+      "size": 90523
+    },
+    {
+      "path": "reports/strat01/audits/20261129T224430Z.json",
+      "git_blob_sha1": "661a81f0705ceec377a9f6c801d40e2985178c58",
+      "size": 91149
+    },
+    {
+      "path": "reports/strat01/audits/20261129T225412Z.json",
+      "git_blob_sha1": "bb648c817436afe9a4a432301e6c504a3fb0936a",
+      "size": 91685
+    },
+    {
+      "path": "reports/strat01/audits/20261130T084402Z.json",
+      "git_blob_sha1": "5ce184da40079f1655c529824c392378b0049df4",
+      "size": 92310
+    },
+    {
+      "path": "reports/strat01/audits/20261201T023932Z.json",
+      "git_blob_sha1": "2965ab851b30261c951f674972fc840a3e21b368",
+      "size": 92936
+    },
+    {
+      "path": "reports/strat01/audits/20261201T031254Z.json",
+      "git_blob_sha1": "70e15a9317f3bdedcb540bff24c624d2ca31fb00",
+      "size": 93472
+    },
+    {
+      "path": "reports/strat01/audits/20261201T225214Z.json",
+      "git_blob_sha1": "3b13cc3812987f642a18421bb2606b2643ede8b8",
+      "size": 94100
+    },
+    {
+      "path": "reports/strat01/audits/20261201T231255Z.json",
+      "git_blob_sha1": "75a79a183103694b3e000c70c2259a9d347afbd3",
+      "size": 94636
+    },
+    {
+      "path": "reports/strat01/audits/20261202T214407Z.json",
+      "git_blob_sha1": "be0fe60188b5c85baf81dc815e6a255e4fd55efe",
+      "size": 95262
+    },
+    {
+      "path": "reports/strat01/audits/20261202T220511Z.json",
+      "git_blob_sha1": "41bf388a0c2baad0246f322124fadc5f2b413c85",
+      "size": 95796
+    },
+    {
+      "path": "reports/strat01/audits/20261204T011416Z.json",
+      "git_blob_sha1": "904e017cea6e6585f633afc4e852c5aa1e5fc9fd",
+      "size": 96422
+    },
+    {
+      "path": "reports/strat01/audits/20261204T013007Z.json",
+      "git_blob_sha1": "71904eb44393608f16963932145d0db741293f84",
+      "size": 96956
+    },
+    {
+      "path": "reports/strat01/audits/20261204T135452Z.json",
+      "git_blob_sha1": "c14a636bd02f54b852b30d8d088c5f616c5fd212",
+      "size": 97582
+    },
+    {
+      "path": "reports/strat01/audits/20261204T135742Z.json",
+      "git_blob_sha1": "5d836ffba536f3513e6077bba48ab71d79eaace2",
+      "size": 98116
+    },
+    {
+      "path": "reports/strat01/audits/20261204T232113Z.json",
+      "git_blob_sha1": "8eb86243b365b0351c36ed1578dd43a77dc84810",
+      "size": 98744
+    },
+    {
+      "path": "reports/strat01/audits/20261204T233210Z.json",
+      "git_blob_sha1": "afdfb230891b1dd6e9060fe1b1128371f8928c2b",
+      "size": 99280
+    },
+    {
+      "path": "reports/strat01/audits/20261205T080346Z.json",
+      "git_blob_sha1": "7a80e6a0fb4d77a284e914cf95625e88c5337a5c",
+      "size": 99903
+    },
+    {
+      "path": "reports/strat01/audits/20261205T171846Z.json",
+      "git_blob_sha1": "09734a7adbc45eea2279f3f838e53f13ac9cbd32",
+      "size": 100529
+    },
+    {
+      "path": "reports/strat01/audits/20261205T173025Z.json",
+      "git_blob_sha1": "a5d42950ec5d3923bb6ace2f22b94603aa66e92c",
+      "size": 101063
+    },
+    {
+      "path": "reports/strat01/audits/20261206T014718Z.json",
+      "git_blob_sha1": "ee135cf49fde23d64b5c9d8cbbeaf3c3eff1a00a",
+      "size": 101689
+    },
+    {
+      "path": "reports/strat01/audits/20261206T015404Z.json",
+      "git_blob_sha1": "f22c38b8f9d0b15ae4561d0c45ed4b3a5f225c41",
+      "size": 102223
+    },
+    {
+      "path": "reports/strat01/audits/20261206T134330Z.json",
+      "git_blob_sha1": "b336876eb29d6447bef98bc4716427db6b9df090",
+      "size": 102849
+    },
+    {
+      "path": "reports/strat01/audits/20261206T135757Z.json",
+      "git_blob_sha1": "9a08b7601c59365b9e3edccd7c1d5fe9e720a09d",
+      "size": 103383
+    },
+    {
+      "path": "reports/strat01/audits/20261206T224958Z.json",
+      "git_blob_sha1": "2b5cecef5743d0c58c048f7a6697564f710b5977",
+      "size": 104011
+    },
+    {
+      "path": "reports/strat01/audits/20261206T225651Z.json",
+      "git_blob_sha1": "13142dfe43618c93f8e39741bda1fc8c471e629c",
+      "size": 104547
+    },
+    {
+      "path": "reports/strat01/audits/20261207T083636Z.json",
+      "git_blob_sha1": "978d5c2d02238c82d1bb0da50a5a5395a348bb0c",
+      "size": 105172
+    },
+    {
+      "path": "reports/strat01/audits/20261208T021929Z.json",
+      "git_blob_sha1": "bf72a54e8f6a0de8b2817a0b8585f9a9022fb92a",
+      "size": 105798
+    },
+    {
+      "path": "reports/strat01/audits/20261208T023623Z.json",
+      "git_blob_sha1": "73713a58d2d219ce3f024f735a61ea177a33364a",
+      "size": 106332
+    },
+    {
+      "path": "reports/strat01/audits/20261208T154125Z.json",
+      "git_blob_sha1": "5fc61fde7860f5e0fd6f1084f903f72a60b7568e",
+      "size": 106960
+    },
+    {
+      "path": "reports/strat01/audits/20261208T155807Z.json",
+      "git_blob_sha1": "e801fcc3eb49848a074435077a36e308172ecd9d",
+      "size": 107496
+    },
+    {
+      "path": "reports/strat01/audits/20261209T015716Z.json",
+      "git_blob_sha1": "4ab37cb465861f50c20d2b7d6ac2a7ba494dbbfd",
+      "size": 108122
+    },
+    {
+      "path": "reports/strat01/audits/20261209T020902Z.json",
+      "git_blob_sha1": "02c58dfd54ffc90e4c2a0aac71d26eb80f786450",
+      "size": 108656
+    },
+    {
+      "path": "reports/strat01/audits/20261209T180354Z.json",
+      "git_blob_sha1": "2ed3d4a8989dd7df23513e531a5bc2a637cdfff2",
+      "size": 109282
+    },
+    {
+      "path": "reports/strat01/audits/20261209T182830Z.json",
+      "git_blob_sha1": "e8e8c839fcecba0fa3ea17171e52250534039bdd",
+      "size": 109816
+    },
+    {
+      "path": "reports/strat01/audits/20261210T085434Z.json",
+      "git_blob_sha1": "91cdfda035101bc64066450f8464fcd84f853f85",
+      "size": 110441
+    },
+    {
+      "path": "reports/strat01/audits/20261211T055854Z.json",
+      "git_blob_sha1": "9a83ff078a413e432b0b4e766adbedaec68389fc",
+      "size": 110919
+    },
+    {
+      "path": "reports/strat01/audits/20261211T061116Z.json",
+      "git_blob_sha1": "ed77f81c3a621c2d020e34f5e6dc469e814eeeef",
+      "size": 111397
+    },
+    {
+      "path": "reports/strat01/audits/20261212T014005Z.json",
+      "git_blob_sha1": "f2a46b9d071813e26197233483cf98b5ba9e0654",
+      "size": 111875
+    },
+    {
+      "path": "reports/strat01/audits/20261212T015520Z.json",
+      "git_blob_sha1": "1ff43451180b7c4897e5092772a494d7753775f4",
+      "size": 112353
+    },
+    {
+      "path": "reports/strat01/audits/20261212T195156Z.json",
+      "git_blob_sha1": "efaeb3c0c514bcae015df38fe6f1e86476e7849c",
+      "size": 112831
+    },
+    {
+      "path": "reports/strat01/audits/20261212T200844Z.json",
+      "git_blob_sha1": "707c4a015a0eeb6e8a6e73650f885c8a0bc5804b",
+      "size": 113309
+    },
+    {
+      "path": "reports/strat01/audits/20261213T084443Z.json",
+      "git_blob_sha1": "2ed327f0ed06d0c5aee212bed2c01057d47492d9",
+      "size": 113787
+    },
+    {
+      "path": "reports/strat01/audits/20261213T085351Z.json",
+      "git_blob_sha1": "ed07f0ce737b80d5b79d35086c0e3ab192fb9ad9",
+      "size": 114265
+    },
+    {
+      "path": "reports/strat01/audits/20261214T035209Z.json",
+      "git_blob_sha1": "8b639bb543769828a363330fb21af135e10fa6fc",
+      "size": 114743
+    },
+    {
+      "path": "reports/strat01/audits/20261214T035928Z.json",
+      "git_blob_sha1": "297a908a42fb7ad87447310c2dfe1253f7a8ef00",
+      "size": 115221
+    },
+    {
+      "path": "reports/strat01/audits/20261214T211302Z.json",
+      "git_blob_sha1": "99bbf33131c4adbf0d5cf68ba016799dd1a02c3c",
+      "size": 115699
+    },
+    {
+      "path": "reports/strat01/audits/20261214T214107Z.json",
+      "git_blob_sha1": "075df01843dea8c9921d1e42dbf4528725af7d71",
+      "size": 116177
+    },
+    {
+      "path": "reports/strat01/audits/20261215T193959Z.json",
+      "git_blob_sha1": "b5a3b3c5bfe6667dd706664084b612f7c5c144a0",
+      "size": 116655
+    },
+    {
+      "path": "reports/strat01/audits/20261215T195152Z.json",
+      "git_blob_sha1": "e82dc6e9c9e4053cd418c5d6490ff65f185f522d",
+      "size": 117133
+    },
+    {
+      "path": "reports/strat01/audits/20261216T091427Z.json",
+      "git_blob_sha1": "15432c11b04e103eb3de94c3281fbc5c7a038092",
+      "size": 117611
+    },
+    {
+      "path": "reports/strat01/audits/20261216T092102Z.json",
+      "git_blob_sha1": "57e6d329473d051106d54c26645b22b321f44437",
+      "size": 118089
+    },
+    {
+      "path": "reports/strat01/audits/20261216T211517Z.json",
+      "git_blob_sha1": "fb0c720854cd0529de3936c72da76e4758f0b27b",
+      "size": 118567
+    },
+    {
+      "path": "reports/strat01/audits/20261216T212451Z.json",
+      "git_blob_sha1": "047c53edf9c3e555a4412745423f600bc382230a",
+      "size": 119045
+    },
+    {
+      "path": "reports/strat01/audits/20261217T060919Z.json",
+      "git_blob_sha1": "63d9818c66dbae10e8cfd43325b4c3a57d9f3911",
+      "size": 119523
+    },
+    {
+      "path": "reports/strat01/audits/20261217T063940Z.json",
+      "git_blob_sha1": "b3122cc427f97329c30da914600495c97f0bee89",
+      "size": 120001
+    },
+    {
+      "path": "reports/strat01/audits/20261217T151228Z.json",
+      "git_blob_sha1": "27632490357ed98a24f5365f951911672bf76b77",
+      "size": 120479
+    },
+    {
+      "path": "reports/strat01/audits/20261217T152320Z.json",
+      "git_blob_sha1": "ad14e99708a56e8b66978f40e7fcb87bb7dd5f92",
+      "size": 120957
+    },
+    {
+      "path": "reports/strat01/audits/20261217T203833Z.json",
+      "git_blob_sha1": "367a9bc0f856a1ee5ddad9c66734c9a8985077fa",
+      "size": 121435
+    },
+    {
+      "path": "reports/strat01/audits/20261217T204813Z.json",
+      "git_blob_sha1": "c87914c73617cff8e45e65b0918a2f843831546e",
+      "size": 121913
+    },
+    {
+      "path": "reports/strat01/audits/20261218T053826Z.json",
+      "git_blob_sha1": "2478812c8dc455c18abd4e0a81423e451f2ec5b4",
+      "size": 122391
+    },
+    {
+      "path": "reports/strat01/audits/20261218T055552Z.json",
+      "git_blob_sha1": "0519de885d5fe7e7900c240eb5d8481d8a364f70",
+      "size": 122869
+    },
+    {
+      "path": "reports/strat01/audits/20261218T150740Z.json",
+      "git_blob_sha1": "1a8bc9243793c1a63f950811afa0499a646462d9",
+      "size": 123347
+    },
+    {
+      "path": "reports/strat01/audits/20261218T152144Z.json",
+      "git_blob_sha1": "078bb4f6f020daa51b0fede18fe449256b39b004",
+      "size": 123825
+    },
+    {
+      "path": "reports/strat01/audits/20261218T203803Z.json",
+      "git_blob_sha1": "1b2f88fa02b5c2cdfc351087606995c9033cf3e9",
+      "size": 124303
+    },
+    {
+      "path": "reports/strat01/audits/20261218T204851Z.json",
+      "git_blob_sha1": "1c4cc167e5521e25409ebeffc7a78d3086858a4b",
+      "size": 124781
+    },
+    {
+      "path": "reports/strat01/audits/20261219T052843Z.json",
+      "git_blob_sha1": "e39f1936dae62856cf276627ea33bc6dbe0216fc",
+      "size": 125259
+    },
+    {
+      "path": "reports/strat01/audits/20261219T054444Z.json",
+      "git_blob_sha1": "23ce13eebc0e3f7f05b5118780553e2992d9fd35",
+      "size": 125737
+    },
+    {
+      "path": "reports/strat01/audits/20261219T142226Z.json",
+      "git_blob_sha1": "ce387b7aa8ded8f3ae35dcfb6372f82272d098e7",
+      "size": 126215
+    },
+    {
+      "path": "reports/strat01/audits/20261219T144044Z.json",
+      "git_blob_sha1": "58d82ba59f62eaab767c3e8d6be2e339155c139e",
+      "size": 126693
+    },
+    {
+      "path": "reports/strat01/audits/20261219T195328Z.json",
+      "git_blob_sha1": "4a579418b0030044ed09132e97018b80478e2f5d",
+      "size": 127171
+    },
+    {
+      "path": "reports/strat01/audits/20261219T195744Z.json",
+      "git_blob_sha1": "3e8bc3e49aeea86c8b44719852f052d10e362393",
+      "size": 127649
+    },
+    {
+      "path": "reports/strat01/audits/20261219T231141Z.json",
+      "git_blob_sha1": "d966733cfeaaa9d1294c07cab580fcefe904050d",
+      "size": 128127
+    },
+    {
+      "path": "reports/strat01/audits/20261219T233349Z.json",
+      "git_blob_sha1": "0e3f7268ffdd2361f5a4ff5c708a236fbf3a048f",
+      "size": 128605
+    },
+    {
+      "path": "reports/strat01/audits/20261220T051954Z.json",
+      "git_blob_sha1": "9673024dd6ba007cefcaa85f8770baabf4a22075",
+      "size": 129083
+    },
+    {
+      "path": "reports/strat01/audits/20261220T054013Z.json",
+      "git_blob_sha1": "402d3632af4395c6a868aabbe4d03c219c9c4e18",
+      "size": 129561
+    },
+    {
+      "path": "reports/strat01/audits/20261220T144010Z.json",
+      "git_blob_sha1": "bdf1e906a7a95514cd47995242e932dd46fc8bb8",
+      "size": 130039
+    },
+    {
+      "path": "reports/strat01/audits/20261220T145206Z.json",
+      "git_blob_sha1": "5665678a0faf5bb3df47ac69182bd6a0a3eabbf9",
+      "size": 130517
+    },
+    {
+      "path": "reports/strat01/audits/20261220T201120Z.json",
+      "git_blob_sha1": "d42b91a18d69c79af4bb5bb72bd651ba18cddfa2",
+      "size": 130995
+    },
+    {
+      "path": "reports/strat01/audits/20261220T201850Z.json",
+      "git_blob_sha1": "fb0c0dbc56f1bdbd2e634deac83de0dc0c082409",
+      "size": 131473
+    },
+    {
+      "path": "reports/strat01/audits/20261220T234224Z.json",
+      "git_blob_sha1": "43dea4df57d4a0a8577456bf52f3e851f6290041",
+      "size": 131951
+    },
+    {
+      "path": "reports/strat01/audits/20261220T235155Z.json",
+      "git_blob_sha1": "423e0855b5c89bc1546597a25c7e719a4716a0c6",
+      "size": 132429
+    },
+    {
+      "path": "reports/strat01/audits/20261221T055505Z.json",
+      "git_blob_sha1": "9d51f73707d9749e08887aa3b05f69d3fa3842fe",
+      "size": 132907
+    },
+    {
+      "path": "reports/strat01/audits/20261221T062209Z.json",
+      "git_blob_sha1": "89985fac488773e543d2167ea945428609237761",
+      "size": 133385
+    },
+    {
+      "path": "reports/strat01/audits/20261221T175921Z.json",
+      "git_blob_sha1": "58460a786f9bd07a599ab626f8a34992ab913aaa",
+      "size": 133863
+    },
+    {
+      "path": "reports/strat01/audits/20261221T181355Z.json",
+      "git_blob_sha1": "fa039d350de1a94e965c0ce8263cbcb15300280f",
+      "size": 134341
+    },
+    {
+      "path": "reports/strat01/audits/20261222T021337Z.json",
+      "git_blob_sha1": "82730e819b165a6a37de4fddcfb56a6cc2d97321",
+      "size": 134819
+    },
+    {
+      "path": "reports/strat01/audits/20261222T022529Z.json",
+      "git_blob_sha1": "9e5bb95e9b235bffed2d77af2714539199fa0313",
+      "size": 135297
+    },
+    {
+      "path": "reports/strat01/audits/20261222T114845Z.json",
+      "git_blob_sha1": "a45a150da39668abb974c2011909cafafa4ac4db",
+      "size": 135775
+    },
+    {
+      "path": "reports/strat01/audits/20261222T120809Z.json",
+      "git_blob_sha1": "d715dfb92115234bb21498e2d5a44ed38386331e",
+      "size": 136253
+    },
+    {
+      "path": "reports/strat01/audits/20261222T192809Z.json",
+      "git_blob_sha1": "da0a3f43b2b07dd83a2a8ad9200dd6d00bb29ca9",
+      "size": 136731
+    },
+    {
+      "path": "reports/strat01/audits/20261222T193914Z.json",
+      "git_blob_sha1": "957294a3e2b7b98513a8a19c4b0c2da88d5aec48",
+      "size": 137209
+    },
+    {
+      "path": "reports/strat01/audits/20261223T003418Z.json",
+      "git_blob_sha1": "2d41008f2b9dbd769857160abb7fc4c43ff663e5",
+      "size": 137687
+    },
+    {
+      "path": "reports/strat01/audits/20261223T004639Z.json",
+      "git_blob_sha1": "d858e88fb4a4a46d73149e6780fc81e69c71990d",
+      "size": 138165
+    },
+    {
+      "path": "reports/strat01/audits/20261223T063701Z.json",
+      "git_blob_sha1": "32d4c94c8fcc7dff0358518b3281e281b33a5df6",
+      "size": 138643
+    },
+    {
+      "path": "reports/strat01/audits/20261223T113916Z.json",
+      "git_blob_sha1": "ce71318c8235ad6d2acd4bb5ec8b74d9c46d739b",
+      "size": 139121
+    },
+    {
+      "path": "reports/strat01/audits/20261223T155949Z.json",
+      "git_blob_sha1": "0967ccec0a71988ab8d9a698b1dd8d01374f0183",
+      "size": 139599
+    },
+    {
+      "path": "reports/strat01/audits/20261223T190937Z.json",
+      "git_blob_sha1": "b5b17ceebe1975eb83cd0c64927fc452b1fd6d44",
+      "size": 140077
+    },
+    {
+      "path": "reports/strat01/audits/20261223T213638Z.json",
+      "git_blob_sha1": "c091daeedf7083eee3ea0bec671e38583f2ff9cd",
+      "size": 140555
+    },
+    {
+      "path": "reports/strat01/audits/20261224T003039Z.json",
+      "git_blob_sha1": "66a6016e84e580a00d5db9110459fe5580592fe0",
+      "size": 141033
+    },
+    {
+      "path": "reports/strat01/audits/20261224T064550Z.json",
+      "git_blob_sha1": "30fd71665fcb66557bb37f8c91c662631b2f91f8",
+      "size": 141511
+    },
+    {
+      "path": "reports/strat01/audits/20261224T114319Z.json",
+      "git_blob_sha1": "84d52f2d8881f135ab02f7b619c3a719a9e8cbbb",
+      "size": 141989
+    },
+    {
+      "path": "reports/strat01/audits/20261224T155606Z.json",
+      "git_blob_sha1": "b2f646d38fbb1c087fc8ae4b26d8f6e1d61dee00",
+      "size": 142467
+    },
+    {
+      "path": "reports/strat01/audits/20261224T185747Z.json",
+      "git_blob_sha1": "125a65736d77894c18eb6aff04cc1977451eae84",
+      "size": 142945
+    },
+    {
+      "path": "reports/strat01/audits/20261224T213437Z.json",
+      "git_blob_sha1": "ce0deae72398740786d79f9dd7b01f567041537f",
+      "size": 143423
+    },
+    {
+      "path": "reports/strat01/audits/20261225T002256Z.json",
+      "git_blob_sha1": "e4d4171508550a2ea78b3e7b5493ff3dd1654095",
+      "size": 143901
+    },
+    {
+      "path": "reports/strat01/audits/20261225T063925Z.json",
+      "git_blob_sha1": "4a745001efb67c9d5f5506c6635e7e42a77827cc",
+      "size": 144379
+    },
+    {
+      "path": "reports/strat01/audits/20261225T070016Z.json",
+      "git_blob_sha1": "2eccf99a0b41e1ce52658e4393ed06964d2c3041",
+      "size": 144857
+    },
+    {
+      "path": "reports/strat01/audits/20261225T155004Z.json",
+      "git_blob_sha1": "b3fad131acf15cfa4fa12dac36f971c38700ff29",
+      "size": 145335
+    },
+    {
+      "path": "reports/strat01/audits/20261225T155916Z.json",
+      "git_blob_sha1": "a99f020623ec2ab1964177f023ec9a277aa8390d",
+      "size": 145813
+    },
+    {
+      "path": "reports/strat01/audits/20261225T212302Z.json",
+      "git_blob_sha1": "700f7c139171427251b37ba8899b0502a43af111",
+      "size": 146291
+    },
+    {
+      "path": "reports/strat01/audits/20261225T213728Z.json",
+      "git_blob_sha1": "640fd62ea3952b9533c57c290a8dffaa8e098cbd",
+      "size": 146769
+    },
+    {
+      "path": "reports/strat01/audits/20261226T061607Z.json",
+      "git_blob_sha1": "1f5b006004847a1b632cd2b89d209986415b6110",
+      "size": 147247
+    },
+    {
+      "path": "reports/strat01/audits/20261226T064220Z.json",
+      "git_blob_sha1": "1cc2c56d84a812e3d68580755ee6a6ac3124407e",
+      "size": 147725
+    },
+    {
+      "path": "reports/strat01/audits/20261226T145908Z.json",
+      "git_blob_sha1": "e4ed5458dea7b67cb1f9b31bbc7ad199755cd324",
+      "size": 148203
+    },
+    {
+      "path": "reports/strat01/audits/20261226T151751Z.json",
+      "git_blob_sha1": "9fb5cac98515a06259000df94204828316e52a3c",
+      "size": 148681
+    },
+    {
+      "path": "reports/strat01/audits/20261226T201218Z.json",
+      "git_blob_sha1": "198c5990113c55dad674df148f92f635740292a9",
+      "size": 149159
+    },
+    {
+      "path": "reports/strat01/audits/20261226T202849Z.json",
+      "git_blob_sha1": "03f03b5c9921ad4cb6d3a0fbe929c5ed7b951536",
+      "size": 149637
+    },
+    {
+      "path": "reports/strat01/audits/20261226T234701Z.json",
+      "git_blob_sha1": "6e9407de3ab3328433fa8d0125fa852a1d2e63dd",
+      "size": 150115
+    },
+    {
+      "path": "reports/strat01/audits/20261227T000634Z.json",
+      "git_blob_sha1": "422ce7887ab9513164eef0cfaeda1fe518b31882",
+      "size": 150593
+    },
+    {
+      "path": "reports/strat01/audits/20261227T060251Z.json",
+      "git_blob_sha1": "f9d3f89120382067cbe3e1118b1e5998f840fca5",
+      "size": 151071
+    },
+    {
+      "path": "reports/strat01/audits/20261227T063659Z.json",
+      "git_blob_sha1": "2930d8f6d022e4f75948d02848367dddfdb4c3f2",
+      "size": 151549
+    },
+    {
+      "path": "reports/strat01/audits/20261227T152746Z.json",
+      "git_blob_sha1": "552a3da291244e1e29d1650572ade63966df42b9",
+      "size": 152027
+    },
+    {
+      "path": "reports/strat01/audits/20261227T154005Z.json",
+      "git_blob_sha1": "c3989b4d729e2126e8088145e6eabef8f51002a2",
+      "size": 152505
+    },
+    {
+      "path": "reports/strat01/audits/20261227T204757Z.json",
+      "git_blob_sha1": "8405e890d63f7437928432d834c388bd7be29916",
+      "size": 152983
+    },
+    {
+      "path": "reports/strat01/audits/20261227T210231Z.json",
+      "git_blob_sha1": "101a47f34cbbb98ad4331a8ead7278b53858d0b0",
+      "size": 153461
+    },
+    {
+      "path": "reports/strat01/forward/20261027T095359Z.json",
+      "git_blob_sha1": "694ca960e5c24f0e9294173272d00c80fad264cf",
+      "size": 5333
+    },
+    {
+      "path": "reports/strat01/forward/20261027T180617Z.json",
+      "git_blob_sha1": "fbb4bc3de23e8d95da99b0ddf26712cd648042e0",
+      "size": 5343
+    },
+    {
+      "path": "reports/strat01/forward/20261027T235127Z.json",
+      "git_blob_sha1": "280a92875589bc1121a35c5d5f9261722b6384a5",
+      "size": 5336
+    },
+    {
+      "path": "reports/strat01/forward/20261028T055616Z.json",
+      "git_blob_sha1": "a0bc26541e65a9e9651ba7b05225a9c4a1fe6949",
+      "size": 5811
+    },
+    {
+      "path": "reports/strat01/forward/20261028T151317Z.json",
+      "git_blob_sha1": "8e691e263897f2014187544f33676d357bcc580d",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261028T211054Z.json",
+      "git_blob_sha1": "72cb16f77b241c01df3c23c74dfe24c4214839d6",
+      "size": 5808
+    },
+    {
+      "path": "reports/strat01/forward/20261029T060125Z.json",
+      "git_blob_sha1": "444cca6227d35c72610e79d0717b3594a4cc8fc4",
+      "size": 5807
+    },
+    {
+      "path": "reports/strat01/forward/20261029T151825Z.json",
+      "git_blob_sha1": "8597cc1e7ebf5d2dd79b687f8aa2e6a3aa5f17bd",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261029T211429Z.json",
+      "git_blob_sha1": "d0f11e5a361fd67ac70ba81169b3549cba0c04cc",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261030T060154Z.json",
+      "git_blob_sha1": "01d1de4e8be205e8ced3348ff3266e5612ff8523",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261030T150712Z.json",
+      "git_blob_sha1": "07d62a691197229ccc76d9260c779410ca8570b7",
+      "size": 5811
+    },
+    {
+      "path": "reports/strat01/forward/20261030T205350Z.json",
+      "git_blob_sha1": "e1ed728b918321a8547fd816afcfaa5309a4612c",
+      "size": 5809
+    },
+    {
+      "path": "reports/strat01/forward/20261031T055708Z.json",
+      "git_blob_sha1": "ddb1291f23a4f2b87cf0084630d3d4da1f143bdf",
+      "size": 5811
+    },
+    {
+      "path": "reports/strat01/forward/20261031T143559Z.json",
+      "git_blob_sha1": "ec0dab71a8f28baca53219a86802eff7916bec8b",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261031T164206Z.json",
+      "git_blob_sha1": "1b08a290098e7bd3edd42ef6197f3b3216e0d2db",
+      "size": 5412
+    },
+    {
+      "path": "reports/strat01/forward/20261031T200616Z.json",
+      "git_blob_sha1": "56b2384773dd259434f7f3f862d449d20079b25c",
+      "size": 4992
+    },
+    {
+      "path": "reports/strat01/forward/20261031T232828Z.json",
+      "git_blob_sha1": "ca6d73527c3e880fdc144084929bead04417111c",
+      "size": 4991
+    },
+    {
+      "path": "reports/strat01/forward/20261101T003741Z.json",
+      "git_blob_sha1": "9fbe3f9aa800a4f95be519524d6c8f19f6addfa5",
+      "size": 4598
+    },
+    {
+      "path": "reports/strat01/forward/20261101T044629Z.json",
+      "git_blob_sha1": "17f7a5d8311a93f35165ee6279a705f557b6caef",
+      "size": 5416
+    },
+    {
+      "path": "reports/strat01/forward/20261101T062536Z.json",
+      "git_blob_sha1": "872e246327c8b30b3b9d16183afd3f87bf030c40",
+      "size": 5810
+    },
+    {
+      "path": "reports/strat01/forward/20261101T083900Z.json",
+      "git_blob_sha1": "ba852c75e29725a01f6d07f16da58b0d80807d25",
+      "size": 5412
+    },
+    {
+      "path": "reports/strat01/forward/20261101T124945Z.json",
+      "git_blob_sha1": "b9501ac001b76f01acdebdc500e7c67ea7a094bf",
+      "size": 5414
+    },
+    {
+      "path": "reports/strat01/forward/20261101T161651Z.json",
+      "git_blob_sha1": "462df8b42fd5f08e37d13da569ec1d1ce9b8e4c2",
+      "size": 5417
+    },
+    {
+      "path": "reports/strat01/forward/20261101T203711Z.json",
+      "git_blob_sha1": "560b44659fbba989e156dd388c8dc3f114154c75",
+      "size": 5809
+    },
+    {
+      "path": "reports/strat01/forward/20261102T062710Z.json",
+      "git_blob_sha1": "66a4df6c74a94e0cf46d10fdf62fd2240ffb25f5",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261102T065233Z.json",
+      "git_blob_sha1": "083898ef73b20f85a772d949dc6bcac7decb09f0",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261102T183140Z.json",
+      "git_blob_sha1": "8bcdb39493c40f0278a7741d9b2c1baf3eaebf93",
+      "size": 5811
+    },
+    {
+      "path": "reports/strat01/forward/20261102T185048Z.json",
+      "git_blob_sha1": "3840c8d37a5b0b54bc7905fc52ec16f7f7d5cb40",
+      "size": 5811
+    },
+    {
+      "path": "reports/strat01/forward/20261103T022801Z.json",
+      "git_blob_sha1": "f2da482696800bfbc9485fe499aa5c38e774d117",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261103T023927Z.json",
+      "git_blob_sha1": "dd48b194c9339909a6e1ece8f6cebbea2ea6c5b2",
+      "size": 5811
+    },
+    {
+      "path": "reports/strat01/forward/20261103T120450Z.json",
+      "git_blob_sha1": "903f5a8ae9801ee33058a8bdecb086a1d35983c2",
+      "size": 5810
+    },
+    {
+      "path": "reports/strat01/forward/20261103T193907Z.json",
+      "git_blob_sha1": "c6e0a14c963892e3e99f784ed0ece10f5216ba01",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261103T195021Z.json",
+      "git_blob_sha1": "dece80807266fa787cdbe4df5f647f0b6cd48b7e",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261104T004228Z.json",
+      "git_blob_sha1": "e505d398ace9258f351eb8567fad124ea471e6a7",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261104T121807Z.json",
+      "git_blob_sha1": "d3940208c5c1c576734f95a2e88ae83690242f0c",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261104T195435Z.json",
+      "git_blob_sha1": "321531ee6847e3e63b21bfdb100dc889b4ff130e",
+      "size": 5806
+    },
+    {
+      "path": "reports/strat01/forward/20261104T200333Z.json",
+      "git_blob_sha1": "b00ea8b2017063eb447be41b3885988cf0de44a1",
+      "size": 5810
+    },
+    {
+      "path": "reports/strat01/forward/20261105T005630Z.json",
+      "git_blob_sha1": "18c9d230d94882c5b959877e1919aae275791621",
+      "size": 5811
+    },
+    {
+      "path": "reports/strat01/forward/20261105T123241Z.json",
+      "git_blob_sha1": "54be74182273f3d3cedcc538d7eeb585046db3ea",
+      "size": 5807
+    },
+    {
+      "path": "reports/strat01/forward/20261105T201817Z.json",
+      "git_blob_sha1": "9f490f5b57dd0cbd87ee33db9f0e6a86f72e20e4",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261106T010828Z.json",
+      "git_blob_sha1": "d83e9a3b098a15c05638724a1c86ee936ede61ca",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261106T070015Z.json",
+      "git_blob_sha1": "e78c6163041dcd1e0e40864e8f2b9bf18d77e680",
+      "size": 5809
+    },
+    {
+      "path": "reports/strat01/forward/20261106T123006Z.json",
+      "git_blob_sha1": "8183dc7c94d182f477ad851d9edded84900b92ba",
+      "size": 5810
+    },
+    {
+      "path": "reports/strat01/forward/20261106T160023Z.json",
+      "git_blob_sha1": "5d74ade7a8c9e3c46fba175d3d40175a094a2b8f",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261106T213739Z.json",
+      "git_blob_sha1": "b69d38bfa8148244b80769e775cb3f58c1aae868",
+      "size": 5810
+    },
+    {
+      "path": "reports/strat01/forward/20261107T002208Z.json",
+      "git_blob_sha1": "004057f4780b39e353097178adea4ea3c6b03f18",
+      "size": 5809
+    },
+    {
+      "path": "reports/strat01/forward/20261107T061418Z.json",
+      "git_blob_sha1": "39c2f2c1e64f65207cd0e8740618e87c16a6a187",
+      "size": 5810
+    },
+    {
+      "path": "reports/strat01/forward/20261107T063751Z.json",
+      "git_blob_sha1": "8a52b0eb215205f6af09327b9341dc2cef399036",
+      "size": 5810
+    },
+    {
+      "path": "reports/strat01/forward/20261107T145717Z.json",
+      "git_blob_sha1": "ee2c8f4cb15e6567ac9e7bb408717abed8ecf6d6",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261107T151112Z.json",
+      "git_blob_sha1": "05d34d8ea373c977aaa378631e9754555c195783",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261107T201835Z.json",
+      "git_blob_sha1": "5b67a9ae614eda94c9bf3ae7b78c66b1b6ff9b80",
+      "size": 5807
+    },
+    {
+      "path": "reports/strat01/forward/20261108T061947Z.json",
+      "git_blob_sha1": "84de0e550caaffb8753501c48f8d85471be8b427",
+      "size": 5808
+    },
+    {
+      "path": "reports/strat01/forward/20261108T064325Z.json",
+      "git_blob_sha1": "833ec50baa1ce00ac4f7c996ef1cf72346603f1b",
+      "size": 5808
+    },
+    {
+      "path": "reports/strat01/forward/20261108T152250Z.json",
+      "git_blob_sha1": "cb1901bcb189854530ae4bf703a24db2885d3fd5",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261108T153620Z.json",
+      "git_blob_sha1": "692eaafb7b63c6e6a28a0967a87466bdb6a08a9f",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261108T203707Z.json",
+      "git_blob_sha1": "a705b5bd6e817767d572fc28d833d3a6cd2ab039",
+      "size": 5809
+    },
+    {
+      "path": "reports/strat01/forward/20261109T000754Z.json",
+      "git_blob_sha1": "346da1596d51be84cca49923f8fc7300bf2efe54",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261109T065315Z.json",
+      "git_blob_sha1": "3a56d9a0d969fce728b0c2129a3260839586fea2",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261109T071351Z.json",
+      "git_blob_sha1": "3a44a493ea708d5ae507b6385b568b05e0c27456",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261109T185553Z.json",
+      "git_blob_sha1": "f55ba702e253c428936a60a341bebad8d787f673",
+      "size": 5809
+    },
+    {
+      "path": "reports/strat01/forward/20261109T191037Z.json",
+      "git_blob_sha1": "8accf0ac7579b3ff428a1b4d5801a3f0b7bfc216",
+      "size": 5807
+    },
+    {
+      "path": "reports/strat01/forward/20261110T024746Z.json",
+      "git_blob_sha1": "51f4fc7c3557563c68e1691e673e6ff8fe447555",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261110T025628Z.json",
+      "git_blob_sha1": "5b40a31e0554e3f3616dfb4844830e259ac25c2b",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261110T124705Z.json",
+      "git_blob_sha1": "d5e2131f648539d217e34619df3d20aa4cda73df",
+      "size": 5811
+    },
+    {
+      "path": "reports/strat01/forward/20261110T215101Z.json",
+      "git_blob_sha1": "021689a72add9cc40e541164c6b178c19628f068",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261110T215759Z.json",
+      "git_blob_sha1": "46cf5d2ca7e228d38ee8eeaff09c4f4aff17d56c",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261111T064641Z.json",
+      "git_blob_sha1": "6dce6062f634dfbfc4d299a5c48b52151cc88591",
+      "size": 5810
+    },
+    {
+      "path": "reports/strat01/forward/20261111T071047Z.json",
+      "git_blob_sha1": "7bf021ab9c563e92a03dda37af3c3a2c54a175fa",
+      "size": 5810
+    },
+    {
+      "path": "reports/strat01/forward/20261111T162015Z.json",
+      "git_blob_sha1": "213ddb51d9f32a0e1ecf1599db2b18e9786dfa96",
+      "size": 5811
+    },
+    {
+      "path": "reports/strat01/forward/20261111T225056Z.json",
+      "git_blob_sha1": "c5a8948715b9b77320b223ccfddb2ef22a6458bb",
+      "size": 5811
+    },
+    {
+      "path": "reports/strat01/forward/20261111T230454Z.json",
+      "git_blob_sha1": "49d2fe295bcc779543e72b5aa515229eb1d489ad",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261112T072559Z.json",
+      "git_blob_sha1": "7dca75560b0fb1f4f2d6cd55724e1117d5594b8d",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261112T074428Z.json",
+      "git_blob_sha1": "da0886fd0745bc174a35811991df82894d369fef",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261112T165404Z.json",
+      "git_blob_sha1": "52164affa4070a0b9abebece4265b9c363ba12bf",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261113T011315Z.json",
+      "git_blob_sha1": "ea740c7edcc9f6a1ccae1f9cd4e8fb46f4cc1185",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261113T012854Z.json",
+      "git_blob_sha1": "ff2d24edbd17414586dcd891f139353f15319672",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261113T122255Z.json",
+      "git_blob_sha1": "d3b50c7533ff4efa42644396d01f14981b3f5d27",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261113T195517Z.json",
+      "git_blob_sha1": "7637851244791caaa58554fdb0b2c64f18fb6ffb",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261113T200402Z.json",
+      "git_blob_sha1": "35f5d1c73cad49d9c013d9f5d883b90a68e7e86e",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261114T005558Z.json",
+      "git_blob_sha1": "65c178494b19d8e369d5c62cd31bb3deead86543",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261114T113701Z.json",
+      "git_blob_sha1": "0504685cf5d7983d27e8385c7594804762a71b47",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261114T114609Z.json",
+      "git_blob_sha1": "c87c28c18416df722306ba317da464e2f2945384",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261114T181809Z.json",
+      "git_blob_sha1": "ad462319b0e6510fd03511ab82849311465fa96d",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261114T183011Z.json",
+      "git_blob_sha1": "422d66dd61e6fde33b92dd057a98e35a4f18255d",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261114T235851Z.json",
+      "git_blob_sha1": "dd562b1dfb54f8d2a39b8a380e799ec42e01d007",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261115T001924Z.json",
+      "git_blob_sha1": "29e3484083cad59af3898d72206c8682af4e1b16",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261115T064951Z.json",
+      "git_blob_sha1": "144dd731d1509b9799bde55b69fb7ed9b3380795",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261115T071324Z.json",
+      "git_blob_sha1": "b8b6b5e08fc092c31643655ed8a9023ac4cb83ba",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261115T154346Z.json",
+      "git_blob_sha1": "a98e366abbc61eaa50c33d0c519a0d19e61e5bfb",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261115T155310Z.json",
+      "git_blob_sha1": "b0218e5774037ff2c09797312e66959e5528242c",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261115T210633Z.json",
+      "git_blob_sha1": "ee85cd081b4a1a7877256ba36f6279909b652292",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261115T211851Z.json",
+      "git_blob_sha1": "10b1c77a9f2419304b310833ac3b8cdd67a8d87b",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261116T064906Z.json",
+      "git_blob_sha1": "898e634c9249df48c95c160b70ad9f687b354191",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261116T071920Z.json",
+      "git_blob_sha1": "1912191099889c2a5acd0901f73758553b8e638d",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261116T184109Z.json",
+      "git_blob_sha1": "580adb37aeff561e9a69a10f8a85b0a511234596",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261116T185633Z.json",
+      "git_blob_sha1": "8ccb4e224ca2749348a67553f415e116b6cd5bf1",
+      "size": 3307
+    },
+    {
+      "path": "reports/strat01/forward/20261117T025915Z.json",
+      "git_blob_sha1": "38211cad6837e3e6a482c4f1f741988cc165eef6",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261117T031147Z.json",
+      "git_blob_sha1": "b2b7cf053e8088d90cdcaf258ac732bbe752382e",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261117T133813Z.json",
+      "git_blob_sha1": "1895517effe6e917887d663d2c7ff3b288af7a75",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261117T135303Z.json",
+      "git_blob_sha1": "f805d01f4e45f66dcbf202ae086b98353ea3c048",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261117T233412Z.json",
+      "git_blob_sha1": "d9fe682ad218971fcb3ceb4e73a5a24fc6ac3b23",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261117T233923Z.json",
+      "git_blob_sha1": "14b18ab5151e6b09f6b31e23228f485e79e13621",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261118T074255Z.json",
+      "git_blob_sha1": "87bc04de48ae9f099686b3ae141d58e08b599849",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261118T075751Z.json",
+      "git_blob_sha1": "e3d3bb204c55c2d7d9c0ecc6c1b941798dfdd947",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261118T172150Z.json",
+      "git_blob_sha1": "76f6cddb1cd76cf8c36caa17ec7662daa1b3330e",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261118T173446Z.json",
+      "git_blob_sha1": "e52b7a4ce94e111bae53525f9f9530aed4034e47",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261119T015450Z.json",
+      "git_blob_sha1": "f1a402e009e876cffb338c0a525e1e8f2ff23794",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261119T015958Z.json",
+      "git_blob_sha1": "18507564163a1cb5aec537fb6e06282b8ea06213",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261119T133134Z.json",
+      "git_blob_sha1": "8a16bb1fa886e2604d641ddbf8bb69fe7a3e6d8f",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261119T135528Z.json",
+      "git_blob_sha1": "4ef26d7d2a49b488e592219822a1f9020b97498f",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261119T230714Z.json",
+      "git_blob_sha1": "0fedbb841447e07930c26049b7a5a7e4daf12ede",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261119T231425Z.json",
+      "git_blob_sha1": "1bd55ed809be7499ca9bd0db1db8794bfd39b96e",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261120T072951Z.json",
+      "git_blob_sha1": "5ac451dddcabdc02dd13a2f636562e5310f9b5d9",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261120T074613Z.json",
+      "git_blob_sha1": "457a1cb8e20f2ff1f32df63e9aff0d51424f1054",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261120T170143Z.json",
+      "git_blob_sha1": "5972cb356624ce1484e546e43fa88672b6d950d1",
+      "size": 5811
+    },
+    {
+      "path": "reports/strat01/forward/20261120T171837Z.json",
+      "git_blob_sha1": "70c15946de80d60d47a3e8889eb385c629edd9aa",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261121T013604Z.json",
+      "git_blob_sha1": "64f4d5a3e878e0a63aebe39d85c8ac7b8f52e986",
+      "size": 5810
+    },
+    {
+      "path": "reports/strat01/forward/20261121T014520Z.json",
+      "git_blob_sha1": "621c991f0169292aafc7fb93736d81268fd0130a",
+      "size": 5810
+    },
+    {
+      "path": "reports/strat01/forward/20261121T124948Z.json",
+      "git_blob_sha1": "f6180ef75e1519b8fcbf5c95ca013ca0444dd87d",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261121T214333Z.json",
+      "git_blob_sha1": "11d743d04c5550493a301c1f9cb255b1a7e12d5a",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261121T215358Z.json",
+      "git_blob_sha1": "9e8aa5fce7a47541ecfd0427705b23961e79c4b9",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261122T070657Z.json",
+      "git_blob_sha1": "85119ea41fbd2f42ab1c0ee8008ab91e234dcb92",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261122T072852Z.json",
+      "git_blob_sha1": "11701eb24e1f9345e412a85896a1da13999f01fd",
+      "size": 3308
+    },
+    {
+      "path": "reports/strat01/forward/20261122T162631Z.json",
+      "git_blob_sha1": "a1dc884af1786ade0d0543cee29fec1aae6dbffb",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261122T220535Z.json",
+      "git_blob_sha1": "44878068372cd6d76fd3e49dcd66b48bd9502161",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261123T005751Z.json",
+      "git_blob_sha1": "9e8604fb5485987b92b501e53e5298bb769babd3",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261123T081631Z.json",
+      "git_blob_sha1": "cb06a73ea413bb259a6c789f8a97e1fcd1f91717",
+      "size": 3308
+    },
+    {
+      "path": "reports/strat01/forward/20261123T145725Z.json",
+      "git_blob_sha1": "1f670e7dee6f033f831d1b451c73301e0543bab6",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261123T203511Z.json",
+      "git_blob_sha1": "f223754df3998acacb8d175a59f298e9c8c38e19",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261124T025734Z.json",
+      "git_blob_sha1": "93a16034224554f100785fc4dba233ad94bc7691",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261124T045935Z.json",
+      "git_blob_sha1": "5f1b99e2737880020c737a571dfd99e2be8245f1",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261124T145934Z.json",
+      "git_blob_sha1": "5d5aa96ad4d76950037411572af12976da41811c",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261124T194257Z.json",
+      "git_blob_sha1": "84e77e4afe76f22aab4cc8b887f7ec609f72dd5a",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261125T005347Z.json",
+      "git_blob_sha1": "034dddf2c3ff42ad64456ca192726c0f0081ce1e",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261125T143827Z.json",
+      "git_blob_sha1": "8448918beabeef21e58fc006affeb36165d486b6",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261125T145844Z.json",
+      "git_blob_sha1": "f967ae8ea08e4e2d11a5a76ec368e6ec837697a2",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261126T003133Z.json",
+      "git_blob_sha1": "a02aff9a78d5d8bb467bcade3ab9bbf6195a8281",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261126T085505Z.json",
+      "git_blob_sha1": "a5d5a2fc68dec1054c2d5af63bf0484e1be7d9d5",
+      "size": 5066
+    },
+    {
+      "path": "reports/strat01/forward/20261126T140159Z.json",
+      "git_blob_sha1": "2914dfdd7d2471592ddc447f4740d118a6467cc7",
+      "size": 3305
+    },
+    {
+      "path": "reports/strat01/forward/20261126T215642Z.json",
+      "git_blob_sha1": "88a4d2e636b325b87efe9162bbb2a6465c3fddd2",
+      "size": 5818
+    },
+    {
+      "path": "reports/strat01/forward/20261127T004052Z.json",
+      "git_blob_sha1": "10c1038805327de0d023e5ec602a7b6b8ef88664",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261127T090633Z.json",
+      "git_blob_sha1": "01c4388c1427a0f48d89fab171588d5e6ef98d75",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261127T140015Z.json",
+      "git_blob_sha1": "0f8c6e881ad5f32724f59825abd7578e053e3e1e",
+      "size": 5818
+    },
+    {
+      "path": "reports/strat01/forward/20261127T213910Z.json",
+      "git_blob_sha1": "e1b4f14d09e068ec8bd0a83590d3b42de637236e",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261128T000704Z.json",
+      "git_blob_sha1": "d6ad861265c2d4c2d3a36dc0238bb32ed29e4513",
+      "size": 5807
+    },
+    {
+      "path": "reports/strat01/forward/20261128T080538Z.json",
+      "git_blob_sha1": "5e2e7d918f95d9bb97091d3e5b668eed65e5c633",
+      "size": 5807
+    },
+    {
+      "path": "reports/strat01/forward/20261128T165856Z.json",
+      "git_blob_sha1": "ee62be6e7c37cbdc7b2236bb2cb388d4f27f97a0",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261129T012450Z.json",
+      "git_blob_sha1": "0138f67295599b8ce77d72a84827f3af3f66692a",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261129T014005Z.json",
+      "git_blob_sha1": "391e0b89bdb8d7bd75e988240ce2077debe34e95",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261129T133433Z.json",
+      "git_blob_sha1": "e18c1844063ddfac40d992b3d9033563ce2f5ac8",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261129T134752Z.json",
+      "git_blob_sha1": "c807f6bece28206b98226c9d02241c9d61df7447",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261129T224430Z.json",
+      "git_blob_sha1": "2837505886259e81e754c69a7bd733fc09d787bf",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261129T225412Z.json",
+      "git_blob_sha1": "a5afa92164032e567af4281e68345b5355038aea",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261130T084402Z.json",
+      "git_blob_sha1": "ea0605c3ea98a230d343b36adea065101a537f80",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261201T023932Z.json",
+      "git_blob_sha1": "280c7853dcc18d90bd492a5bdd840cac2c2deeb8",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261201T031254Z.json",
+      "git_blob_sha1": "0126f7761b0361d3f5f971e8684b11efd2fcc5c5",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261201T225214Z.json",
+      "git_blob_sha1": "9aad67ab5c9465e405628b731a223b798db036e1",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261201T231255Z.json",
+      "git_blob_sha1": "0c002328a1d9d8289d867f421cd54570c279dee6",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261202T214407Z.json",
+      "git_blob_sha1": "5166cdf49ceebb66fe93b43ea1a09933f108b779",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261202T220511Z.json",
+      "git_blob_sha1": "5709fd06e33fb6b831f316fe3c4495b638212af6",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261204T011416Z.json",
+      "git_blob_sha1": "0cd33f2f14bca2c56411caca2324a9b2d32ce44b",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261204T013007Z.json",
+      "git_blob_sha1": "24bc67501aaffc866b4da8fade7bcf9c8f0fe46e",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261204T135452Z.json",
+      "git_blob_sha1": "caa3e1655f31cb3f7239be78995867c36bc22b46",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261204T135742Z.json",
+      "git_blob_sha1": "6e657ac0fc1940da8f46195512432aac637ebf91",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261204T232113Z.json",
+      "git_blob_sha1": "34c159457a7fe7a7caccca57443e3842a2c7d245",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261204T233210Z.json",
+      "git_blob_sha1": "18df746f9277e99e92b62bada9bf7a7962e46259",
+      "size": 4425
+    },
+    {
+      "path": "reports/strat01/forward/20261205T080346Z.json",
+      "git_blob_sha1": "54bb0e922d168d3cf68a7e9c8c3fa1e14281f5e2",
+      "size": 5812
+    },
+    {
+      "path": "reports/strat01/forward/20261205T171846Z.json",
+      "git_blob_sha1": "04a196fc0011807ce53568c6a69c0baa6b1292c1",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261205T173025Z.json",
+      "git_blob_sha1": "5c562f4d4cd3b00dea9c3961a176fd4c94a6c2b2",
+      "size": 5813
+    },
+    {
+      "path": "reports/strat01/forward/20261206T014718Z.json",
+      "git_blob_sha1": "130ddae6dc261f355e28efad39c46e5a17f123ad",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261206T015404Z.json",
+      "git_blob_sha1": "e8fe9a7eb92d5780a9c7133547c0a95a88d9bcd3",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261206T134330Z.json",
+      "git_blob_sha1": "26ae11035749370209cdf6eee875261bb04f66fb",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261206T135757Z.json",
+      "git_blob_sha1": "c25335434b9c34aa5ba1d8d18eb1d769b00fc1f2",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261206T224958Z.json",
+      "git_blob_sha1": "c2b81f889301d35a65398ba46df25f23a4252f79",
+      "size": 4248
+    },
+    {
+      "path": "reports/strat01/forward/20261206T225651Z.json",
+      "git_blob_sha1": "9b1eb44d9b036f53cd9cf850094f0d81472733f1",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261207T083636Z.json",
+      "git_blob_sha1": "0b169d893228d559907d7b2af1589cdb53f8e22f",
+      "size": 5105
+    },
+    {
+      "path": "reports/strat01/forward/20261208T021929Z.json",
+      "git_blob_sha1": "06fc3390218f0d77bc181b8a6bf5ee2ec5432975",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261208T023623Z.json",
+      "git_blob_sha1": "1a3d31a096bf8d1e9b6f11afbfd7ec6ab8d89242",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261208T154125Z.json",
+      "git_blob_sha1": "aea8be10fd5d3281f26ca3aae2e26556b54a20c5",
+      "size": 5816
+    },
+    {
+      "path": "reports/strat01/forward/20261208T155807Z.json",
+      "git_blob_sha1": "f7b6ecb0dd825d61242376f8c1c5c02bd420d68f",
+      "size": 5817
+    },
+    {
+      "path": "reports/strat01/forward/20261209T015716Z.json",
+      "git_blob_sha1": "cb6918199f6c4f993800f931754a8f90af620e68",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261209T020902Z.json",
+      "git_blob_sha1": "bdcaf60dfd4f80c003be460b6939dd34a0f36add",
+      "size": 5814
+    },
+    {
+      "path": "reports/strat01/forward/20261209T180354Z.json",
+      "git_blob_sha1": "9c5b7575575f5b82eeda677440d77a7770b2d469",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261209T182830Z.json",
+      "git_blob_sha1": "1faac5150b14cbe78de7a73aa1d0ffa0512199c8",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261210T085434Z.json",
+      "git_blob_sha1": "843b885e796772ec51f6d9bb9d7a00075be5516c",
+      "size": 5815
+    },
+    {
+      "path": "reports/strat01/forward/20261211T055854Z.json",
+      "git_blob_sha1": "2a1cba96263e7175ae186a85101e1a0f0f3974d2",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261211T061116Z.json",
+      "git_blob_sha1": "1468e3ddcf473395ae3cff9ac7b7ec441ec401ba",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261212T014005Z.json",
+      "git_blob_sha1": "1c01cabaa065d21286177244a639473963dfa97e",
+      "size": 4308
+    },
+    {
+      "path": "reports/strat01/forward/20261212T015520Z.json",
+      "git_blob_sha1": "fa55cfddb8071516043d00111382d3384d3658d8",
+      "size": 4308
+    },
+    {
+      "path": "reports/strat01/forward/20261212T195156Z.json",
+      "git_blob_sha1": "cbc8f0c8f18ce774a8081b34b4f51d12ef86725a",
+      "size": 2740
+    },
+    {
+      "path": "reports/strat01/forward/20261212T200844Z.json",
+      "git_blob_sha1": "acd6e213271875bc67d9ab36c65169b652412e18",
+      "size": 4308
+    },
+    {
+      "path": "reports/strat01/forward/20261213T084443Z.json",
+      "git_blob_sha1": "ae6ecdcb028e485f8d1f79f80c853abce9bf9b4d",
+      "size": 4307
+    },
+    {
+      "path": "reports/strat01/forward/20261213T085351Z.json",
+      "git_blob_sha1": "1ae16cd8a27dbea9c74d175bcfc2a3e7deec1f7a",
+      "size": 4308
+    },
+    {
+      "path": "reports/strat01/forward/20261214T035209Z.json",
+      "git_blob_sha1": "c87eb053e4301361cacca5b6d83c2285ba7cf721",
+      "size": 4308
+    },
+    {
+      "path": "reports/strat01/forward/20261214T035928Z.json",
+      "git_blob_sha1": "290e5311ad9984bc0af5a7baab9bf5c7b7256f28",
+      "size": 4308
+    },
+    {
+      "path": "reports/strat01/forward/20261214T211302Z.json",
+      "git_blob_sha1": "bb3b27ef68f54dd407455f9c2d5cafdf2a4299d0",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261214T214107Z.json",
+      "git_blob_sha1": "7d886066e04b83c1beee9f5c0d5c4caef160459b",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261215T193959Z.json",
+      "git_blob_sha1": "d813c6fbe6349ebe1c61a6cb30462a226678245a",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261215T195152Z.json",
+      "git_blob_sha1": "cd8164aa9aea4e57d8c087d1436a17cff4833150",
+      "size": 4288
+    },
+    {
+      "path": "reports/strat01/forward/20261216T091427Z.json",
+      "git_blob_sha1": "7e05939e40273252f66d774b2fe8b0b38bd87523",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261216T092102Z.json",
+      "git_blob_sha1": "27ddfbcaa4399acc0139aca5a6017776da3c8470",
+      "size": 4288
+    },
+    {
+      "path": "reports/strat01/forward/20261216T211517Z.json",
+      "git_blob_sha1": "a515d4f84141989909f130e9e9677eafdc81dce7",
+      "size": 3426
+    },
+    {
+      "path": "reports/strat01/forward/20261216T212451Z.json",
+      "git_blob_sha1": "b2a486c6e164a165025be6618cc8ff9732fc491f",
+      "size": 3426
+    },
+    {
+      "path": "reports/strat01/forward/20261217T060919Z.json",
+      "git_blob_sha1": "09045d8cb4c8780b1abd55292c71e94ca9cfbdeb",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261217T063940Z.json",
+      "git_blob_sha1": "c7cc7ab0fc8a3b6ce7c7c81de77f1dbb65ff3a38",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261217T151228Z.json",
+      "git_blob_sha1": "610caf0dfd57004485e227d184b4b4f0f8e1254e",
+      "size": 3427
+    },
+    {
+      "path": "reports/strat01/forward/20261217T152320Z.json",
+      "git_blob_sha1": "f6e575e9c77851b323ad6230659695ce10435642",
+      "size": 3426
+    },
+    {
+      "path": "reports/strat01/forward/20261217T203833Z.json",
+      "git_blob_sha1": "e336a02e0402c77796786b2833ea440e6616c54d",
+      "size": 2486
+    },
+    {
+      "path": "reports/strat01/forward/20261217T204813Z.json",
+      "git_blob_sha1": "bce89c2cc06f427dbf2199da2f065fd37d796fae",
+      "size": 3426
+    },
+    {
+      "path": "reports/strat01/forward/20261218T053826Z.json",
+      "git_blob_sha1": "910ee070ecccdb76a4d9bab8c7e572d748d10ee1",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261218T055552Z.json",
+      "git_blob_sha1": "07dc1fe6f34745c9ad17c36a90a96999994dc174",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261218T150740Z.json",
+      "git_blob_sha1": "28b855991407086ffdac93d99da1e2f591360b10",
+      "size": 4995
+    },
+    {
+      "path": "reports/strat01/forward/20261218T152144Z.json",
+      "git_blob_sha1": "2ffeeaa5ea428dcbe6861b5b837e99ad86a05163",
+      "size": 4995
+    },
+    {
+      "path": "reports/strat01/forward/20261218T203803Z.json",
+      "git_blob_sha1": "10dcc9626399197bf8df3165ee5d00bb2f96a11c",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261218T204851Z.json",
+      "git_blob_sha1": "740031121b70db7dc0fe6cca56b95798b30cdac2",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261219T052843Z.json",
+      "git_blob_sha1": "dca53554f84b54af737ab37a1612659cbbdcbf56",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261219T054444Z.json",
+      "git_blob_sha1": "c4fc309f55babada65646067292e44f8f63b1800",
+      "size": 4992
+    },
+    {
+      "path": "reports/strat01/forward/20261219T142226Z.json",
+      "git_blob_sha1": "8279a4a3393d2f6605d7ab1a1309dac38d1b2e2e",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261219T144044Z.json",
+      "git_blob_sha1": "0d3df8c0a31dc84bc9f9b8ba755bcd01618b5e31",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261219T195328Z.json",
+      "git_blob_sha1": "e1264f7eb3755215f456cb89b0707ac90380ddb6",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261219T195744Z.json",
+      "git_blob_sha1": "6a19b35b928c27ff6c56f37d43c85fd44f8cad2d",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261219T231141Z.json",
+      "git_blob_sha1": "254212839ad44c5f6e1ac5ff7933d05f499e03ee",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261219T233349Z.json",
+      "git_blob_sha1": "d2e2b38b195af994f631fb918ffa087880b814e7",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261220T051954Z.json",
+      "git_blob_sha1": "b287e26024098f4752c9038ffdf1823929040d67",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261220T054013Z.json",
+      "git_blob_sha1": "2dde68cfc10ba5b63850cdcccf2d7aa179135ce2",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261220T144010Z.json",
+      "git_blob_sha1": "7c1bc42816fd755009fad843e13c759f9fd872fa",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261220T145206Z.json",
+      "git_blob_sha1": "bce15b85e3b4586f4c2c40731f57a52786d6ea71",
+      "size": 4287
+    },
+    {
+      "path": "reports/strat01/forward/20261220T201120Z.json",
+      "git_blob_sha1": "f5c1a62d0b2864c4a46dcb883b29fb6bfbf88ab1",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261220T201850Z.json",
+      "git_blob_sha1": "aee41c8215fdd9d19aa35a234ff08220ff7be341",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261220T234224Z.json",
+      "git_blob_sha1": "4b168dd273403bcc1c55d1f14cf5c98049e3f729",
+      "size": 3426
+    },
+    {
+      "path": "reports/strat01/forward/20261220T235155Z.json",
+      "git_blob_sha1": "11de67c9122e4a748be4097974493ea0e5db0774",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261221T055505Z.json",
+      "git_blob_sha1": "6be5d427e35a946cb1656c9f074a3d60f24bddbe",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261221T062209Z.json",
+      "git_blob_sha1": "728880aac206bcf2ff562818ecfcb103d01664eb",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261221T175921Z.json",
+      "git_blob_sha1": "6f8fc29ce75a14de42df349e1ec81d87945fb101",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261221T181355Z.json",
+      "git_blob_sha1": "242a1b0becf624efa4fd00bd9ddad0fdcca778f6",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261222T021337Z.json",
+      "git_blob_sha1": "f8c2303af23beff0e9ebe1d1a30261fd8fa26ba4",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261222T022529Z.json",
+      "git_blob_sha1": "8fde8474960da5a0e13329fb50aab798fecdeb07",
+      "size": 2486
+    },
+    {
+      "path": "reports/strat01/forward/20261222T114845Z.json",
+      "git_blob_sha1": "396557ab440079c60b4e5adbf9b588228966d218",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261222T120809Z.json",
+      "git_blob_sha1": "21e23bdab6a7414ef306f6b48e8db4d612012a68",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261222T192809Z.json",
+      "git_blob_sha1": "0d11fc3bc7948e9e6289dc3885d7aed5df08f137",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261222T193914Z.json",
+      "git_blob_sha1": "525422ca9ee78823cb481cddd9c17ebc6d6005f6",
+      "size": 4992
+    },
+    {
+      "path": "reports/strat01/forward/20261223T003418Z.json",
+      "git_blob_sha1": "2079e064b3659e8fdc87e82b755b9ee14c4a9a86",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261223T004639Z.json",
+      "git_blob_sha1": "903e37ee2a4b0e8dbfa0907d6740335cbedf8218",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261223T063701Z.json",
+      "git_blob_sha1": "6c946d93d3af6debd11ba4a24d51263a3f5087a8",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261223T113916Z.json",
+      "git_blob_sha1": "1e6634b31cec8c719d1fe9080f6f233ebcfbeede",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261223T155949Z.json",
+      "git_blob_sha1": "b7d8ffd0a2f1bea15042650597212cde0f8b1498",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261223T190937Z.json",
+      "git_blob_sha1": "b132d9f2ca426e329c5d95d925ba2137776dd34a",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261223T213638Z.json",
+      "git_blob_sha1": "52bd37949384d9c1692a521c43cebf84aa11cc03",
+      "size": 4992
+    },
+    {
+      "path": "reports/strat01/forward/20261224T003039Z.json",
+      "git_blob_sha1": "b37542f2835749beeda8ae4f02531f648bc260cd",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261224T064550Z.json",
+      "git_blob_sha1": "5f8b055e184b08bc99b6a243a431face9b30003a",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261224T114319Z.json",
+      "git_blob_sha1": "41aa83f567124d9761179e89077e7747e02626e1",
+      "size": 4288
+    },
+    {
+      "path": "reports/strat01/forward/20261224T155606Z.json",
+      "git_blob_sha1": "95e8e607e9ddc9cbd285151a54820fa927be1d64",
+      "size": 4995
+    },
+    {
+      "path": "reports/strat01/forward/20261224T185747Z.json",
+      "git_blob_sha1": "b7df684a1d83939d5eb92ee4d4c504bdcdd473ef",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261224T213437Z.json",
+      "git_blob_sha1": "0c00eb43150670ca3b71ea0bf820b0b6cbdf6dbf",
+      "size": 4288
+    },
+    {
+      "path": "reports/strat01/forward/20261225T002256Z.json",
+      "git_blob_sha1": "fa57225171b5451bbfd3b86bdbc85cbefbedba70",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261225T063925Z.json",
+      "git_blob_sha1": "0981c9dd085d1f33bbd9338d06ef74ab15463704",
+      "size": 4288
+    },
+    {
+      "path": "reports/strat01/forward/20261225T070016Z.json",
+      "git_blob_sha1": "890e9c6b8b891b5cc611f3f9759ab423cda5a9e7",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261225T155004Z.json",
+      "git_blob_sha1": "1e438326881a8f8d0af1b0592048aba5743bef57",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261225T155916Z.json",
+      "git_blob_sha1": "e742a8362caa422199c05ba7197df73969515738",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261225T212302Z.json",
+      "git_blob_sha1": "fb7af90c49730d158d87fb9c1e903d5808890438",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261225T213728Z.json",
+      "git_blob_sha1": "2a6bd1e929a7e3614bbda59c884d371c9276e199",
+      "size": 4288
+    },
+    {
+      "path": "reports/strat01/forward/20261226T061607Z.json",
+      "git_blob_sha1": "be42f2d4e8a58eb10fb6c2012605af8ea8e2233d",
+      "size": 4995
+    },
+    {
+      "path": "reports/strat01/forward/20261226T064220Z.json",
+      "git_blob_sha1": "d0844c859c0c98f1646d4cd0b8d0535f31eb6c0f",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261226T145908Z.json",
+      "git_blob_sha1": "efebf60d0819c2a1733ebc9089a255353025803c",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261226T151751Z.json",
+      "git_blob_sha1": "9fa0bde0096b4319c9222a623dcb4d919349964c",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261226T201218Z.json",
+      "git_blob_sha1": "266d041ea9b897374c84ee8ed0477b7756bd3bbb",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261226T202849Z.json",
+      "git_blob_sha1": "91649c017078591585cc6be7d8900cf7fdec517f",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261226T234701Z.json",
+      "git_blob_sha1": "95bb4c2f2e0842c8218d6d5d6c9a1d6ee3b2c799",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261227T000634Z.json",
+      "git_blob_sha1": "1300779d429662b0a5c9572b45af7db82aaa3a2f",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261227T060251Z.json",
+      "git_blob_sha1": "d689a6619f52ba8c6fc1f1703cac2c8c7e4c6faf",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261227T063659Z.json",
+      "git_blob_sha1": "3da1f27bb9c6f8a1c49873f8414e1b2811eab746",
+      "size": 4993
+    },
+    {
+      "path": "reports/strat01/forward/20261227T152746Z.json",
+      "git_blob_sha1": "5877158fc92654061a451d9e03573e5cf5d2d4e6",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261227T154005Z.json",
+      "git_blob_sha1": "878996c264d730c69c99642ea2edd88836f51fa4",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261227T204757Z.json",
+      "git_blob_sha1": "3c3dbd0308a9207e548d9b0f205e2ae79d7e108a",
+      "size": 4994
+    },
+    {
+      "path": "reports/strat01/forward/20261227T210231Z.json",
+      "git_blob_sha1": "e17455caaced98a84aedea3f908c9b1caf30c937",
+      "size": 3426
+    },
+    {
+      "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+      "git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160",
+      "size": 886
+    }
+  ]
+}

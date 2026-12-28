@@ -1,0 +1,107 @@
+{
+  "actual_execution_authenticated": false,
+  "capital_authorization": false,
+  "classification": "OFFLINE_EVIDENCE_INTAKE_NOT_QUALIFICATION",
+  "cost_status": "COST_UNVERIFIED",
+  "current_live_source_health_proven": false,
+  "errors": [],
+  "financial_decision": "NO-GO",
+  "independent_closed_cycles_verified": 0,
+  "independent_review_authenticated": false,
+  "intake_state": "PINNED_MAIN_NEGATIVE_BASELINE",
+  "live_trading": "DISABLED",
+  "pinned_artifacts": [
+    {
+      "bytes": 78402,
+      "git_blob_sha1": "d1dc8bcfb33dc4cb67170c6f86043ba3d3c41156",
+      "path": "research/control/STATE.json",
+      "sha256": "5e7980780467862295a2571490bcd120190560d3be30907a115ff53b99cc49aa"
+    },
+    {
+      "bytes": 20703,
+      "git_blob_sha1": "6cb10dd15f1ba36250bf3013738bc5b180177000",
+      "path": "reports/strat01/2026-12-28-cross-venue-readiness/matrix.json",
+      "sha256": "4abd81cc293f637cf4d28e2c37253ea1a141aa615fb94d687135a571efa1264a"
+    },
+    {
+      "bytes": 1479,
+      "git_blob_sha1": "42f7cdf6171cc4a072717bfa419b01d9756ef803",
+      "path": "reports/strat01/2026-12-28-post108-health/elapsed-shadow-coverage.json",
+      "sha256": "08a3353dafa4f98e5d62d159ccff921f3c29628c92fc3d7ef8fe32b619880c5f"
+    },
+    {
+      "bytes": 190923,
+      "git_blob_sha1": "bc940701abf77348a54158f26edbede2cfbe5d2e",
+      "path": "reports/strat01/2026-12-28-primary-six-hour-shock/all_attempts.json",
+      "sha256": "4df7b72b6d9e87f4004a1f7334191f9607a79dae4057f2d18659287df19b2f4f"
+    },
+    {
+      "bytes": 88592,
+      "git_blob_sha1": "fe40f02e72cf3cc702069917d0d7d83a2a84e0c9",
+      "path": "reports/strat01/2026-12-28-primary-sixhour-weekly/summary.json",
+      "sha256": "03e6f5ac7070e6875368fd15748cc4f0b626be58f5cf546c021b0957c04f65d0"
+    },
+    {
+      "bytes": 779,
+      "git_blob_sha1": "8916ca2f9d1caf202cbc47fe3cc8f85975a1ea85",
+      "path": "reports/strat01/2026-12-28-prospective-paper/registration_status.json",
+      "sha256": "bd73be3631c35e01b802dd2c0dc47b6a109a1f381c1e71f7bf5bb894451f63f2"
+    }
+  ],
+  "positive_stage_adapter_implemented": false,
+  "profitability_proved": false,
+  "qualified_prospective_days": 0,
+  "real_capital_authorized_usd": 0,
+  "retained_status": {
+    "actual_pnl_usdc": null,
+    "actual_qualified_days": 0,
+    "canonical_qualified_candidates": 0,
+    "elapsed_source_slots": 2,
+    "historical_matrix_intraday": {
+      "all_numeric_diagnostic_pass": 0,
+      "benchmark": 54,
+      "candidate": 72,
+      "evaluated_bounds": 132,
+      "modeled_at_least_100": 5,
+      "negative": 64,
+      "positive": 8,
+      "stress": 24,
+      "stress_negative": 24,
+      "stress_positive": 0,
+      "stress_zero": 0,
+      "zero": 0
+    },
+    "shadow_asof_utc": "2026-12-28T11:27:51Z",
+    "supplemental_shock": {
+      "actual_bootstrap_draws": 720000,
+      "all_numeric_gate_passes": 0,
+      "evaluated_block_bounds": 36,
+      "heavy_completed": 6,
+      "heavy_negative": 6,
+      "heavy_positive": 0,
+      "heavy_zero": 0,
+      "joint_rule_numeric_pass": {
+        "peer_shock_recovery": false,
+        "turnover_shock_recovery": false
+      },
+      "negative_candidates": 13,
+      "planned_block_bounds": 36,
+      "planned_candidate_rows": 18,
+      "planned_rows": 63,
+      "positive_candidates": 5,
+      "scored_candidates": 18,
+      "scored_rows": 63,
+      "skipped_rows": 0,
+      "zero_candidates": 0
+    },
+    "supplemental_weekly_candidates": 12,
+    "supplemental_weekly_negative": 9,
+    "supplemental_weekly_numeric_passes": 0,
+    "supplemental_weekly_positive": 3,
+    "toobit_eligibility_verified": false,
+    "unobserved_source_slots": 2
+  },
+  "reviewed_main": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+  "reviewed_tree": "f086c81b48b54a395e5863224ab0c5ff69d467c7",
+  "schema_version": 1
+}

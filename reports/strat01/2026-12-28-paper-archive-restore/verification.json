@@ -1,0 +1,89 @@
+{
+  "actual_archive_restore_exit_codes": [
+    0,
+    0
+  ],
+  "actual_inventory_retrieval": "GitHub read-only exact recursive tree, truncated=false, 551 retained relevant blobs; 275 sources, 275 audits, registration only",
+  "asof_utc": "2026-12-28T11:55:10Z",
+  "authorized_capital_usd": 0,
+  "command": "cd investment_paper_local/validation && python -m unittest discover -s tests -q",
+  "dependencies_exact_git_blob_and_size_verified": [
+    {
+      "path": ".github/workflows/strat01-base-forward.yml",
+      "sha": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9",
+      "size": 11483
+    },
+    {
+      "path": "AGENTS.md",
+      "sha": "bd9337cf8e65114ee590bd703ff45d910c69bfa4",
+      "size": 6103
+    },
+    {
+      "path": "RESEARCH_NOW.md",
+      "sha": "ceb2f6bc63581362bd5a282a182217eb05b95189",
+      "size": 79568
+    },
+    {
+      "path": "research/control/STATE.json",
+      "sha": "d1dc8bcfb33dc4cb67170c6f86043ba3d3c41156",
+      "size": 78402
+    },
+    {
+      "path": "scripts/strat01_base_identity_forward.py",
+      "sha": "afbc3adc1464a4f97895800a508370489f33c17d",
+      "size": 23870
+    },
+    {
+      "path": "scripts/strat01_investment_readiness.py",
+      "sha": "2ee2df712590ad25fead517ea9140a15c6780c9c",
+      "size": 25068
+    },
+    {
+      "path": "scripts/strat01_prospective_shadow_ledger.py",
+      "sha": "8638d19f14fd787516f5fb86fe0438f8d41d4102",
+      "size": 12776
+    },
+    {
+      "path": "scripts/strat01_shadow_elapsed_coverage.py",
+      "sha": "f1928fcf0922bda5b5a8d185c5d8fcc2b5f28d96",
+      "size": 6129
+    },
+    {
+      "path": "tests/test_strat01_prospective_shadow_ledger.py",
+      "sha": "0f9d04633be7545b0795f19aa67c7f6795476d62",
+      "size": 7260
+    },
+    {
+      "path": "tests/test_strat01_shadow_elapsed_coverage.py",
+      "sha": "656617d9a7389d1ffa45dcb589a419bde25c07ad",
+      "size": 8365
+    }
+  ],
+  "deterministic_replay": "BYTE_IDENTICAL",
+  "elapsed_coverage_cases": 11,
+  "financial_decision": "NO-GO",
+  "inventory_metadata_only": true,
+  "market_provider_calls": 0,
+  "new_synthetic_cases": 12,
+  "original_frozen_ledger_cases": 10,
+  "paper_credit": 0,
+  "pinned_main": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+  "pre_registration_bytes_revalidated_by_this_tool": false,
+  "raw_source_rows_redistributed": false,
+  "registration_git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160",
+  "registration_sha256": "be014960590a246cc6b6a21b44d8e4c39f5b2be0241018fc27dc20f66a1764a2",
+  "release_sha256": {
+    "docs/en/strat01_shadow_archive_restore_20261228.md": "54d00b882854d338c25b6af250a640945edf1c6f8d00ff79685ca592647f9898",
+    "docs/fa/strat01_shadow_archive_restore_20261228.md": "76650fa5ccbe10b66f51d9b5f8585c15c35b6c91656d52f5e1b3882fcec86c15",
+    "reports/strat01/2026-12-28-paper-archive-restore/archive-reconciliation.json": "741f2ee97cf1336e2c5a7cc6b93f850d997c3aff79fdfa8ef9af651912bc6131",
+    "reports/strat01/2026-12-28-paper-archive-restore/main109-tree-inventory.json": "1668f31a6b6612cf92d9437d29e49400290f7bac7e6f0c598c5acb2c430606fc",
+    "scripts/strat01_shadow_archive_reconciliation.py": "8b8ccbf76a0e46bf36dc8cf291b4465a6ccc95db2af3db063c5dbf667370ea81",
+    "tests/test_strat01_shadow_archive_reconciliation.py": "ba33082be4165359ba63cb40f4329b6824190ce8e30e36c0af68287efbbf2434"
+  },
+  "remote_writes": 0,
+  "runtime_or_registration_changed": false,
+  "setup_note": "Initial unittest discovery imported original fixture class directly and discovered duplicate 10 cases; import namespace fixed; actual final distinct 33 passed. Optional workflow schedule metadata URL read unsupported HTTP400; no latest-run claim, result pinned to exact PR109 tree.",
+  "test_count": 33,
+  "unittest_exit_code": 0,
+  "verification_utc": "2026-12-28T11:57:42.885828+00:00"
+}

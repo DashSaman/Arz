@@ -1,0 +1,78 @@
+{
+  "account_rows": 12,
+  "continuous_account": "Pick longest contiguous paired complete-UTC-day segment, earliest tie, remove first 31 whole days for warmup. Same exact signal and fixed scheduling, no model selection, independent $100 initial account, one position, all-in cap min($20, 20% cash, cash\u2212$10), min nominal $5; all in debit includes costs. Censoring does not cause hindsight avoidance at tail; execute causally and mark terminal if held. Candidate permanent 8% soft drawdown lock on open/close liquidation-equity and conservative high-before-low envelope learned only at completion. If risk triggers at open or completed bar, queue liquidation one full bar after detection, not same signal boundary; existing earlier scheduled exit permitted. No subsequent buys, never reset. Passive benchmarks excluded from lock. Account geometric daily returns include all calendar days including inactivity; no forced fictional terminal exit.",
+  "cost_caveat": "Unverified hypothetical proportional and fixed modeled fees/friction (including floor sensitivity not actual Toobit rate or account). Fixed $20 debit yields gross=(20-fixed)/(1+relative); units=gross/entry_open; net proceeds=units*exit_open*(1-relative)-fixed. If proceeds <=0, unavailable, not fabricated transaction.",
+  "costs_per_leg": {
+    "fee_floor_sensitivity": [
+      0.001,
+      0.0
+    ],
+    "heavy_assumed": [
+      0.005,
+      0.05
+    ],
+    "mid_assumed": [
+      0.0025,
+      0.02
+    ]
+  },
+  "decision": "Daily 00 UTC only. Require BTC 31 prior whole days and ETH last two whole days; aggregate UTC daily range and close from four completed bars. BTC and ETH both completed prior day natural log(close/previous day close) <= -0.03. BTC daily sum(close\u00d7base volume) >= median of 30 prior complete day sums (excluding trigger day). BTC completed trigger daily range strictly positive and close >= midpoint of high-low range. BTC predetermined sole long; no ranking. Thresholds not optimized.",
+  "economic_hypothesis": "Correlated, broad-market price stress accompanied by relatively high BTC turnover and a BTC close in the upper half of the completed daily range may proxy temporary sell-side exhaustion. No order-flow or causal claim. Distinct from prior univariate z recovery, cross-asset idiosyncratic laggard recovery, daily trend/breakout, weekly relative momentum and breadth. Evaluate fixed horizon event expectancy independent of permanent account lock; do not retune regardless of sparse or negative outcomes.",
+  "era_attribution": {
+    "2018-2020": [
+      "2018-01-01",
+      "2021-01-01"
+    ],
+    "2021-2023": [
+      "2021-01-01",
+      "2024-01-01"
+    ],
+    "2024-2026": [
+      "2024-01-01",
+      "2026-12-28"
+    ],
+    "all": [
+      "2018-01-01",
+      "2026-12-28"
+    ],
+    "note": "Triggered-day partition only; scheduled trades can cross era boundary, and earlier matched control may be in preceding era. Aggregate overlaps partitions; never independent OOS."
+  },
+  "event_inference": "For each era/full and cost: describe own per-debit net event mean, median, positive fraction, profit factor, and paired excess against both controls with explicit paired Ns. Circular calendar blocks of 7 and 30 days, sparse event counts retained, 20,000 draws each, seed 20261228. Ratio of sums to sampled event count; empty replicates counted and not imputed. Require at least 2 observations, 4 calendar blocks. Nominal 5% and adjusted 5%/186 one-sided lower quantile. 72 event comparisons plus 6 account comparisons; conservatively retain earlier shock 36 and primary-weekly family 72 comparisons; repeated research not exhaustively corrected. Bootstrap nonstationary/clustered markets descriptive only.",
+  "event_rows": 12,
+  "financial_gate": "No investment approval regardless of numerical result. NO_GO, live disabled, capital $0, paper days 0. No funding, deposits, orders, actual market costs, untouched forward OOS, live uptime or account permissions established.",
+  "frozen_before_any_real_return_scoring_utc": "2026-12-28T11:54:47.085449+00:00",
+  "id": "ARZ-PRIMARY-STRESS-ABSORPTION-20261228-V1",
+  "matched_benchmarks": [
+    "Contemporaneous ETH, exact same intended entry and exit, same $20 all-in nominal debit and costs.",
+    "Same-asset BTC window exactly 28 calendar days earlier, same UTC weekday/time and 72h hold, same $20 all-in debit and costs. No signal conditioning or random assignment; matched subset counts and both subset means mandatory.",
+    "Continuous account cash-only, BTC and ETH passive20 buy once same first delayed open then hold without risk lock; not full-invested asset yield."
+  ],
+  "numeric_diagnostics": [
+    ">=100 closed cycles (not independent)",
+    "PF >=1.5",
+    "Conservative observed/envelope DD <=10%",
+    "Positive geometric daily net return",
+    "Both adjusted daily lower bounds positive",
+    "Strict excess over cash and both capped passive benchmarks diagnostic only"
+  ],
+  "reviewed_main": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+  "scope": "Historical diagnostic only; not independent OOS, actual execution or investment advice.",
+  "script_sha256": "08b4da025ce341ccf7592e233e59eefebdc74ed67f681c879d53553926b206df",
+  "source": {
+    "BTC-USD": [
+      "4c01bfad35b06b8a27b78b537fd1182a1ed749a48e0339449672ad67f496c299",
+      "faccdb1c17db12457f8171c10c82ab2b002c6286c52a77d8bc5fb06cd8ce3bdf"
+    ],
+    "ETH-USD": [
+      "a8bdee79d86333f67ff7d054264f5cc8ec0ed0936d0e4efb529785e50481ab0d",
+      "852e3ad10a7a31002fa7888f9b4b301a5e4230c2131c2f09cb086506aafd3e25"
+    ],
+    "exclusive_end_utc": "2026-12-28T00:00:00Z",
+    "resolution_seconds": 21600,
+    "source_validation": "Exact prior source audit, pin normalized CSV and metadata, positive-volume aligned complete six-hour records only; no imputation, raw prices or new requests.",
+    "start_utc": "2018-01-01T00:00:00Z"
+  },
+  "source_dependency_sha256": "8a67ceedfae82c837ff17a615a74e229c19efa6402e07822a9017b7dd470a5ce",
+  "tests_sha256": "b8041c9c5c49699ee54fdb7d4a856db3394af13572a36722d0a5601d1cb8c5fa",
+  "trade_schedule": "Entry next 06 UTC open (extra full bar delay), exactly 72-hour holding, exit at 06 UTC open 3 days later. Prevent overlap AND equality of entry with prior intended exit: earliest trigger reserves fixed slot before checking future coverage, even if future trade incomplete. Preserve all triggering days, overlap dispositions, and end-censored/missing-path dispositions. Require all held six-hour buckets and exit open. Score every evaluable trade irrespective of account risk lock. No overlapping position, no margin, no claims of actual fills."
+}
