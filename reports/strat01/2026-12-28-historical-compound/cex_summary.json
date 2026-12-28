@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "classification": "HISTORICAL_CEX_PROXY_MODEL_DIAGNOSTIC_NOT_PROFITABILITY_PROOF",
+  "protocol": "ARZ-HISTORICAL-COMPOUNDING-2026-12-28-V1",
+  "implementation_sha256": "6f690e1fd919a20841060d8fcb4c8af0a49d9702fe97a74312d1a0c8c4917b19",
+  "frozen_spec_sha256": "7afc981ead94c4e768a4a2dd93a011ae972952649a3f7bb7cf8498fedfc1280f",
+  "strict_manifest_sha256": "60253b26d69e1c61503c956337ffc9016c3fbf9ce4daffe411de9eed1e454924",
+  "csv_sha256": "c7caace04fb3dcc952a53e04a4c90b10e4c9381af031ae295531c9fae46707f0",
+  "full_results_sha256": "486880d0e02acd40e1d7bb69eaffe6689dc736c118b18e237108bfb50dc56399",
+  "actual_run": {
+    "exit_code": 0,
+    "wall_seconds": 17.697,
+    "user_seconds": 17.59,
+    "sys_seconds": 0.083,
+    "local_command": "python quant-protocol-local/scripts/strat01_historical_compounding.py --csv historical_proxy_inputs/paired_4h.csv --manifest quant-protocol-local/core_manifest.json --out quant-protocol-local/reports/strat01/2026-12-28-historical-compounding/results.json"
+  },
+  "tests": {
+    "classification": "SYNTHETIC_SOFTWARE_REGRESSION_ONLY",
+    "passed": 12,
+    "failed": 0,
+    "command": "cd quant-protocol-local && python -m unittest discover -s tests -p test_strat01_historical_compounding.py"
+  },
+  "planned_attempts": 180,
+  "completed_attempts": 84,
+  "skipped_attempts": 96,
+  "completed_windows": [
+    "YEAR_2021",
+    "YEAR_2022",
+    "YEAR_2023",
+    "YEAR_2024",
+    "YEAR_2025",
+    "EARLY_CONTIGUOUS_TO_2023",
+    "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS"
+  ],
+  "skipped_windows": [
+    "FULL_2018_2026",
+    "OLD_2018_2022",
+    "LATER_2023_2026",
+    "YEAR_2018",
+    "YEAR_2019",
+    "YEAR_2020",
+    "YEAR_2026_TO_OCT27",
+    "RECENT_AFTER_OCT26"
+  ],
+  "numeric_proxy_threshold_counts": {
+    "closed_cycle_count_at_least_100_not_independence": 13,
+    "closed_cycle_profit_factor_at_least_1_5": 11,
+    "max_observed_drawdown_at_most_10pct": 11,
+    "positive_geometric_daily": 34,
+    "positive_bonferroni_lower_descriptive": 0
+  },
+  "positive_nominal_lower_count": 8,
+  "all_numeric_thresholds_pass_count": 0,
+  "by_cost": {
+    "mid": {
+      "completed": 28,
+      "positive_total_account_net_count": 18
+    },
+    "double_mid": {
+      "completed": 28,
+      "positive_total_account_net_count": 9
+    },
+    "stress": {
+      "completed": 28,
+      "positive_total_account_net_count": 7
+    }
+  },
+  "positive_base_and_stress_window_strategy_pairs": 7,
+  "decision": {
+    "financial_decision": "NO_GO",
+    "live_trading": "DISABLED",
+    "authorized_capital_usd": 0,
+    "verified_source_execution_costs": false,
+    "fresh_untouched_oos_verified": false,
+    "independent_closed_cycles_verified": false,
+    "qualified_prospective_days": 0,
+    "profitability_proved": false
+  }
+}

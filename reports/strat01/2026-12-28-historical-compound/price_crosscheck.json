@@ -1,0 +1,95 @@
+{
+  "class": "SOURCE_PRICE_LEVEL_CONSISTENCY_DIAGNOSTIC_ONLY",
+  "primary_convention": "Proxy timestamp interpreted as candle OPEN UTC; 20:00 last 4h close is end of same UTC calendar date. Coin Metrics PriceUSD daily end-of-day same calendar date; ReferenceRateUSD same value dated next day instant. Check both dated variants explicitly. No alignment chosen from return performance.",
+  "method": "Require all six UTC 4h opens and finite positive closes per date; compare last close to Coin Metrics valid PriceUSD (no fallback); absolute relative difference = 100*abs(proxy_close / CM_price - 1); p95 inclusive linear interpolation. Also compare ReferenceRateUSD to demonstrate metric-label difference.",
+  "source_documentation": "https://github.com/coinmetrics/docs-website/blob/master/asset-metrics/market/priceusd.md",
+  "limits": "Source-level plausibility only; cross-provider prices can differ, shared constituent exchanges possible, no independent official provider byte/checksum attestation or intraday OHLCV validation; dates all before end of prior Arz historical CEX research; never Base DEX execution/fill evidence.",
+  "results": {
+    "btc": {
+      "csv_mirror": {
+        "sha256": "d03e5a5461eb35f81c303b6ec1b1d20e3c9ce8cfe06cfb6d3915c927e1f6790d",
+        "git_blob_sha1": "c641ada081d9ebaa780473915d1071ff622d6f98",
+        "bytes": 1222986
+      },
+      "coinmetrics_csv": {
+        "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3",
+        "git_blob_sha1": "5e50f336d268e1f3a38e9885b5aaef36de529700",
+        "bytes": 2482497
+      },
+      "reference_valid_price_n": 5789,
+      "complete_proxy_UTC_days": 3054,
+      "incomplete_proxy_UTC_days_excluded": 11,
+      "first_complete_proxy_day": "2017-08-18",
+      "last_complete_proxy_day": "2026-01-05",
+      "comparison": {
+        "0_day_shift_PriceUSD": {
+          "n": 3054,
+          "first": "2017-08-18",
+          "last": "2026-01-05",
+          "median_absolute_relative_deviation_pct": 0.1342955445032934,
+          "p95_absolute_relative_deviation_pct": 1.086880363866325,
+          "max_absolute_relative_deviation_pct": 10.803255544219981,
+          "mean_absolute_relative_deviation_pct": 0.29566654930927855
+        },
+        "1_day_shift_PriceUSD": {
+          "n": 3054,
+          "first": "2017-08-18",
+          "last": "2026-01-05",
+          "median_absolute_relative_deviation_pct": 1.5128674238417072,
+          "p95_absolute_relative_deviation_pct": 7.671364221770095,
+          "max_absolute_relative_deviation_pct": 59.99230814888632,
+          "mean_absolute_relative_deviation_pct": 2.397770030895902
+        },
+        "0_day_shift_ReferenceRateUSD": {
+          "n": 0
+        },
+        "1_day_shift_ReferenceRateUSD": {
+          "n": 0
+        }
+      }
+    },
+    "eth": {
+      "csv_mirror": {
+        "sha256": "9aa4ad3b5063c02330aa2ad525969fa3e9399d5a726cb405760f746766d8fbf7",
+        "git_blob_sha1": "3ef195f0ed47447fb2e692b9c80d5e59ba190a82",
+        "bytes": 1142226
+      },
+      "coinmetrics_csv": {
+        "sha256": "46b18f3df967405374b1f6ee8a3d11ee1b7a5b176ac9fb4342caf6bf8648f2cc",
+        "git_blob_sha1": "d8e4f389b37626f432a923805e5cc5fa2ad5490b",
+        "bytes": 2121732
+      },
+      "reference_valid_price_n": 3942,
+      "complete_proxy_UTC_days": 3054,
+      "incomplete_proxy_UTC_days_excluded": 11,
+      "first_complete_proxy_day": "2017-08-18",
+      "last_complete_proxy_day": "2026-01-05",
+      "comparison": {
+        "0_day_shift_PriceUSD": {
+          "n": 3054,
+          "first": "2017-08-18",
+          "last": "2026-01-05",
+          "median_absolute_relative_deviation_pct": 0.16374518828305984,
+          "p95_absolute_relative_deviation_pct": 1.2488991845122954,
+          "max_absolute_relative_deviation_pct": 11.69561600197836,
+          "mean_absolute_relative_deviation_pct": 0.3520200777757737
+        },
+        "1_day_shift_PriceUSD": {
+          "n": 3054,
+          "first": "2017-08-18",
+          "last": "2026-01-05",
+          "median_absolute_relative_deviation_pct": 2.119788954562946,
+          "p95_absolute_relative_deviation_pct": 9.42159118677193,
+          "max_absolute_relative_deviation_pct": 76.39188993693331,
+          "mean_absolute_relative_deviation_pct": 3.167038522062461
+        },
+        "0_day_shift_ReferenceRateUSD": {
+          "n": 0
+        },
+        "1_day_shift_ReferenceRateUSD": {
+          "n": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "protocol_id": "ARZ-HISTORICAL-COMPOUNDING-2026-12-28-V1",
+  "status": "FROZEN_RESEARCH_DIAGNOSTIC_BEFORE_PERFORMANCE_NOT_QUALIFIED",
+  "parent_main_sha": "625b4569e364d671b645726f69c4a80cd72dc2b6",
+  "asof_exclusive_utc": "2026-12-28T00:00:00Z",
+  "strategy_rules": {
+    "trend_12_48": "completed-bar SMA12 > SMA48; hold incumbent while eligible; otherwise cash; select new entrant by fastest relative SMA spread",
+    "momentum_12_2pct": "completed-bar 12-period price return > 2% entry; > 0% hold; otherwise cash; select entrant by highest eligible return",
+    "mean_reversion_24_z15": "completed-bar close relative to population mean and SD of 24 closes; z <= -1.5 entry; z < 0 hold; otherwise cash; select entrant by most negative eligible z",
+    "rotation_12_positive": "highest strictly positive 12-bar return across the two markets; cash if neither positive; exit changing winner, reconsider new entry only after a later completed close"
+  },
+  "asset_order_tie_break": ["WETH", "cbBTC"],
+  "timeframe_hours": 4,
+  "warmup_bars": 194,
+  "windows_utc_inclusive_start_exclusive_end": {
+    "FULL_2018_2026": ["2018-01-01", "2026-12-28"],
+    "OLD_2018_2022": ["2018-01-01", "2023-01-01"],
+    "LATER_2023_2026": ["2023-01-01", "2026-10-27"],
+    "YEAR_2018": ["2018-01-01", "2019-01-01"],
+    "YEAR_2019": ["2019-01-01", "2020-01-01"],
+    "YEAR_2020": ["2020-01-01", "2021-01-01"],
+    "YEAR_2021": ["2021-01-01", "2022-01-01"],
+    "YEAR_2022": ["2022-01-01", "2023-01-01"],
+    "YEAR_2023": ["2023-01-01", "2024-01-01"],
+    "YEAR_2024": ["2024-01-01", "2025-01-01"],
+    "YEAR_2025": ["2025-01-01", "2026-01-01"],
+    "YEAR_2026_TO_OCT27": ["2026-01-01", "2026-10-27"],
+    "RECENT_AFTER_OCT26": ["2026-10-27", "2026-12-28"],
+    "EARLY_CONTIGUOUS_TO_2023": ["2020-03-24", "2023-01-01"],
+    "LONGEST_CONTIGUOUS_COMPLETE_UTC_DAYS": "Choose longest continuously synchronized 4h timestamp-only common segment, tie earliest; drop 194 warmup bars; round scoring start up and end down to UTC midnight; no price-based selection."
+  },
+  "coverage_policy": "Require 194 contiguous synchronized warmup bars and all scoring bars; all missing windows explicitly SKIP; no gap filling or post hoc narrowing. EARLY and LONGEST added after independently reading archive timestamps/gaps only and before simulated performance; all windows descriptive/overlapping, not OOS.",
+  "timestamp_semantics": "Signal derived solely from completed source closes; simulate fills at next bar open, same timestamp boundary; not authentic +60s executable quote. No two fills at same boundary. Stop triggered newly observed open applied no sooner than next bar. No same-bar close execution.",
+  "capital": {"initial_account_usd": 100, "max_all_in_buy_debit_usd": 25, "buy_fraction_of_cash": 0.25, "cash_reserve_usd": 10, "minimum_buy_notional_usd": 5, "one_position_only": true, "no_leverage": true, "no_auto_funding": true, "permanent_no_reentry_observed_drawdown_stop": 0.10},
+  "assumed_per_leg_costs": {
+    "mid": {"relative": 0.0015, "fixed_usd": 0.01},
+    "double_mid": {"relative": 0.003, "fixed_usd": 0.02},
+    "stress": {"relative": 0.003, "fixed_usd": 0.05}
+  },
+  "cost_provenance": "Reused 2026-11-01 stateful-cap protocol scenarios; assumptions only, not market quotes or verified DEX costs.",
+  "accounting": "Exit-cost-adjusted account open/close marks; full UTC calendar day logs incl no trade; end open position marked, not fictional closed cycle; cycle PF null if no losses; compare cash reference zero; no annualizing overlapping experiments.",
+  "inference": {"method": "descriptive circular 7-day moving-block bootstrap on calendar log returns", "minimum_days": 28, "replicates": 20000, "seed": 20261228, "multiplicity": "15 windows × 4 strategies × 3 cost settings = 180, including skipped; conservative Bonferroni descriptive tail alpha 0.05/180", "caveats": "Not independent regimes, small extreme-tail resolution, nonstationarity, no claim of prospective significance."},
+  "decision_contract": {"financial_decision": "NO_GO", "live_trading": "DISABLED", "authorized_capital_usd": 0, "profitability_proved": false, "fresh_untouched_oos_verified": false, "verified_source_execution_costs": false, "independent_closed_cycles_verified": false, "qualified_prospective_days": 0}
+}

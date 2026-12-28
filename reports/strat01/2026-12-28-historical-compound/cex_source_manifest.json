@@ -1,0 +1,74 @@
+{
+  "csv_sha256": "c7caace04fb3dcc952a53e04a4c90b10e4c9381af031ae295531c9fae46707f0",
+  "dataset_class": "CEX_PROXY",
+  "first_open_utc": "2017-08-17T04:00:00Z",
+  "gaps": [
+    {
+      "after_open_utc": "2018-02-08T00:00:00Z",
+      "before_open_utc": "2018-02-09T08:00:00Z",
+      "missing_4h_bars": 7
+    },
+    {
+      "after_open_utc": "2018-06-26T00:00:00Z",
+      "before_open_utc": "2018-06-26T12:00:00Z",
+      "missing_4h_bars": 2
+    },
+    {
+      "after_open_utc": "2018-07-04T00:00:00Z",
+      "before_open_utc": "2018-07-04T08:00:00Z",
+      "missing_4h_bars": 1
+    },
+    {
+      "after_open_utc": "2018-11-14T00:00:00Z",
+      "before_open_utc": "2018-11-14T08:00:00Z",
+      "missing_4h_bars": 1
+    },
+    {
+      "after_open_utc": "2019-03-12T00:00:00Z",
+      "before_open_utc": "2019-03-12T08:00:00Z",
+      "missing_4h_bars": 1
+    },
+    {
+      "after_open_utc": "2019-05-15T00:00:00Z",
+      "before_open_utc": "2019-05-15T12:00:00Z",
+      "missing_4h_bars": 2
+    },
+    {
+      "after_open_utc": "2019-08-15T00:00:00Z",
+      "before_open_utc": "2019-08-15T08:00:00Z",
+      "missing_4h_bars": 1
+    },
+    {
+      "after_open_utc": "2020-02-19T08:00:00Z",
+      "before_open_utc": "2020-02-19T16:00:00Z",
+      "missing_4h_bars": 1
+    }
+  ],
+  "investment_qualified": false,
+  "last_complete_end_utc": "2026-01-06T16:00:00Z",
+  "last_open_utc": "2026-01-06T12:00:00Z",
+  "markets": {
+    "WETH": "ETHUSDT",
+    "cbBTC": "BTCUSDT"
+  },
+  "missing_grid_bars": 16,
+  "no_interpolation": true,
+  "not_oos": true,
+  "provenance_note": "Public third-party files labeled Binance OHLCV; Git blob and SHA256 verified; upstream exchange origin and timestamp timezone not attested by mirror. Naive 4h timestamps interpreted as UTC Binance-style bar opens. Not Base DEX, no actual costs or fill evidence. Raw data not redistributed; no explicit license; local diagnostic use only.",
+  "schema_version": 1,
+  "source": "https://github.com/yanniedog/binance-historical-OHLCV-data/tree/646927e67424160b328658cd43c8a135e639374e",
+  "source_pins": {
+    "WETH": {
+      "git_blob_sha1": "3ef195f0ed47447fb2e692b9c80d5e59ba190a82",
+      "path": "ETHUSDT_4h.csv",
+      "sha256": "9aa4ad3b5063c02330aa2ad525969fa3e9399d5a726cb405760f746766d8fbf7"
+    },
+    "cbBTC": {
+      "git_blob_sha1": "c641ada081d9ebaa780473915d1071ff622d6f98",
+      "path": "BTCUSDT_4h.csv",
+      "sha256": "d03e5a5461eb35f81c303b6ec1b1d20e3c9ce8cfe06cfb6d3915c927e1f6790d"
+    }
+  },
+  "synchronized_pairs": 18371,
+  "volume_retained_in_private_source_only": true
+}

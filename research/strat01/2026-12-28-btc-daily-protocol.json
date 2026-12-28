@@ -1,0 +1,24 @@
+{
+  "protocol_id": "ARZ_BTC_DAILY_MIRROR_DIAGNOSTIC_2026_12_28_PRE_PERFORMANCE",
+  "purpose": "Fixed exploratory CEX spot proxy diagnostic; not STRAT-01, not Base DEX execution, not independent OOS certification, no selection or tuning, no live trades.",
+  "input_manifest": "archive_recovery/bitstamp_proxy_manifest.json",
+  "input_file_sha256": "323fda12df4620623906e2aa5fca24a6ef383dc582ac18db34b9356a55ca1637",
+  "windows_end_exclusive": [
+    ["all_2015_to_2026_12_27", "2015-01-01", "2026-12-27"],
+    ["2015_to_2023", "2015-01-01", "2023-01-01"],
+    ["2023_to_prior_endpoint_exclusive", "2023-01-01", "2026-10-24"],
+    ["newer_64_dates", "2026-10-24", "2026-12-27"]
+  ],
+  "initial_cash_usd_each_independent_window": 100,
+  "strategies": ["cash", "hold20", "sma20_gt_sma100", "return30_gt_0"],
+  "position_modes": ["entry_budget_capped_at_20_usd", "uncapped_20pct_equity_theoretical"],
+  "entry_budget_rule": "20% of current cash/equity at entry inclusive of fee, capped at USD 20 only in capped mode. No rebalancing while long. Hold until first subsequent exit. Exit proceeds may exceed original budget. All balances long-or-cash; no leverage/short/interest/contributions.",
+  "signal_rule": "At a day's open only completed earlier close observations are used. Hold20 enters on first window day open; SMA20>SMA100 using previous day inclusive close; 30-day return positive compares previous close against close exactly 30 days earlier. Equality is cash. Pre-window prices solely for indicator warmup. Each window reinitializes flat independent $100.",
+  "liquidation_rule": "After processing normal open signal, liquidate any open inventory at predetermined last day close and charge exit cost; final-day open entry allowed and paid if signal requires it. This is hypothetical open/close fill timing, no intraday execution verified.",
+  "costs_each_side": {"base": {"proportional": 0.0015, "fixed_usd": 0.01}, "double_base": {"proportional": 0.003, "fixed_usd": 0.02}},
+  "cost_policy_source": "https://github.com/DashSaman/Arz/blob/625b4569e364d671b645726f69c4a80cd72dc2b6/scripts/strat01_period_backtest.py#L26-L29 (project mid and double_mid model; hypothetical, not Bitstamp or Base verified execution fees).",
+  "integrity": "Require hash and Git blob identity match input manifest, valid consecutive dates and OHLCV, exactly 100+ prior warmup closes; fail any requested window/warmup with zero-volume row, no synthetic interpolation; source dates not proof of data availability as observed.",
+  "metrics": "Whole-account daily end equity including inactive days; cumulative return, geometric daily return, annualized geometric return (365.2425 days), maximum daily-close equity peak-to-trough drawdown incl initial NAV; closed-cycle net PnL profit factor null if no losses; entry/exit cycles; fees; cash and hold as references; no winner selection.",
+  "bootstrap": "End-of-day log account return circular moving blocks length 30 days, 2000 replicates, RNG seed 20261228, 5th percentile lower daily geometry and terminal returns; exploratory dependence sensitivity only, not a prospective confidence bound nor strategy rerun under simulated prices. Short newer window ~2.13 block lengths especially weak.",
+  "publication": "Aggregate metrics only; no raw provider price rows/daily ledger publication; mirror MIT code license does not establish underlying market data rights."
+}

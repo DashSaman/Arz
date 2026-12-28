@@ -1,6 +1,6 @@
 # ARZ RESEARCH NOW — single restart checkpoint
 
-**Latest observed research work 2026-11-06 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
+**Latest supplemental research 2026-12-28 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
 
 > **Start here before doing anything in Arz.** This is the entry point on `main` even when newer research work lives in unmerged draft branches. `PROJECT_STATUS.md` begins with the older 2026-10-13 MVP checkpoint and must not be mistaken for the latest research status.
 
@@ -8,6 +8,14 @@
 **Detailed Persian:** [docs/fa/research_current_checkpoint.md](docs/fa/research_current_checkpoint.md)  
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
+
+## 28 December 2026 | New historical compound-return proxy experiments; financial NO-GO
+
+Starting main: `625b4569e364d671b645726f69c4a80cd72dc2b6`. This is a supplemental research checkpoint; the canonical STATE gates are unchanged. Two actual, locally frozen, retrospective proxy families: 276 planned rows, 148 completed, 128 insufficient-data skips. Four-hour 18,371 synchronized BTC/ETH USDT pairs; 84/180 complete, 34 positive, zero full numerical passes and zero positive adjusted lower bounds. Longest 2,115 days: trend stress +59.176% total, +0.02198% daily geometric, 71 cycles, DD 10.175%, adjusted lower -0.01077% daily. In 64 newest daily BTC/USD mirror dates, doubled-cost SMA -2.534%, hold20 -7.942%, momentum zero with no trades. These are CEX source proxies, not certified untouched OOS or native DEX execution. Actual repeated replays reproduce identical reports. 30 new synthetic regression methods pass locally; CI/merge status must be resolved from actual PR/commit, not inferred here.
+
+Native Base source remains blocked: 275 exact stored captures, 125/371 pairs, longest 5/194, 0/90 qualified days. No exact historic raw source or complete executable costs recovered. Financial **NO-GO / COST_UNVERIFIED / $0 / DISABLED**. No live activation, purchase, or modification of production strategy or risk rules. Do not retry denied providers or treat historical simulations as prospective paper. Next: lawful native source/quote recovery, contiguous warmup, independently frozen untouched evaluation, sustained prospective paper and risk gates.
+
+[English checkpoint](docs/en/arz_historical_compound_checkpoint_20261228.md) · [گزارش فارسی](docs/fa/arz_historical_compound_checkpoint_20261228.md) · [four-hour results](reports/strat01/2026-12-28-historical-compound/cex_attempts.json) · [daily results](reports/strat01/2026-12-28-historical-compound/btc_daily_attempts.json) · [source coverage](reports/strat01/2026-12-28-historical-compound/base_archive_coverage.json).
 
 ## 6 November 2026 | V6 continuity published; HTTP response ownership follow-up
 
