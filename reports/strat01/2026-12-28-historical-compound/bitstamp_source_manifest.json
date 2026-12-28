@@ -1,0 +1,21 @@
+{
+  "classification": "CEX_SPOT_MIRRORED_PROXY_NOT_EXECUTION_PROOF",
+  "primary_market": "Bitstamp BTC/USD (provider attribution in third-party mirror; primary API payload not independently reverified)",
+  "source_repo": "https://github.com/rcaljouw/btc-price-history",
+  "source_blob": "https://api.github.com/repos/rcaljouw/btc-price-history/git/blobs/832338f168a466108bbd4132e440baf8f0f67624",
+  "repo_pushed_at_observed": "2026-12-27T06:26:53Z",
+  "mirror_repo_license": "MIT; source exchange data rights not independently established",
+  "csv_sha256": "323fda12df4620623906e2aa5fca24a6ef383dc582ac18db34b9356a55ca1637",
+  "git_blob_sha1": "832338f168a466108bbd4132e440baf8f0f67624",
+  "bytes": 369431,
+  "rows": 5610,
+  "first_date": "2011-08-18",
+  "last_date": "2026-12-26",
+  "duplicate_dates": 0,
+  "missing_days": 0,
+  "out_of_order": 0,
+  "invalid_ohlcv_rows": 0,
+  "zero_volume_days": 33,
+  "post_previous_cex_backtest_endpoint_rows": 64,
+  "note": "Any analysis here is diagnostic CEX-proxy even after prior Oct23 endpoint, never Base cbBTC/USDC or WETH/USDC execution evidence."
+}

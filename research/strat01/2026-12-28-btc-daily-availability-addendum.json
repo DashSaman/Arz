@@ -1,0 +1,26 @@
+{
+  "additional_windows_end_exclusive": [
+    [
+      "longest_continuous_positive_volume_after_100day_warmup",
+      "2015-04-19",
+      "2026-12-27"
+    ],
+    [
+      "fixed_2016_to_2026_12_27",
+      "2016-01-01",
+      "2026-12-27"
+    ]
+  ],
+  "availability_issue": "Original full history and 2015\u20132023 windows contain 3 zero-volume dates (2015-01-06/07/08); strict protocol rejects these windows and no strategy performance had been computed when freezing this addendum. No fill or interpolation.",
+  "frozen_utc": "2026-12-28T00:30:39.012054+00:00",
+  "input_csv_sha256": "323fda12df4620623906e2aa5fca24a6ef383dc582ac18db34b9356a55ca1637",
+  "objective_selection_rule": "Across the entire pinned CSV, find longest contiguous calendar-date positive-volume run, choosing earlier start in tie, requiring 100 preceding positive-volume closes; first admissible trading day is run start+100 days, end exclusive is last run date+1 day bounded by 2026-12-27. Availability only, no price outcomes used. Also add fixed 2016-01-01\u21922026-12-27 if all positive-volume incl warmup.",
+  "original_rejected_windows_preserved": true,
+  "parent_protocol_sha256": "587896b45fea22d35277bbb82d398d57476f8b81901f5bdf8d966e217c9f4b88",
+  "protocol_id": "ARZ_BTC_DAILY_MIRROR_AVAILABILITY_ADDENDUM_PRE_PERFORMANCE",
+  "publication": "Aggregate only; historical CEX mirror not DEX execution or proof of profit.",
+  "rules_unchanged": true,
+  "selected_positive_volume_run_days": 4370,
+  "selected_positive_volume_run_end_inclusive": "2026-12-26",
+  "selected_positive_volume_run_start": "2015-01-09"
+}

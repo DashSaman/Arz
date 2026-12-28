@@ -1,0 +1,109 @@
+{
+  "aggregate_script_validation": {
+    "invariants_verified": [
+      "all 275 source file blobs match pinned GitHub ref",
+      "distinct pair count equals local extraction",
+      "missing slots equal leading+internal+trailing counts",
+      "no evidence promoted to paper days/profit"
+    ],
+    "two_local_source_copies_identical_output": true
+  },
+  "bar_seconds": 14400,
+  "blocked_gates": [
+    "194 consecutive 4h warmup bars not present",
+    "Original source publication and prospective timing not independently verified",
+    "Exact fills/gas/slippage/failed attempts and net wallet PnL not verified",
+    "0 independently qualified forward days versus 90 required",
+    "No new independent historical data or new chronological holdout",
+    "No affirmative provider redistribution/commercial rights for newly sourced data"
+  ],
+  "both_assets_operationally_timely_1h_bars": 43,
+  "chain": "Base",
+  "chain_id": 8453,
+  "conflicted_bar_slots_excluded": 0,
+  "distinct_paired_complete_4h_bars": 125,
+  "evidence_category": "LOCAL_EXISTING_RETAINED_ARCHIVE_AGGREGATE_NOT_HISTORICAL_BACKTEST",
+  "exchange": "Uniswap V3",
+  "expected_4h_slots": 371,
+  "fee_ppm": 500,
+  "financial_decision": "NO-GO",
+  "first_complete_bar_start_utc": "2026-10-27T04:00:00+00:00",
+  "first_preregistered_bar_start_utc": "2026-10-27T00:00:00+00:00",
+  "full_historical_continuous_warmup_verified": false,
+  "github_blob_verification": {
+    "github_ref": "625b4569e364d671b645726f69c4a80cd72dc2b6",
+    "identity_blob_local_matches": true,
+    "identity_blob_sha": "b628466add066b00ec2737c88fd4673e3191f6ef",
+    "local_count": 275,
+    "local_not_in_remote": [],
+    "mismatches": [],
+    "remote_count": 275,
+    "verification_method": "Computed Git blob SHA-1 locally and matched pinned GitHub Contents API directory listing."
+  },
+  "identity_file_path": "reports/strat01/2026-10-27-base-identity-observed.json",
+  "identity_file_sha256": "81d6b7597f4767f540bbfd4ec7b2a85d9b12f8122c93d1234145cb206597faa9",
+  "internal_gap_intervals": 90,
+  "last_complete_bar_close_utc": "2026-12-10T08:00:00+00:00",
+  "last_complete_bar_start_utc": "2026-12-10T04:00:00+00:00",
+  "last_requested_bar_start_utc": "2026-12-27T16:00:00+00:00",
+  "live_trading": "DISABLED",
+  "longest_complete_consecutive_bars": 5,
+  "longest_timely_consecutive_bars": 5,
+  "markets": {
+    "WETH": {
+      "pool_address": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+      "provider_pair_id": 4564367
+    },
+    "cbBTC": {
+      "pool_address": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+      "provider_pair_id": 4705508
+    }
+  },
+  "maximum_observed_lag_seconds": 14332,
+  "missing_expected_slots": 246,
+  "missing_internal_slots": 140,
+  "missing_leading_slots": 1,
+  "missing_trailing_slots": 105,
+  "new_historical_data_routes": [
+    {
+      "docs": "https://api.geckoterminal.com/docs/index.html",
+      "license_docs": "https://support.coingecko.com/articles/1043089972-what-are-the-differences-between-commercial-and-custom-licenses",
+      "provider": "GeckoTerminal",
+      "route": "/api/v2/networks/base/pools/{pool_address}/ohlcv/hour?aggregate=4&token={asset_token_address}",
+      "status": "No historical JSON obtained. Supported web fetch returned inaccessible; execution environment outbound policy excludes provider host. Free keyless API licensing FAQ excludes commercial use and redistribution is not granted. Correct asset token address is required due to reverse pool labels."
+    },
+    {
+      "docs": "https://tradingstrategy.ai/docs/programming/code-examples/dataset-download.html",
+      "provider": "Trading Strategy",
+      "status": "Existing retained observations only; no new API requests to avoid interfering with provider cooldown; bulk downloads require API key. Existing capture has no complete paired candle after 2026-12-10 08:00 UTC close."
+    },
+    {
+      "docs": "https://docs.base.org/get-started/connect-to-base",
+      "provider": "Base public RPC",
+      "status": "On-chain exact Swap log reconstruction is a concrete independent alternative; free best-effort public RPC is rate-limited/not production grade and access from managed shell was not available. Need authorized archival log export or permitted node with complete block/event chronology."
+    },
+    {
+      "api_docs": "https://dune.com/docs/api-reference/overview/getting-started",
+      "docs": "https://dune.com/docs/data-catalog/evm/base/curated-data/dex/dex-trades",
+      "provider": "Dune public onchain index",
+      "status": "Exact Base DEX trade queries possible in DuneSQL; current API requires authenticated API key and paid plan after trial (free access view-only per API docs). No external credentials or paid/trial signup used."
+    }
+  ],
+  "new_market_data_obtained": false,
+  "pinned_identity_url": "https://github.com/DashSaman/Arz/blob/625b4569e364d671b645726f69c4a80cd72dc2b6/reports/strat01/2026-10-27-base-identity-observed.json",
+  "pinned_source_archive_url": "https://github.com/DashSaman/Arz/tree/625b4569e364d671b645726f69c4a80cd72dc2b6/reports/strat01/forward",
+  "pinned_source_commit": "625b4569e364d671b645726f69c4a80cd72dc2b6",
+  "profit_or_compounding_verified": false,
+  "provider_original_publication_proven": false,
+  "qualified_trading_days": 0,
+  "required_contiguous_warmup_bars": 194,
+  "required_new_forward_days": 90,
+  "rights_note": "Private local analysis of retained observations; no assertion of provider commercial-use or redistribution rights.",
+  "source_archive_path": "reports/strat01/forward",
+  "source_capture_files": 275,
+  "source_exact_20USDC_execution_fee_paid_verified": false,
+  "source_manifest_canonical_filename_and_sha256_list_sha256": "379f25d2849c842f669c2ce89c88ca8bf0bbd065ae5fb98edcdf57a0c7965329",
+  "source_repository": "https://github.com/DashSaman/Arz",
+  "source_transport_bytes_revalidated": false,
+  "valid_source_files": 275
+}

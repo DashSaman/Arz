@@ -1,0 +1,12 @@
+{
+  "csv_sha256": "c7caace04fb3dcc952a53e04a4c90b10e4c9381af031ae295531c9fae46707f0",
+  "dataset_class": "CEX_PROXY",
+  "last_complete_end_utc": "2026-01-06T16:00:00Z",
+  "markets": {
+    "WETH": "ETHUSDT",
+    "cbBTC": "BTCUSDT"
+  },
+  "provenance_note": "Public third-party files labeled Binance OHLCV; Git blob and SHA256 verified; upstream exchange origin and timestamp timezone not attested by mirror. Naive 4h timestamps interpreted as UTC Binance-style bar opens. Not Base DEX, no actual costs or fill evidence. Raw data not redistributed; no explicit license; local diagnostic use only. Source identity pins: {\"WETH\":{\"git_blob_sha1\":\"3ef195f0ed47447fb2e692b9c80d5e59ba190a82\",\"path\":\"ETHUSDT_4h.csv\",\"sha256\":\"9aa4ad3b5063c02330aa2ad525969fa3e9399d5a726cb405760f746766d8fbf7\"},\"cbBTC\":{\"git_blob_sha1\":\"c641ada081d9ebaa780473915d1071ff622d6f98\",\"path\":\"BTCUSDT_4h.csv\",\"sha256\":\"d03e5a5461eb35f81c303b6ec1b1d20e3c9ce8cfe06cfb6d3915c927e1f6790d\"}}",
+  "schema_version": 1,
+  "source": "https://github.com/yanniedog/binance-historical-OHLCV-data/tree/646927e67424160b328658cd43c8a135e639374e"
+}

@@ -1,0 +1,141 @@
+{
+  "bootstrap_draws_per_combined_run": 1808000,
+  "branch": "research/20261228-historical-compound-proxy",
+  "ci_scope": "not yet assessed; must consult exact PR head",
+  "classification": "TWO_RETROSPECTIVE_CEX_PROXY_FAMILIES_AND_NATIVE_ARCHIVE_AUDIT",
+  "completed_model_rows": 148,
+  "file_list_excludes_this_manifest": true,
+  "files": {
+    "RESEARCH_NOW.md": {
+      "bytes": 68168,
+      "sha256": "17e709a2c23562cc138eb49800e264db86a59ba8e2bb1f4bf78fa8963fef5b4e"
+    },
+    "docs/en/arz_historical_compound_checkpoint_20261228.md": {
+      "bytes": 6306,
+      "sha256": "d35b6092969600cdafa3aad489d5cad5676b6de305a371f56b4ef0b6c69b2258"
+    },
+    "docs/en/strat01_historical_compounding_20261228.md": {
+      "bytes": 6738,
+      "sha256": "3d7d63aa3203c6dc79ed9183855e2e53982dcae48631a4862a0388ce8c1ce740"
+    },
+    "docs/fa/arz_historical_compound_checkpoint_20261228.md": {
+      "bytes": 7604,
+      "sha256": "d1e5fb6e1e4cc0a5e61070b8673811fc8ce03cc573fc7ec57b39b044df31196d"
+    },
+    "docs/fa/strat01_historical_compounding_20261228.md": {
+      "bytes": 10107,
+      "sha256": "6f295a67f2077644246320841028aba72dc34489bbb1e97d28aa00af3ce29d67"
+    },
+    "reports/strat01/2026-12-28-historical-compound/archive_recovery_summary.json": {
+      "bytes": 36557,
+      "sha256": "56d6be78691d6bde93923c865d30e582c23f5e3f2ff95ab14ef8748566ad33bb"
+    },
+    "reports/strat01/2026-12-28-historical-compound/base_archive_coverage.json": {
+      "bytes": 5888,
+      "sha256": "c8269b193c8a1cad98cfe905e7db58815a3360ce85e1199b502a5fa12f4f6e38"
+    },
+    "reports/strat01/2026-12-28-historical-compound/bitstamp_source_manifest.json": {
+      "bytes": 1095,
+      "sha256": "86876e18bad696b1c29c02d2bb177dad8053d38255539944eab461f396bbbc52"
+    },
+    "reports/strat01/2026-12-28-historical-compound/btc_daily_attempts.json": {
+      "bytes": 116891,
+      "sha256": "17d25a2f5529b5013a59bcd17c541f2b3dd9d9a5c65b9934490888e4966b0a18"
+    },
+    "reports/strat01/2026-12-28-historical-compound/cex_attempts.json": {
+      "bytes": 212510,
+      "sha256": "486880d0e02acd40e1d7bb69eaffe6689dc736c118b18e237108bfb50dc56399"
+    },
+    "reports/strat01/2026-12-28-historical-compound/cex_replay_manifest.json": {
+      "bytes": 1130,
+      "sha256": "60253b26d69e1c61503c956337ffc9016c3fbf9ce4daffe411de9eed1e454924"
+    },
+    "reports/strat01/2026-12-28-historical-compound/cex_source_manifest.json": {
+      "bytes": 2558,
+      "sha256": "4e689c8f7894b46d92a24ec1c0432185eecd6dee295a9dfd550fbce5ca2e6622"
+    },
+    "reports/strat01/2026-12-28-historical-compound/cex_summary.json": {
+      "bytes": 2773,
+      "sha256": "830982130f75e6287b46aa9f4b3a7074b613f4b4c35109220c866b52f71e00bb"
+    },
+    "reports/strat01/2026-12-28-historical-compound/price_crosscheck.json": {
+      "bytes": 4458,
+      "sha256": "f4089621013dcbbfde57a7822de1b28eab47deb78765f2315cca64d33d0db0fb"
+    },
+    "reports/strat01/2026-12-28-historical-compound/quant_harness_independent_review.json": {
+      "bytes": 3694,
+      "sha256": "46160bb44933e10a86500243e362090b0100f979beedd21de4316e637b5b2c32"
+    },
+    "research/strat01/2026-12-28-btc-daily-availability-addendum.json": {
+      "bytes": 1594,
+      "sha256": "61ed74d420d86d10ab705b04f87aa4602781a97d4ff8bda4f42e167466abe39a"
+    },
+    "research/strat01/2026-12-28-btc-daily-protocol.json": {
+      "bytes": 3395,
+      "sha256": "587896b45fea22d35277bbb82d398d57476f8b81901f5bdf8d966e217c9f4b88"
+    },
+    "research/strat01/2026-12-28-historical-compounding-protocol.json": {
+      "bytes": 4315,
+      "sha256": "7afc981ead94c4e768a4a2dd93a011ae972952649a3f7bb7cf8498fedfc1280f"
+    },
+    "scripts/normalize_historical_cex_proxy.py": {
+      "bytes": 5442,
+      "sha256": "5843e35a5052760ef0a4cca19922c35939c349116477861d128513672fa9b169"
+    },
+    "scripts/strat01_btc_daily_mirror_diagnostic.py": {
+      "bytes": 13375,
+      "sha256": "3414faf41ed35b19a76dd6c718195850984a6452892a6631953f9df148b27e0f"
+    },
+    "scripts/strat01_historical_compounding.py": {
+      "bytes": 22910,
+      "sha256": "6f690e1fd919a20841060d8fcb4c8af0a49d9702fe97a74312d1a0c8c4917b19"
+    },
+    "scripts/strat01_proxy_price_crosscheck.py": {
+      "bytes": 7516,
+      "sha256": "33ce0c0c391b735409f74615e024ab9eac37472562e9a4d91e739d4b0164d4d1"
+    },
+    "scripts/strat01_retained_archive_coverage.py": {
+      "bytes": 4825,
+      "sha256": "129e74ec8390edd5ea4e6e10e1350c47025135db865c6bedb22c9a52bb0a3745"
+    },
+    "tests/test_normalize_historical_cex_proxy.py": {
+      "bytes": 3999,
+      "sha256": "b48c45b02e268d8114d977391921240a4b726c874086580f7d9c2d6516898ecd"
+    },
+    "tests/test_strat01_btc_daily_mirror_diagnostic.py": {
+      "bytes": 4275,
+      "sha256": "e93325869d9b3daaffd4ef891478e6d3610f7c54a19da4e707b444eff9978370"
+    },
+    "tests/test_strat01_historical_compounding.py": {
+      "bytes": 8261,
+      "sha256": "7fe57a3a7ef9c0b976eab67bd0b5c856909f5a1dbc60457803078a8784b2740d"
+    }
+  },
+  "financial_decision": "NO-GO",
+  "fresh_oos_verified": false,
+  "live_trading": "DISABLED",
+  "local_checks": {
+    "command": "cd historical_compound_release && PYTHONPATH=. python3 -m unittest discover -s tests -q",
+    "control_verifier_passed": true,
+    "crosscheck_reproduced_bytes": true,
+    "daily_output_overwrite_guard_and_explicit_family_guard_added_then_identical_output_verified": true,
+    "exact_4h_replay_repeat_matches_sha256": "486880d0e02acd40e1d7bb69eaffe6689dc736c118b18e237108bfb50dc56399",
+    "exact_daily_replay_repeat_matches_sha256": "17d25a2f5529b5013a59bcd17c541f2b3dd9d9a5c65b9934490888e4966b0a18",
+    "failures": 0,
+    "independent_4h_review_no_blocking_findings_within_scope": true,
+    "new_synthetic_test_methods": 30,
+    "normalizer_reproduced_bytes": true,
+    "passed": 30
+  },
+  "native_dex_cost_verified": false,
+  "negative_rows": 58,
+  "parent_main_sha": "625b4569e364d671b645726f69c4a80cd72dc2b6",
+  "planned_rows": 276,
+  "positive_rows": 70,
+  "profitability_proved": false,
+  "qualified_paper_trading_days": 0,
+  "real_capital_authorized_usd": 0,
+  "schema_version": 1,
+  "skipped_rows_insufficient_data": 128,
+  "zero_rows": 20
+}

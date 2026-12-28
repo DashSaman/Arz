@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "review_type": "INDEPENDENT_FROZEN_CODE_AND_SYNTHETIC_TEST_REVIEW_ONLY",
+  "reviewed_at_client_date": "2026-12-28",
+  "implementation_path": "scripts/strat01_historical_compounding.py",
+  "implementation_sha256": "6f690e1fd919a20841060d8fcb4c8af0a49d9702fe97a74312d1a0c8c4917b19",
+  "protocol_path": "research/strat01/2026-12-28-historical-compounding-protocol.json",
+  "protocol_sha256": "7afc981ead94c4e768a4a2dd93a011ae972952649a3f7bb7cf8498fedfc1280f",
+  "scope": "Offline research diagnostic; no market outcome, best strategy, or investment promotion assessed by this review.",
+  "frozen_tests_independently_run": 12,
+  "frozen_tests_passed": 12,
+  "additional_manual_synthetic_checks": [
+    "One completed independently calculated synthetic cycle reconciles cash, two-sided assumed fees, closed-cycle PnL and daily geometric identity.",
+    "Perturbing current scoring bar close does not change same-bar opening fill derived solely from prior closes.",
+    "Verified that the frozen $25 cap is all-in BUY debit only; synthetic gross sale can exceed $25. This is a protocol scope limitation, not an all-transfer-cap guarantee."
+  ],
+  "code_review": {
+    "completed_close_history_and_next_open_proxy": "PASS",
+    "one_shared_cash_account_one_position_no_leverage": "PASS",
+    "no_same_open_buy_and_sell": "PASS",
+    "newly_observed_gap_stop_no_same_open_retroactive_sale": "PASS",
+    "reserve_and_buy_all_in_cap": "PASS",
+    "fee_accounting_both_legs_and_exit_cost_adjusted_terminal_mark": "PASS",
+    "realized_cycle_cash_reconciliation_and_no_fictitious_terminal_cycle": "PASS",
+    "full_calendar_day_marks_and_geometric_compounding_identity": "PASS",
+    "no_price_selection_in_longest_contiguous_segment": "PASS",
+    "warmup_and_gap_fail_closed_with_all_window_statuses": "PASS",
+    "fixed_family_multiplicity_including_skips": "PASS",
+    "source_ingestion_integrity_OHLC_shape_only_no_authenticity_promotion": "PASS",
+    "result_financial_boundary_unconditional": "PASS"
+  },
+  "blocking_findings_within_declared_diagnostic_scope": [],
+  "important_limits": [
+    "Manifest checksum is consistency verification against supplied manifest, not proof of upstream exchange origin; the supplied third-party proxy needs independent source provenance, and Base DEX market identities are not authenticated by this generic loader.",
+    "Next-open prices are timestamp-boundary proxies, not executable follower quotes. Cost scenarios are unverified assumptions; fees, slippage, liquidity, gas, failures, MEV and delay are not independently measured.",
+    "Buy debit cap is $25, not a $20 all-transfer DEX validation or live pilot specification; sell gross can exceed $25. Fixed cap limits compounding by capping incremental deployed capital, even if geometric account returns are measured correctly.",
+    "Drawdown is observed only at candle opens/closes; gaps and intrabar losses may exceed the stop threshold and there is no guaranteed 10% hard loss cap.",
+    "The 20,000-resample Bonferroni lower quantile uses only about five extreme empirical samples for this 180-attempt family; reported bounds are descriptive and not prospective evidence.",
+    "Overlapping windows each reset account to $100, must not be chained into an account curve; no cost- and risk-matched buy-and-hold benchmark is tested.",
+    "No review of actual market strategy performance, no remote publication action, no live trading, and no new capital authorization."
+  ],
+  "decision": "NO_BLOCKING_CODE_FINDING_FOR_FROZEN_PROXY_DIAGNOSTIC_ONLY",
+  "financial_decision": "NO_GO",
+  "live_trading": "DISABLED",
+  "authorized_capital_usd": 0,
+  "profitability_proved": false
+}
