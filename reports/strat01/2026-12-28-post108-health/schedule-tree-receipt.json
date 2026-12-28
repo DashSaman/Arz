@@ -1,0 +1,198 @@
+{
+  "classification": "CURRENT_GITHUB_SCHEDULE_AND_TREE_READ_OFFLINE_NO_MARKET_REQUEST",
+  "complete_pairs": 125,
+  "current_source_path_blob_size_list_sha256": "2dfa1345b68019ad4e342b2f076855b3a8c1a573ed6e83730405c92cdfa05944",
+  "earliest_same_source_recheck_utc": "2026-12-28T21:02:31Z",
+  "exact_275_source_manifest_equal": true,
+  "exact_shadow_registration_manifest_equal": true,
+  "financial_decision": "NO-GO",
+  "future_capture_skips_are_market_observations": false,
+  "github_list_total_scheduled_at_read": 299,
+  "historical_source_health_unchanged_archive": {
+    "cause_of_missing_market_data_proven": false,
+    "classification": "PAIR_SOURCE_AVAILABILITY_DIAGNOSTIC_NOT_MARKET_DATA",
+    "cooldown_seconds": 86400,
+    "distinct_failed_slots_after_last_pair": 52,
+    "earliest_same_source_recheck_unix": 1798491751,
+    "last_complete_paired_observation_unix": 1796892874,
+    "last_retained_observation_unix": 1798405351,
+    "outage_trigger_distinct_slots": 6,
+    "replacement_provider_authorized": false,
+    "state": "PAIR_SOURCE_OUTAGE_COOLDOWN"
+  },
+  "last_capture": {
+    "bytes": 3426,
+    "git_blob_sha1": "e17455caaced98a84aedea3f908c9b1caf30c937",
+    "path": "reports/strat01/forward/20261227T210231Z.json"
+  },
+  "latest_scheduled_runs": [
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-28T07:26:20Z",
+      "head_sha": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "id": 52247774947,
+      "name": "STRAT-01 independent Base identity and first-seen observations",
+      "run_started_at": "2026-12-28T07:26:20Z",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-28T06:58:37Z",
+      "head_sha": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "id": 52243831957,
+      "name": "STRAT-01 independent Base identity and first-seen observations",
+      "run_started_at": "2026-12-28T06:58:37Z",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-27T21:02:21Z",
+      "head_sha": "a5f6fc0cb4dcf05971cf1b6dc3ad15e11e414bc9",
+      "id": 52170995005,
+      "name": "STRAT-01 independent Base identity and first-seen observations",
+      "run_started_at": "2026-12-27T21:02:21Z",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-27T20:47:34Z",
+      "head_sha": "4f6587af61b058b95b4e5280bb00eb24b171c72e",
+      "id": 52169252878,
+      "name": "STRAT-01 independent Base identity and first-seen observations",
+      "run_started_at": "2026-12-27T20:47:34Z",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-27T15:39:55Z",
+      "head_sha": "1c65653f11554c30716f49f3485983ef7d106f39",
+      "id": 52131679169,
+      "name": "STRAT-01 independent Base identity and first-seen observations",
+      "run_started_at": "2026-12-27T15:39:55Z",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-27T15:27:37Z",
+      "head_sha": "5aaad20a06ff6091e87e7e963b2f5b86919a7042",
+      "id": 52130149949,
+      "name": "STRAT-01 independent Base identity and first-seen observations",
+      "run_started_at": "2026-12-27T15:27:37Z",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "created_at": "2026-12-27T06:36:48Z",
+      "head_sha": "c47c0387d35bb9c26d5ef0420697652ce52bf163",
+      "id": 52069819502,
+      "name": "STRAT-01 independent Base identity and first-seen observations",
+      "run_started_at": "2026-12-27T06:36:48Z",
+      "status": "completed"
+    }
+  ],
+  "live_trading": "DISABLED",
+  "longest_contiguous_timely": 5,
+  "main_tree_observed_utc": "2026-12-28T11:25:53.226Z",
+  "market_or_toobit_source_queries_performed": false,
+  "new_actual_scheduled_runs_on_reviewed_commit": [
+    {
+      "artifacts": [
+        {
+          "digest": "sha256:21ffc9084353d7e694422c8376cb8973ff926bea3be7b01485e336ca5a3df14f",
+          "id": 18029688712,
+          "name": "arz-prospective-capture-plus-investment-audit",
+          "size_in_bytes": 4114435
+        }
+      ],
+      "capture_or_shadow_append_performed": false,
+      "conclusion": "success",
+      "created_at": "2026-12-28T07:26:20Z",
+      "direct_log_marker": "2026-12-28T07:26:31.1192029Z {\"capture\": false, \"decision\": \"PAIR_SOURCE_OUTAGE_COOLDOWN\", \"existing_paired\": 125, \"financial_decision\": \"NO-GO\", \"target\": 1798416000}",
+      "head_sha": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "id": 52247774947,
+      "job_id": 161571727492,
+      "job_log_sha256": "14988ef9c887e4a04b83339db483cd975564c204e32eaf874c3ba4a8ab390eda",
+      "run_started_at": "2026-12-28T07:26:20Z",
+      "status": "completed",
+      "step_conclusions": {
+        "Append registered source-only shadow observation (never fill)": "skipped",
+        "Audit the captured source and fail closed BEFORE any git push": "skipped",
+        "Capture one observed-at-runtime sample": "skipped",
+        "Commit validated source and its financial refusal audit together": "skipped",
+        "Complete job": "success",
+        "Decide current slot at actual UTC runner clock (not nominal cron)": "success",
+        "Fail-closed source, in-run audit contract and trading guards": "success",
+        "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262": "success",
+        "Preserve both files even when audit, push or branch permissions fail": "success",
+        "Refuse stale queued capture before market requests": "success",
+        "Report shadow failure after preserving independent source evidence": "skipped",
+        "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262": "success",
+        "Set up job": "success"
+      },
+      "target_closed_utc": "2026-12-28T04:00:00Z",
+      "target_open_utc": "2026-12-28T00:00:00Z",
+      "updated_at": "2026-12-28T07:26:36Z"
+    },
+    {
+      "artifacts": [
+        {
+          "digest": "sha256:8f2045acd81e75e1fbf57254926b624fb2497921efc781438d28a452507e60ab",
+          "id": 18029007580,
+          "name": "arz-prospective-capture-plus-investment-audit",
+          "size_in_bytes": 4114435
+        }
+      ],
+      "capture_or_shadow_append_performed": false,
+      "conclusion": "success",
+      "created_at": "2026-12-28T06:58:37Z",
+      "direct_log_marker": "2026-12-28T06:58:50.1790547Z {\"capture\": false, \"decision\": \"PAIR_SOURCE_OUTAGE_COOLDOWN\", \"existing_paired\": 125, \"financial_decision\": \"NO-GO\", \"target\": 1798416000}",
+      "head_sha": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "id": 52243831957,
+      "job_id": 161559223250,
+      "job_log_sha256": "3890eccc120f54ca33b1eae01fd52e1849d29317b8554c2c497fcf9cc48039fd",
+      "run_started_at": "2026-12-28T06:58:37Z",
+      "status": "completed",
+      "step_conclusions": {
+        "Append registered source-only shadow observation (never fill)": "skipped",
+        "Audit the captured source and fail closed BEFORE any git push": "skipped",
+        "Capture one observed-at-runtime sample": "skipped",
+        "Commit validated source and its financial refusal audit together": "skipped",
+        "Complete job": "success",
+        "Decide current slot at actual UTC runner clock (not nominal cron)": "success",
+        "Fail-closed source, in-run audit contract and trading guards": "success",
+        "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262": "success",
+        "Preserve both files even when audit, push or branch permissions fail": "success",
+        "Refuse stale queued capture before market requests": "success",
+        "Report shadow failure after preserving independent source evidence": "skipped",
+        "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262": "success",
+        "Set up job": "success"
+      },
+      "target_closed_utc": "2026-12-28T04:00:00Z",
+      "target_open_utc": "2026-12-28T00:00:00Z",
+      "updated_at": "2026-12-28T06:58:56Z"
+    }
+  ],
+  "new_source_appends": 0,
+  "outage_root_cause_proven": false,
+  "paper_qualified_days": 0,
+  "pr108_merged_at_utc": "2026-12-28T01:49:12Z",
+  "previous_actual_preflight_sha256": "8a2d6565a3e426b739803f14c776e94c237758652763184f607cea9ce9fab662",
+  "prior_pinned_tree_commit": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+  "prior_scheduled_total": 297,
+  "prior_source_path_blob_size_list_sha256": "2dfa1345b68019ad4e342b2f076855b3a8c1a573ed6e83730405c92cdfa05944",
+  "prior_tree_receipt_sha256": "9457aa4e58aecded3a81f6b11d7778079bbd1125bd9ca0909fb7aedfedf4dd74",
+  "real_capital_authorized_usd": 0,
+  "reviewed_main": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+  "reviewed_tree": "a8ea5e68463d10c09a7a830a6522899146e3dcb2",
+  "same_source_recheck_is_permission_or_recovery_proof": false,
+  "shadow_events": 0,
+  "shadow_files": [
+    {
+      "bytes": 886,
+      "git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160",
+      "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json"
+    }
+  ],
+  "source_archive_count": 275,
+  "source_audit_blob_count": 275
+}

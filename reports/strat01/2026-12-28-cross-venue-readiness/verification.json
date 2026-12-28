@@ -1,0 +1,45 @@
+{
+  "all_input_checks_passed": true,
+  "artifact_checks": {
+    "docs/en/strat01_cross_venue_readiness_20261228.md": {
+      "bytes": 5378,
+      "sha256": "13b788765b65f17a80060b4f956b0713e7810cbe5853748cb05fa1f785ecd7af"
+    },
+    "docs/fa/strat01_cross_venue_readiness_20261228.md": {
+      "bytes": 6493,
+      "sha256": "2c345fd0189bf3fd419c044b48970eced0ef2a83999ce27b117cc59009389900"
+    },
+    "reports/strat01/2026-12-28-cross-venue-readiness/matrix.json": {
+      "bytes": 20703,
+      "sha256": "4abd81cc293f637cf4d28e2c37253ea1a141aa615fb94d687135a571efa1264a"
+    },
+    "scripts/strat01_venue_readiness_matrix.py": {
+      "bytes": 34540,
+      "sha256": "d7630cfd85ebdc9ab8fbb644956888e3f7697b4190fbfab4be6d352c9b65a5d2"
+    },
+    "tests/test_strat01_venue_readiness_matrix.py": {
+      "bytes": 12744,
+      "sha256": "1841a1a362f919459d981794e8fdbadad17b2199eab355349b2020927c40a4c4"
+    }
+  },
+  "classification": "LOCAL_OFFLINE_VERIFICATION_NOT_PROFITABILITY",
+  "explicit_historical_source_root_tests_errors": 0,
+  "explicit_historical_source_root_tests_failures": 0,
+  "explicit_historical_source_root_tests_run": 25,
+  "financial_decision": "NO-GO",
+  "focused_tests_errors": 0,
+  "focused_tests_failures": 0,
+  "focused_tests_run": 25,
+  "live_trading": "DISABLED",
+  "network_calls_by_audit_or_tests": false,
+  "no_toobit_api_account_calls": true,
+  "pinned_input_reports": 16,
+  "real_capital_authorized_usd": 0,
+  "remote_publication_or_ci_proven_here": false,
+  "results_apply_to_historical_pr108_baseline_only": true,
+  "reviewed_input_main": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+  "reviewed_input_tree": "a8ea5e68463d10c09a7a830a6522899146e3dcb2",
+  "schema_version": 1,
+  "tests_command": "PYTHONPATH=src:. python -m unittest discover -s tests -p test_strat01_venue_readiness_matrix.py -q",
+  "two_independent_cli_outputs_byte_identical": true
+}
