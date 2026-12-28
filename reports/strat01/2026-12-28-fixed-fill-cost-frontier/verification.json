@@ -1,0 +1,32 @@
+{
+  "actual_cost_verified": false,
+  "actual_target_venue_records": 0,
+  "file_sha256": {
+    "reports/strat01/2026-12-28-fixed-fill-cost-frontier/all_rows.json": "81a19571d3e1b9e5c144a451533084a0457feef0a13f06655a8db921ccd86037",
+    "scripts/strat01_fixed_fill_cost_frontier.py": "200de33aa7654236ba24e72fb3c2c4453c19323faee7c4d0cda74aa694e2634f",
+    "tests/test_strat01_fixed_fill_cost_frontier.py": "458177d47f48e4e2fa8ace0db922447d2b1cc5cf4dc93880efece034b69b59c5"
+  },
+  "financial_decision": "NO-GO",
+  "independent_arithmetic_absolute_tolerance": "1e-9",
+  "independent_arithmetic_fields": 120,
+  "independent_arithmetic_rows": 30,
+  "live_trading": "DISABLED",
+  "network_calls_by_module": 0,
+  "paper_credit_days": 0,
+  "real_capital_authorized_usd": 0,
+  "repeated_actual_report_byte_identical": true,
+  "replay_command": "python scripts/strat01_fixed_fill_cost_frontier.py --root . --output NEW_FILE",
+  "reviewed_main": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+  "reviewed_tree": "f086c81b48b54a395e5863224ab0c5ff69d467c7",
+  "source_git_blob_ids": {
+    "shock_protocol": "e736dc1dfb3bbfbb282b7ce68b961a80884f4032",
+    "shock_result": "bc940701abf77348a54158f26edbede2cfbe5d2e",
+    "weekly_protocol": "9cb80340859943491bdb9ca414ffa1f395ab420a",
+    "weekly_result": "76f00e351d7e986868cad3f5050ab544b63a3484"
+  },
+  "test_command": "PYTHONPATH=src:. python -m unittest discover -s tests -p test_strat01_fixed_fill_cost_frontier.py -v",
+  "test_exit_code": 0,
+  "unit_test_log_sha256": "3a2b742861f3cc05468cccc793f5afa4a5a14ef75154dc5b9748b60c66f0cd97",
+  "unit_tests_passed": 17,
+  "verified_at_utc": "2026-12-28T11:54:40.002504+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "all_attempts_preserved": true,
+  "authorized_capital_usd": 0,
+  "commands": [
+    "python -m unittest discover -s ../release/tests -q",
+    "python -m scripts.strat01_primary_stress_absorption --input-dir ../../arz_primary_6h_inputs --protocol ../release/research/strat01/2026-12-28-primary-stress-absorption-protocol.json --out NEW_FILE",
+    "cmp REPLAY all_attempts.json"
+  ],
+  "financial_decision": "NO_GO",
+  "first_run_exit": 0,
+  "first_run_wall_seconds": 45.596,
+  "frozen_protocol_sha256": "965ff231564fc67d546925da1e74b50504cc08c8db6ebcb063093f0f4099086c",
+  "independent_direct_calculation": "Separate raw-grid grouping, threshold comparison, open-price ratio returns for all 8 events x 3 models/control paths x 3 costs (72 calculations) agreed within absolute 1e-14; 3221 evaluated days confirmed. Initial independent verifier included exclusive endpoint by one day; assertion failed; corrected its calendar iteration to frozen exclusive endpoint; no change to strategy, protocol, data, or scored results.",
+  "note": "Independent repeat uses identical frozen runner on same historical source, not third-party independent live performance.",
+  "prospective_paper_days": 0,
+  "provider_calls": 0,
+  "raw_price_volume_redistribution": false,
+  "replay_byte_identical": true,
+  "report_replay_sha256": "c9dd0afce5e0f283d0e08a2988e97c495db3a4cf95450b64e466bcbfbdecd5d7",
+  "report_sha256": "c9dd0afce5e0f283d0e08a2988e97c495db3a4cf95450b64e466bcbfbdecd5d7",
+  "runner_sha256": "08b4da025ce341ccf7592e233e59eefebdc74ed67f681c879d53553926b206df",
+  "second_run_exit": 0,
+  "second_run_wall_seconds": 45.783,
+  "source_dependency_sha256": "8a67ceedfae82c837ff17a615a74e229c19efa6402e07822a9017b7dd470a5ce",
+  "summary_sha256": "2a1c05d60f7e77a49d271212ee48fcc4bb6d9bfa1610bab9238c79ccf20bf721",
+  "synthetic_tests_exit": 0,
+  "synthetic_tests_passed": 6,
+  "tests_sha256": "b8041c9c5c49699ee54fdb7d4a856db3394af13572a36722d0a5601d1cb8c5fa",
+  "verified_at_utc": "2026-12-28T11:58:29.921326+00:00"
+}
