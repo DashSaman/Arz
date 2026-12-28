@@ -1,0 +1,546 @@
+{
+  "all_venue_evidence_must_match": true,
+  "artifact_checks": [
+    {
+      "bytes": 11967,
+      "git_blob_sha1": "3aea1605965d1185b51c17248cd21d074cb7fdcf",
+      "kind": "broader",
+      "path": "reports/strat01/2026-12-28-broader-crypto-validation/integration_receipt.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "6c1d2d9ef2639dad1dca27e225100caef2381f8ede6d3066a98a7bc37dd32af4"
+    },
+    {
+      "bytes": 3278,
+      "git_blob_sha1": "28cc749e0b3056899e6fb27f8f08eb3a5171c673",
+      "kind": "coinbase",
+      "path": "research/strat01/2026-12-28-independent-coinbase-spot-health.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "46e47eabfbd65fffe104b908dbe9a71c98189be1a7f7e226434dec12c45a7c9e"
+    },
+    {
+      "bytes": 9063,
+      "git_blob_sha1": "61cd43295a8a492e133dafb87c92a0704ca735ee",
+      "kind": "collector",
+      "path": "reports/strat01/2026-12-28-post107-collector/health_reconciliation.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "7f59cd80f3e0659b0c0ada43e947c083957009f256f8f177996f3fce531b5b21"
+    },
+    {
+      "bytes": 78402,
+      "git_blob_sha1": "d1dc8bcfb33dc4cb67170c6f86043ba3d3c41156",
+      "kind": "control",
+      "path": "research/control/STATE.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "5e7980780467862295a2571490bcd120190560d3be30907a115ff53b99cc49aa"
+    },
+    {
+      "bytes": 26302,
+      "git_blob_sha1": "b574c091fa333b4d7fa6bd573e3c72f9f9f8c521",
+      "kind": "cost_aware",
+      "path": "reports/strat01/2026-12-28-cost-aware-strategy-improvement/summary.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "d94fa94346679ee212b0d6db0d7e5f8d8fa83523157e454c59d91237239b9437"
+    },
+    {
+      "bytes": 590882,
+      "git_blob_sha1": "31794dbfb8a0d8bcdd3e4713fcd8489dbc2c7873",
+      "kind": "intraday",
+      "path": "reports/strat01/2026-12-28-intraday-generic-hypotheses/all_attempts.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "9c0461a245276aabf13e88a9b53dd8ce7f4511e1600ceb0859decdf67a31a421"
+    },
+    {
+      "bytes": 8602,
+      "git_blob_sha1": "b63085746ed8b3a99169002c119acc9d2a72d3ec",
+      "kind": "native_history",
+      "path": "reports/strat01/2026-12-28-native-dex-recovery/integration_receipt.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "b59e83b49527bae6909dda97aa08b749689e889af139405d26fb78579275f371"
+    },
+    {
+      "bytes": 41772,
+      "git_blob_sha1": "d2ca331093eb0e07bf07d1914688936d3fdf1ddf",
+      "kind": "operations",
+      "path": "reports/strat01/2026-12-28-prospective-paper/operational_audit.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "17c146136273c1da04c02be221a88b44969f22cb1d2185c41c3c7b562626e148"
+    },
+    {
+      "bytes": 1247,
+      "git_blob_sha1": "f0cc2ce78d532fc06138ddb9f724aa28dc04f450",
+      "kind": "preflight",
+      "path": "reports/strat01/2026-12-28-post107-collector/actual_preflight_receipt.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "8a2d6565a3e426b739803f14c776e94c237758652763184f607cea9ce9fab662"
+    },
+    {
+      "bytes": 3770,
+      "git_blob_sha1": "76815ce7f9a8f86ef307c2a5779293ab85197b3f",
+      "kind": "retained_cost",
+      "path": "reports/strat01/2026-12-28-cost-dossier/retained-cost-audit.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "c751315e9f3dc8e9eb2d65bc66c7646e0a11743e107149837c05d63b615b7f98"
+    },
+    {
+      "bytes": 886,
+      "git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160",
+      "kind": "shadow_registration",
+      "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "be014960590a246cc6b6a21b44d8e4c39f5b2be0241018fc27dc20f66a1764a2"
+    },
+    {
+      "bytes": 779,
+      "git_blob_sha1": "8916ca2f9d1caf202cbc47fe3cc8f85975a1ea85",
+      "kind": "shadow_status",
+      "path": "reports/strat01/2026-12-28-prospective-paper/registration_status.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "bd73be3631c35e01b802dd2c0dc47b6a109a1f381c1e71f7bf5bb894451f63f2"
+    },
+    {
+      "bytes": 3358,
+      "git_blob_sha1": "c16e7a80403dddb842989ef8d278091eb54320e2",
+      "kind": "toobit_docs",
+      "path": "reports/toobit-spot/2026-12-28/documentation-review.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "8c451a559f37fe35f90de82cf60bb246a06fda8f24d7716f39d33221b93700d9"
+    },
+    {
+      "bytes": 27866,
+      "git_blob_sha1": "b4c1fe804ae313fc7937878e369cb00a5c41e8a5",
+      "kind": "toobit_synthetic",
+      "path": "reports/toobit-spot/2026-12-28/synthetic-book-result.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "22f66cb89c9ab6a2e3611ae746fcd2589fa5c8a0456c50f2eaf67836d83e8125"
+    },
+    {
+      "bytes": 2029,
+      "git_blob_sha1": "e1f1afacb036b1b3bda1a831230aac09b177f1ce",
+      "kind": "toobit_verification",
+      "path": "reports/toobit-spot/2026-12-28/verification.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "1cde648404028719c824f28cad0bf33fab83de5b104fdec48a3e59cd39b9936a"
+    },
+    {
+      "bytes": 101798,
+      "git_blob_sha1": "dd1ee526c6c5c402278282f28550cf679a86f2a5",
+      "kind": "weekly",
+      "path": "reports/strat01/2026-12-28-weekly-cross-asset/summary.json",
+      "saved_bytes_match_pin": true,
+      "sha256": "43e73562206fee55ba37b96cc0599a1f100e325777670f9b48b3cdc63af22ab6"
+    }
+  ],
+  "artifact_errors": [],
+  "capital_authorization": false,
+  "cost_status": "COST_UNVERIFIED",
+  "current_account_eligibility_proven": false,
+  "current_live_source_health_proven": false,
+  "current_remote_head_checked_by_script": false,
+  "financial_decision": "NO-GO",
+  "limitations": [
+    "Exact retained report bytes from a reviewed commit are not current live/API, underlying source authenticity, fresh OOS or a complete ledger.",
+    "Separate source clocks, cost models and venue/pairs never share qualification; historical, software and source-only results do not count as paper.",
+    "Only the reviewed negative evidence can be reconciled here. New positive claims need source-specific proof adapters and independent review, not a boolean or input override.",
+    "Account/region/provider permission and complete actual venue-specific costs remain unverified; no estimate is substituted for unknown."
+  ],
+  "live_trading": "DISABLED",
+  "matrix_state": "PINNED_NEGATIVE_EVIDENCE_RECONCILED",
+  "positive_stage_adapter_implemented": false,
+  "profitability_proved": false,
+  "real_capital_authorized_usd": 0,
+  "requirements_unchanged": {
+    "maximum_account_drawdown": 0.1,
+    "minimum_base_contiguous_timely_4h_pairs": 194,
+    "minimum_h3_closed_cycles": 200,
+    "minimum_h4_qualified_prospective_days": 180,
+    "minimum_independent_closed_cycles": 100,
+    "minimum_profit_factor": 1.5,
+    "minimum_qualified_prospective_days": 90,
+    "positive_cost_stress_and_base": true,
+    "positive_dependence_aware_lower_bound": true
+  },
+  "reviewed_main": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+  "reviewed_tree": "a8ea5e68463d10c09a7a830a6522899146e3dcb2",
+  "saved_intraday_diagnostics": {
+    "all_rows": 126,
+    "counts": {
+      "all_numeric_diagnostic_pass": 0,
+      "benchmark": 54,
+      "candidate": 72,
+      "evaluated_bounds": 132,
+      "modeled_at_least_100": 5,
+      "negative": 64,
+      "positive": 8,
+      "stress": 24,
+      "stress_negative": 24,
+      "stress_positive": 0,
+      "stress_zero": 0,
+      "zero": 0
+    },
+    "cross_venue_qualification": false,
+    "raw_inputs_or_independent_trades_recomputed": false,
+    "resampling_draws": 2640000,
+    "scope": "RECOMPUTED_SAVED_ROW_NUMERIC_DIAGNOSTICS_ONLY",
+    "source_groups": {
+      "BINANCE_LABELLED_MIRROR_4H": {
+        "all_numeric_diagnostic_pass": 0,
+        "benchmark": 18,
+        "candidate": 24,
+        "evaluated_bounds": 48,
+        "modeled_at_least_100": 3,
+        "negative": 19,
+        "positive": 5,
+        "stress": 8,
+        "stress_negative": 8,
+        "stress_positive": 0,
+        "stress_zero": 0,
+        "zero": 0
+      },
+      "COINBASE_PRIMARY_SPOT_USD_1H": {
+        "all_numeric_diagnostic_pass": 0,
+        "benchmark": 18,
+        "candidate": 24,
+        "evaluated_bounds": 36,
+        "modeled_at_least_100": 2,
+        "negative": 24,
+        "positive": 0,
+        "stress": 8,
+        "stress_negative": 8,
+        "stress_positive": 0,
+        "stress_zero": 0,
+        "zero": 0
+      },
+      "NATIVE_BASE_4H": {
+        "all_numeric_diagnostic_pass": 0,
+        "benchmark": 18,
+        "candidate": 24,
+        "evaluated_bounds": 48,
+        "modeled_at_least_100": 0,
+        "negative": 21,
+        "positive": 3,
+        "stress": 8,
+        "stress_negative": 8,
+        "stress_positive": 0,
+        "stress_zero": 0,
+        "zero": 0
+      }
+    }
+  },
+  "schema_version": 1,
+  "scope": "PR108_20261228_RETAINED_REPORTS_NOT_LIVE",
+  "venue_bound_blockers": {
+    "BASE_DEX_WETH_USDC_CBBTC_USDC": [
+      {
+        "dependency_owner": "PROVIDER_AND_OPERATOR",
+        "id": "AUTHORIZED_SOURCE_ACCESS",
+        "observation": {
+          "replacement_source_authorized": false
+        },
+        "pinned_evidence": [
+          "collector",
+          "preflight"
+        ],
+        "required_next_evidence": "Permitted source entitlement and a separately registered source/venue; respect recorded cooldown and explicit access stops.",
+        "state": "UNVERIFIED"
+      },
+      {
+        "dependency_owner": "AUTHORIZED_SOURCE_AND_ELAPSED_TIME",
+        "id": "CONTIGUOUS_PROSPECTIVE_DATA",
+        "observation": {
+          "complete_pairs": 125,
+          "earliest_same_source_recheck_from_saved_preflight_utc": "2026-12-28T21:02:31Z",
+          "historical_indexed_pairs_not_forward": 1998,
+          "latest_complete_bar_from_saved_report_utc": "2026-12-10T08:00:00Z",
+          "longest_timely": 5,
+          "required_timely": 194,
+          "stored_captures": 275,
+          "timely_pairs": 43
+        },
+        "pinned_evidence": [
+          "collector",
+          "preflight",
+          "operations",
+          "native_history"
+        ],
+        "required_next_evidence": "194 consecutive genuine future paired 4h first-seen observations; no retrospective fill-in or alternative-provider substitution.",
+        "state": "KNOWN_BELOW_REQUIREMENT"
+      },
+      {
+        "dependency_owner": "PERMITTED_EXECUTION_DATA_AND_INDEPENDENT_AUDIT",
+        "id": "NATIVE_EXECUTABLE_ALL_IN_COSTS",
+        "observation": {
+          "actual_total_execution_cost_usdc": null,
+          "matched_archives": 275,
+          "paid_execution_fee_observations": 0,
+          "qualified_causal_roundtrips": 0,
+          "quote_records": 538
+        },
+        "pinned_evidence": [
+          "retained_cost",
+          "native_history"
+        ],
+        "required_next_evidence": "$20 BUY and SELL causal +60s exact-route evidence and complete measured gas/conversion/fees/impact/failure costs; no funded order.",
+        "state": "KNOWN_MISSING_MEASUREMENT"
+      },
+      {
+        "dependency_owner": "QUANT_RESEARCH_AND_INDEPENDENT_AUDIT",
+        "id": "HISTORICAL_NUMERIC_REQUIREMENTS",
+        "observation": {
+          "cost_aware_family_numeric_passes": 0,
+          "intraday_native_rows": {
+            "all_numeric_diagnostic_pass": 0,
+            "benchmark": 18,
+            "candidate": 24,
+            "evaluated_bounds": 48,
+            "modeled_at_least_100": 0,
+            "negative": 21,
+            "positive": 3,
+            "stress": 8,
+            "stress_negative": 8,
+            "stress_positive": 0,
+            "stress_zero": 0,
+            "zero": 0
+          },
+          "weekly_family_numeric_passes": 0
+        },
+        "pinned_evidence": [
+          "intraday",
+          "weekly",
+          "cost_aware"
+        ],
+        "required_next_evidence": "A separately frozen candidate with valid independent cycles, stress and base positive net returns, PF, drawdown and adjusted lower bound.",
+        "state": "KNOWN_NO_PASS_REVIEWED_ROWS"
+      },
+      {
+        "dependency_owner": "QUANT_RESEARCH_AND_ELAPSED_TIME",
+        "id": "UNTOUCHED_OUT_OF_SAMPLE",
+        "observation": {
+          "fresh_untouched_oos_verified": false
+        },
+        "pinned_evidence": [
+          "intraday",
+          "weekly",
+          "cost_aware"
+        ],
+        "required_next_evidence": "Externally time-bound preregistration before a still unseen independent window; raw source and immutable runtime/ledger binding.",
+        "state": "UNVERIFIED"
+      },
+      {
+        "dependency_owner": "INDEPENDENT_TIME_AND_QUALIFICATION",
+        "id": "QUALIFIED_PAPER",
+        "observation": {
+          "actual_pnl": null,
+          "observed_shadow_slots_at_registration_status": 0,
+          "qualified_days_at_snapshot": 0,
+          "registered_shadow_is_source_only": true,
+          "registration_status_snapshot": "ARZ_SHADOW_STATUS_NOT_QUALIFIED_PAPER",
+          "required_days": 90
+        },
+        "pinned_evidence": [
+          "shadow_status",
+          "shadow_registration",
+          "operations"
+        ],
+        "required_next_evidence": "After financial qualification, an independently registered and reviewed full-account paper protocol; 90 genuinely elapsed qualified days (180 for H4).",
+        "state": "KNOWN_BELOW_REQUIREMENT"
+      },
+      {
+        "dependency_owner": "USER_AUTHORIZATION_AND_OPERATOR",
+        "id": "HOST_OPERATIONS",
+        "observation": {
+          "host_uptime_or_alert_delivery_proven": false
+        },
+        "pinned_evidence": [
+          "operations"
+        ],
+        "required_next_evidence": "Separate authorized supervised host; delivered alerts, recovery, rollback, stop/restart and uptime evidence.",
+        "state": "UNVERIFIED"
+      }
+    ],
+    "BINANCE_LABELLED_MIRROR_PROXY_ONLY": [
+      {
+        "dependency_owner": "QUANT_RESEARCH_ONLY",
+        "id": "HISTORICAL_PROXY_NUMERICAL_DIAGNOSTICS",
+        "observation": {
+          "all_numeric_diagnostic_pass": 0,
+          "benchmark": 18,
+          "candidate": 24,
+          "evaluated_bounds": 48,
+          "modeled_at_least_100": 3,
+          "negative": 19,
+          "positive": 5,
+          "stress": 8,
+          "stress_negative": 8,
+          "stress_positive": 0,
+          "stress_zero": 0,
+          "zero": 0
+        },
+        "pinned_evidence": [
+          "intraday"
+        ],
+        "required_next_evidence": "Third-party mirror history is retrospective research only; native venue proof and trading permissions are not established.",
+        "state": "KNOWN_NO_PASS_REVIEWED_ROWS"
+      }
+    ],
+    "COINBASE_SPOT_RESEARCH_PROXY_ONLY": [
+      {
+        "dependency_owner": "INDEPENDENT_RESEARCH_ONLY",
+        "id": "SINGLE_SNAPSHOT_MARKET_HEALTH",
+        "observation": {
+          "actual_fill_verified": false,
+          "completed_hourly_rows": {
+            "BTC-USD": 24,
+            "ETH-USD": 24
+          },
+          "continuous_uptime_verified": false,
+          "http_200_count": 4,
+          "market_pairs": [
+            "BTC-USD",
+            "ETH-USD"
+          ],
+          "matching_previous_overlaps": {
+            "BTC-USD": 23,
+            "ETH-USD": 23
+          }
+        },
+        "pinned_evidence": [
+          "coinbase"
+        ],
+        "required_next_evidence": "Source snapshot does not confer continuing feed, account, DEX, Toobit, or execution qualification.",
+        "state": "DIAGNOSTIC_ONLY"
+      },
+      {
+        "dependency_owner": "QUANT_RESEARCH_AND_ELIGIBLE_SOURCE",
+        "id": "HISTORICAL_NUMERIC_REQUIREMENTS",
+        "observation": {
+          "all_numeric_diagnostic_pass": 0,
+          "benchmark": 18,
+          "candidate": 24,
+          "evaluated_bounds": 36,
+          "modeled_at_least_100": 2,
+          "negative": 24,
+          "positive": 0,
+          "stress": 8,
+          "stress_negative": 8,
+          "stress_positive": 0,
+          "stress_zero": 0,
+          "zero": 0
+        },
+        "pinned_evidence": [
+          "intraday",
+          "coinbase"
+        ],
+        "required_next_evidence": "A separately reviewed venue/source if ever chosen as an investment destination; no cross-venue transfer of prices, fees or cycles.",
+        "state": "KNOWN_NO_PASS_REVIEWED_ROWS"
+      }
+    ],
+    "TOOBIT_SPOT_UNAPPROVED": [
+      {
+        "dependency_owner": "USER_AND_TOOBIT_OFFICIAL_SUPPORT",
+        "id": "ACCOUNT_AND_REGION_ELIGIBILITY",
+        "observation": {
+          "account_region_eligibility_verified": false,
+          "personal_region_claim": null,
+          "published_restricted_regions_include_europe_and_iran": true,
+          "review_date": "2026-12-28"
+        },
+        "pinned_evidence": [
+          "toobit_docs"
+        ],
+        "required_next_evidence": "Official provider confirmation of the user's specific region/access eligibility and integration/data-use permission; no circumvention.",
+        "state": "UNVERIFIED_EXTERNAL_REQUIRED"
+      },
+      {
+        "dependency_owner": "USER_AND_TOOBIT_OFFICIAL_SUPPORT",
+        "id": "SPOT_API_APPROVAL",
+        "observation": {
+          "actual_api_approval_verified": false
+        },
+        "pinned_evidence": [
+          "toobit_docs",
+          "toobit_synthetic"
+        ],
+        "required_next_evidence": "Explicit written spot API approval for the eligible account and supported pair(s); no credentials in research artifacts.",
+        "state": "UNVERIFIED_EXTERNAL_REQUIRED"
+      },
+      {
+        "dependency_owner": "ELIGIBLE_SOURCE_AND_OPERATOR",
+        "id": "VENUE_NATIVE_MARKET_OBSERVATIONS",
+        "observation": {
+          "actual_toobit_account_records": 0,
+          "actual_toobit_api_market_records": 0,
+          "market_rules_verified": false,
+          "provider_clock_authenticated": false
+        },
+        "pinned_evidence": [
+          "toobit_docs",
+          "toobit_synthetic"
+        ],
+        "required_next_evidence": "After permitted access, independently retained exact Toobit spot symbol, market rules, raw candle/order-book/time evidence and prospective coverage.",
+        "state": "KNOWN_MISSING_MEASUREMENT"
+      },
+      {
+        "dependency_owner": "TOOBIT_APPROVED_EVIDENCE_AND_INDEPENDENT_AUDIT",
+        "id": "VENUE_EXECUTABLE_ALL_IN_COSTS",
+        "observation": {
+          "actual_execution_cost": null,
+          "actual_maker_fee": null,
+          "actual_taker_fee": null,
+          "api_zero_fee_promotion_applies": false,
+          "published_approved_spot_api_maker_rate_fraction": "3/4000",
+          "published_approved_spot_api_taker_rate_fraction": "1/1000",
+          "synthetic_book_test_only": true
+        },
+        "pinned_evidence": [
+          "toobit_docs",
+          "toobit_synthetic"
+        ],
+        "required_next_evidence": "Account/symbol-specific actual API fees, fill/latency/partial fill/reject and depth/impact observations; no zero-fee or synthetic book assumption.",
+        "state": "KNOWN_MISSING_MEASUREMENT"
+      },
+      {
+        "dependency_owner": "QUANT_RESEARCH_AND_ELIGIBLE_SOURCE",
+        "id": "VENUE_NATIVE_HISTORICAL_AND_OOS",
+        "observation": {
+          "proxy_rows_transfer_qualification": false,
+          "reviewed_native_toobit_candidate_rows": 0
+        },
+        "pinned_evidence": [
+          "intraday",
+          "toobit_docs"
+        ],
+        "required_next_evidence": "A separately preregistered Toobit spot replay on permitted native prices/market rules and independent untouched future evidence; neither Base, Coinbase nor Binance-mirror signals are proof.",
+        "state": "UNVERIFIED"
+      },
+      {
+        "dependency_owner": "INDEPENDENT_TIME_AND_QUALIFICATION",
+        "id": "QUALIFIED_PAPER",
+        "observation": {
+          "qualified_toobit_days_at_snapshot": null,
+          "required_default_days": 90,
+          "source_only_base_shadow_days_transfer": false
+        },
+        "pinned_evidence": [
+          "toobit_docs",
+          "shadow_registration"
+        ],
+        "required_next_evidence": "New venue-bound paper cohort after independent financial/economic qualification; 90 genuine days (180 for H4).",
+        "state": "UNVERIFIED"
+      },
+      {
+        "dependency_owner": "USER_AUTHORIZATION_AND_OPERATOR",
+        "id": "HOST_OPERATIONS",
+        "observation": {
+          "host_uptime_proven": null,
+          "venue_activation": "DISABLED"
+        },
+        "pinned_evidence": [
+          "toobit_docs",
+          "operations"
+        ],
+        "required_next_evidence": "Authorized independent host, tested persistent account-risk stops and actual alert/restore/recovery evidence.",
+        "state": "UNVERIFIED"
+      }
+    ]
+  }
+}

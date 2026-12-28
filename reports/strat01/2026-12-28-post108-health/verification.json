@@ -1,0 +1,38 @@
+{
+  "actual_read_only_receipt_replayed_fixed_clock_byte_identical": true,
+  "actual_receipt_local_clock_utc": "2026-12-28T11:27:51Z",
+  "canonical_control_verifier_passed": true,
+  "classification": "LOCAL_SYNTHETIC_SOFTWARE_TESTS_AND_ACTUAL_OFFLINE_COHORT_REPLAY_NOT_PROFITABILITY",
+  "combined_errors": 0,
+  "combined_exit_code": 0,
+  "combined_failures": 0,
+  "combined_log_sha256": "c7ae61799121361397a22b9c2d3c3e81346b6adb4dddec60cff5b343934a5c27",
+  "combined_passed": 195,
+  "combined_relevant_local_methods": 195,
+  "combined_test_command": "PYTHONPATH=src:. python -m unittest discover -s tests -v",
+  "exact_unchanged_fixtures_fetched_before_combined_success": true,
+  "file_sha256": {
+    "docs/en/strat01_post108_elapsed_shadow_20261228.md": "81b4efd8490f3712394dc2de8e2a7f2ba3a9a9d5930cac4de4cc4036c0e5831a",
+    "docs/fa/strat01_post108_elapsed_shadow_20261228.md": "48edd6185e1a4f046648c3c9be5211180dff995ac73d2b03add83d7eb87a0841",
+    "reports/strat01/2026-12-28-post108-health/elapsed-shadow-coverage.json": "08a3353dafa4f98e5d62d159ccff921f3c29628c92fc3d7ef8fe32b619880c5f",
+    "reports/strat01/2026-12-28-post108-health/schedule-tree-receipt.json": "34b85be49b77993d781b4073edb1aa441775dcb8c991c63cb8c556c5a5fcc1c0",
+    "scripts/strat01_shadow_elapsed_coverage.py": "8f9734f2e53b19bbeddf45d78bdd8667a0d71b88ca3455b5842c1deb3b5807f8",
+    "tests/test_strat01_shadow_elapsed_coverage.py": "aa6f136d733c84a8c4cbd70425ddcb4b7e6c4c903d738352e39fe1c862b31cd3"
+  },
+  "financial_decision": "NO-GO",
+  "first_partial_assembly_attempt_had_missing_local_test_dependencies_and_fixtures": true,
+  "live_trading": "DISABLED",
+  "new_actual_elapsed_missing_slots": 2,
+  "new_test_methods": 11,
+  "no_source_request_or_order": true,
+  "paper_qualified_days": 0,
+  "prior_shadow_unobserved_gap_slots_field": 0,
+  "real_capital_authorized_usd": 0,
+  "reviewed_main": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+  "source_shadow_runtime_unchanged": true,
+  "unchanged_dependency_git_blob_sha1": {
+    "scripts/strat01_base_identity_forward.py": "afbc3adc1464a4f97895800a508370489f33c17d",
+    "scripts/strat01_investment_readiness.py": "2ee2df712590ad25fead517ea9140a15c6780c9c",
+    "scripts/strat01_prospective_shadow_ledger.py": "8638d19f14fd787516f5fb86fe0438f8d41d4102"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "ARZ-PRIMARY-SIX-HOUR-CROSS-ASSET-SHOCK-20261228-V1",
+  "status": "locally frozen before loading or inspecting new price results",
+  "reviewed_main": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+  "scope": "retrospective independent-source research hypothesis only; no live use or actual commission/quotes",
+  "economic_hypothesis": "Temporary asset-specific price pressure or delayed adjustment between two liquid, related but economically distinct crypto markets may occasionally produce convergence after a positive six-hour recovery. A one-sided long laggard conditional on broad/peer stability can investigate the hypothesis without shorting, margin, or chasing winners. It is not cointegration, guaranteed mean reversion, causal flow attribution, or a recommendation.",
+  "distinct_from_prior": "Intraday generic RSI, univariate z-recovery, close Donchian, SMA reclaim; weekly positive relative winner and breadth/risk adjustment; daily market/breakout/breadth guards, 4h trend/momentum/rotation/univariate mean-reversion. This tests pair-log-return residual shock and peer-relative recovery with daily cadence, volume/peer guards and delayed target, not retuning earlier rules.",
+  "source": {
+    "provider": "Coinbase Exchange authorized connector, historical 6h BTC-USD and ETH-USD",
+    "classification": "CEX_PRIMARY_USD_SPOT_PROXY_NOT_TOOBIT_NOT_BASE_DEX",
+    "requested_start_utc": "2018-01-01T00:00:00Z",
+    "last_complete_end_utc_exclusive": "2026-12-28T00:00:00Z",
+    "granularity_seconds": 21600,
+    "input_rules": "Strict unique ascending UTC aligned rows, finite positive OHLC and base volume, valid envelopes; any missing/zero-volume interval is unavailable, no carry-forward/interpolation, any malformed positive-price OHLC or inconsistent duplicate/identity/hash aborts. Source receipt binds provenance and normalized byte hashes, not actual REST wire bytes. Daily windows require all four complete bars on both markets.",
+    "no_imputation": true,
+    "no_raw_redistribution": true
+  },
+  "chronological_periods": [
+    {"name":"development-era-diagnostic-2018-20","start_utc":"2018-01-01T00:00:00Z","end_utc_exclusive":"2021-01-01T00:00:00Z"},
+    {"name":"earlier-fixed-holdout-2021-23","start_utc":"2021-01-01T00:00:00Z","end_utc_exclusive":"2024-01-01T00:00:00Z"},
+    {"name":"later-fixed-holdout-2024-26","start_utc":"2024-01-01T00:00:00Z","end_utc_exclusive":"2026-12-28T00:00:00Z"}
+  ],
+  "window_selection": {
+    "warmup_complete_days": 35,
+    "minimum_scoring_complete_days": 120,
+    "selector": "Within each chronological era, build all maximal contiguous UTC-day runs for which that score day and its previous 35 complete days are available. Score the longest such run; earliest start breaks an exact-length tie. Record all eligible fragments and gaps. If longest run is <120 days refuse every planned model/cost row for era. Never choose by performance. Fresh $100 per selected window; never pool/reset alternatives and call it continuous compounding.",
+    "holdout_caveat": "No fitting, all rules identical in all periods, earlier-era diagnostic and two later temporal robustness partitions. Historical market context and several calendar outcomes already researched; not untouched OOS or prospective evidence."
+  },
+  "strategy_rules": {
+    "candidates": ["peer_shock_recovery", "turnover_shock_recovery"],
+    "benchmarks": ["cash_only","btc_passive20","eth_passive20","btc_stop20","eth_stop20"],
+    "candidate_decision_utc": "00:00 only after preceding four 6h bars complete",
+    "residual": "For each A versus other B, r_A = log(C_A[last]/C_A[4bars_earlier]); d = r_A-r_B. Select only negative residual A with d<=-0.03 and d<=mean(prior 30 disjoint UTC-day residuals)-2*population stdev(prior 30); positive standard deviation required. C_A[last] strictly greater than C_A[one_bar_earlier]. If both somehow eligible, pick more negative residual then BTC.",
+    "peer_shock_recovery": "Require peer B 24-hour log return >=0 in addition to shared conditions.",
+    "turnover_shock_recovery": "Require sum of A's last 4 six-hour close*base_volume >=1.5 times median of previous 30 complete, disjoint UTC-day sums of close*base_volume and mean of A and B log daily returns >=-0.01. Close*volume is an approximate quote-turnover proxy, not actual executed USD.",
+    "entry": "One spot asset long only, enter at 06:00 UTC open after midnight signal (one extra full 6-hour delay). No threshold fitting, no margin, no simultaneous buy and sell, no order interface. Opening gap may veto only for drawdown lock.",
+    "exit": "At next midnight decision, compare current completed log(A/B) to midpoint between entry signal log(A/B) and preceding UTC-day ratio; or to entry signal ratio minus 0.03; or exit if next scheduled 06:00 fill reaches at least four days since entry. Execute at 06:00 following decision, not on earlier bar. A drawdown lock can queue an exit earlier separately.",
+    "cooldown": "Do not enter before next decision whose scheduled fill is at least 48 hours after most recent closed cycle",
+    "passive": "At first midnight score boundary, scheduled 06:00 same modeled all-in $20 maximum purchase; thereafter hold without re-entry. Passive20 benchmark ignores soft lock (drawdown still reported); stop20 benchmark obeys same soft lock."
+  },
+  "accounting": {
+    "initial_usd": 100.0,
+    "maximum_buy_all_in_usd": 20.0,
+    "buy_cash_fraction": 0.2,
+    "cash_reserve_usd": 10.0,
+    "minimum_gross_purchase_usd": 5.0,
+    "soft_irreversible_drawdown_lock": 0.08,
+    "hard_drawdown_gate": 0.10,
+    "soft_rule": "Mark marked-to-modeled-net-exit equity on completed six-hour open and close; since a whole interval is held following open fills, conservatively evaluate high-before-low equity envelope as an additional possible drawdown bound (unknown true price path). At open, cancel buy and schedule exit one full bar after open if locked; at interval end new known close or high-before-low envelope triggers lock, irrevocably cancels buys, queues sell one full bar after interval close. Never claim hard stop guarantee or use incomplete intrabar prices to trigger retroactive exits. Lock permanent in candidate/stop20 path; do not reset.",
+    "buy": "gross=(all_in_debit-fixed)/(1+relative); units=gross/open; debit=all_in_debit. Sell proceeds=units*open*(1-relative)-fixed. If sale proceeds nonpositive, flag infeasible, retain inventory, never fake disposal. No quantity rounding/min actual venue rules, no successful fill inference.",
+    "mark": "cash+max(0,units*mark*(1-relative)-fixed) as modeled liquidation-value accounting, remaining inventory reported separately, no fabricated terminal closure.",
+    "costs_per_leg": {
+      "fee_floor_sensitivity":{"relative":0.001,"fixed_usd":0.0},
+      "mid_assumed":{"relative":0.0025,"fixed_usd":0.02},
+      "heavy_assumed":{"relative":0.005,"fixed_usd":0.05}
+    },
+    "cost_caveat": "Fee floor only is Toobit approved existing API published taker-rate-like sensitivity, not actual account or venue costs. All cases modeled all-in proportional/fixed nuisance costs, not calibrated executable spread, impact, rounding, rejects, withdrawal or funding fees; doubled/heavy only assumptions. No actual Toobit data/account/permission. No leverage, borrowed money, martingale, replenishment or funded pilot."
+  },
+  "tests_and_gates": {
+    "planned_rows": 63,
+    "candidate_rows": 18,
+    "planned_block_bounds": 36,
+    "bootstrap_reps_per_comparison": 20000,
+    "block_days":[7,30],
+    "seed":20261228,
+    "family_multiplicity":36,
+    "statistic":"Circular overlapping block bootstrap daily log account liquidation-value returns, with final partial block, nominal 5% and Bonferroni 5%/36 lower daily geometric quantile. At least four blocks. Descriptive only under nonstationarity/path-dependent stops and repeated family research; resampled draws not independent trades/genuine samples.",
+    "numerical_diagnostics_only": ["positive_net_geometric_daily", "modeled_closed_cycles>=100", "profit_factor>=1.5", "conservative_observed_envelope_drawdown<=10%", "positive_7d_and_30d_adjusted_lower_bounds", "strictly_exceeds_cash_and_both_capped_passives_same_window_same_cost"],
+    "joint_screen":"Every planned candidate row for a model must meet all numerical diagnostics across all covered eras and costs, unavailable windows count as non-pass. No numeric pass even if achieved is real financial approval. Always preserve every row."
+  },
+  "activation": "NO-GO / COST_UNVERIFIED / $0 / DISABLED; zero live paper days credited; no change to canonical controls."
+}

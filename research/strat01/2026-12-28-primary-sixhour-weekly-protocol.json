@@ -1,0 +1,106 @@
+{
+  "all_in_buy_debit_cap_usd": 20,
+  "authorized_capital_usd": 0,
+  "base_commit": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+  "benchmark_models": [
+    "cash_only",
+    "hold_ETH-USD_stop",
+    "hold_BTC-USD_stop",
+    "hold_ETH-USD_passive",
+    "hold_BTC-USD_passive"
+  ],
+  "benchmark_scenarios": 15,
+  "bootstrap": {
+    "blocks": [
+      7,
+      30
+    ],
+    "multiplicity": 72,
+    "note": "Conservative denominator retains prior 48 comparisons plus 24 new comparisons; no pooling old/new observations and no OOS claim.",
+    "replications": 20000,
+    "seed": 20261228
+  },
+  "calendar_warmup_bars": 130,
+  "candidate_models": [
+    "weekly_relative_absolute",
+    "weekly_breadth_absolute",
+    "weekly_relative_risk_adjusted",
+    "weekly_breadth_risk_adjusted"
+  ],
+  "candidate_scenarios": 12,
+  "cash_reserve_usd": 10,
+  "cost_scope": "Prior hypothetical relative and fixed USD per leg, not verified Coinbase, DEX or Toobit fees or actual fills.",
+  "costs": {
+    "double_mid": [
+      0.003,
+      0.02
+    ],
+    "mid": [
+      0.0015,
+      0.01
+    ],
+    "stress": [
+      0.003,
+      0.05
+    ]
+  },
+  "dependency_sha256": {
+    "strat01_historical_compounding.py": "6f690e1fd919a20841060d8fcb4c8af0a49d9702fe97a74312d1a0c8c4917b19",
+    "strat01_primary_sixhour_source_audit.py": "8a67ceedfae82c837ff17a615a74e229c19efa6402e07822a9017b7dd470a5ce",
+    "strat01_weekly_cross_asset.py": "046a964ae4a3019f2528763ff49c5df1682e6143e0c2d5685137ad2f26cdb515"
+  },
+  "entry_fraction_cap": 0.2,
+  "era_accounting": "Continuous path, no resets, descriptive fixed annual folds aggregate to three fixed eras. 2018 partial due to earlier missing source and warmup. No gap interpolation. Calendar endpoint cutoff 2026-12-28 00 UTC.",
+  "eras_utc": [
+    [
+      "2018-2020",
+      "2018-01-01",
+      "2021-01-01"
+    ],
+    [
+      "2021-2023",
+      "2021-01-01",
+      "2024-01-01"
+    ],
+    [
+      "2024-2026",
+      "2024-01-01",
+      "2026-12-28"
+    ]
+  ],
+  "expected_scoring_end_utc_exclusive": "2026-12-28T00:00:00Z",
+  "expected_scoring_start_utc": "2018-09-12T00:00:00Z",
+  "financial_decision": "NO_GO",
+  "hard_numeric_drawdown_diagnostic": 0.1,
+  "implementation_sha256": "9c17ae09b5b681739797801d7606e6a3a24091727de284182f438d3dd922d99a",
+  "initial_usd": 100,
+  "input_pins": {
+    "BTC-USD": [
+      "4c01bfad35b06b8a27b78b537fd1182a1ed749a48e0339449672ad67f496c299",
+      "faccdb1c17db12457f8171c10c82ab2b002c6286c52a77d8bc5fb06cd8ce3bdf"
+    ],
+    "ETH-USD": [
+      "a8bdee79d86333f67ff7d054264f5cc8ec0ed0936d0e4efb529785e50481ab0d",
+      "852e3ad10a7a31002fa7888f9b4b301a5e4230c2131c2f09cb086506aafd3e25"
+    ]
+  },
+  "minimum_notional_usd": 5,
+  "numeric_gates": [
+    "at least 100 closed cycles (not independent)",
+    "closed PF at least 1.5",
+    "observed open/close max drawdown at most 10%",
+    "positive geometric daily net return",
+    "positive both adjusted block-bootstrap lower bounds"
+  ],
+  "pre_score_frozen_utc": "2026-12-28T11:36:53.041644+00:00",
+  "prospective_paper_days": 0,
+  "protocol": "ARZ-PRIMARY-SIXHOUR-WEEKLY-2026-12-28-V1",
+  "resolution_seconds": 21600,
+  "selection": "Prior weekly family all four unchanged economic candidates, five same economic benchmarks, all three costs; timestamp-only intersection longest contiguous segment of positive-volume bars, old earliest tie rule and aligned warmup; no outcome-dependent selection or adjustment.",
+  "soft_stop": 0.08,
+  "target_volatility": 0.004,
+  "test_sha256": "deb879caa8cb6ab8438dcd97feedf8fc8dcd22dda4e553343aee609758f8bdbd",
+  "total_scenarios": 27,
+  "volatility_floor": 0.01,
+  "warmup_note": "Ceiling of 194*4h / 6h = 130; retains original duration minimum. Sample last 113 bars every 4 bars for 29 completed daily closes 28 days apart, as original every six 4h bars. Monday 00 UTC target, entry one full native 6h bar later; two separate later bars for sale then rotation buy. ETH precedes BTC ties (WETH preceded cbBTC)."
+}

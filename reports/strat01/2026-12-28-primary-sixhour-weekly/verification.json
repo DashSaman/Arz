@@ -1,0 +1,41 @@
+{
+  "dependencies": {
+    "strat01_historical_compounding.py": "6f690e1fd919a20841060d8fcb4c8af0a49d9702fe97a74312d1a0c8c4917b19",
+    "strat01_primary_sixhour_source_audit.py": "8a67ceedfae82c837ff17a615a74e229c19efa6402e07822a9017b7dd470a5ce",
+    "strat01_weekly_cross_asset.py": "046a964ae4a3019f2528763ff49c5df1682e6143e0c2d5685137ad2f26cdb515"
+  },
+  "first_scoring_exit": 0,
+  "first_wall_time_seconds": 13.731,
+  "full_output_sha256": "213eb13db655081d9c161af749f770b9d9b9417094e12bd29c093dcf6941fd14",
+  "implementation_sha256": "9c17ae09b5b681739797801d7606e6a3a24091727de284182f438d3dd922d99a",
+  "offline_command": "python -m scripts.strat01_primary_sixhour_weekly --input-dir ../../arz_primary_6h_inputs --protocol ../release/research/strat01/2026-12-28-primary-sixhour-weekly-protocol.json --out NEW_FILE",
+  "prior_git_blob_ids": {
+    "legacy": "3a284b5c8b084b0b7a3e170747575e29b5f57ec8",
+    "prior_protocol": "859758282b758f412ba31b432f22ca24a611da97",
+    "weekly": "74eb023f71c4e339ee3e060642b58cd6122cb704"
+  },
+  "prior_protocol_sha256": "784e17b9ef10af44c5bbaee6e8cf37f7ca783683ddfd1fbe284f3d9db47b7dcc",
+  "protocol_frozen_utc": "2026-12-28T11:36:53.041644+00:00",
+  "protocol_sha256": "5c023d29aac73e11e6353aa11b782ed37882ff4ebdcdc5b22460692d160481e9",
+  "provider_calls": 0,
+  "raw_market_data_redistributed": false,
+  "replay_comparison": "byte-identical",
+  "replay_wall_time_seconds": 12.921,
+  "second_scoring_exit": 0,
+  "setup_failures": [
+    "initial /usr/bin/time missing; no score ran; bash time used",
+    "first combined test missing retained original weekly protocol file; 39 passed and one setup error; exact prior protocol retrieved, then 40 passed"
+  ],
+  "summary_sha256": "03e6f5ac7070e6875368fd15748cc4f0b626be58f5cf546c021b0957c04f65d0",
+  "tests_by_suite": {
+    "new_adapter": 5,
+    "prior_weekly_exact": 20,
+    "root_historical_source_audit_exact": 15
+  },
+  "tests_passed": 40,
+  "tests_sha256": "deb879caa8cb6ab8438dcd97feedf8fc8dcd22dda4e553343aee609758f8bdbd",
+  "trial_claims": "historical research only; no paper credit, no Toobit verification, NO-GO",
+  "unittest_command": "python -m unittest discover -s tests -q",
+  "unittest_exit_code": 0,
+  "verified_at_utc": "2026-12-28T11:39:27.703839+00:00"
+}
