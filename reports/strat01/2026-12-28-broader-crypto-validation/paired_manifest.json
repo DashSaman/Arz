@@ -1,0 +1,12 @@
+{
+  "csv_sha256": "fc3d099469e0355d001fc9b9e339a0e9456bdc9e050f484fa4f17a816665f38f",
+  "dataset_class": "CEX_PROXY",
+  "last_complete_end_utc": "2026-12-28T00:00:00Z",
+  "markets": {
+    "WETH": "ETH-USD",
+    "cbBTC": "BTC-USD"
+  },
+  "provenance_note": "Primary Coinbase Exchange hourly spot USD indexed connector records, strict four-hour aggregation; no fill and not DEX execution.",
+  "schema_version": 1,
+  "source": "https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles"
+}

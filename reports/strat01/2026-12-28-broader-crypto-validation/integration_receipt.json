@@ -1,0 +1,298 @@
+{
+  "classification": "LOCAL_RESEARCH_INTEGRATION_NOT_PROFITABILITY_PROOF",
+  "experiments": {
+    "all_report_replays_byte_identical": true,
+    "daily": {
+      "all_numeric_pass": 0,
+      "benchmark_executed": 48,
+      "bootstrap_replicates": 720000,
+      "candidate_executed": 36,
+      "candidate_planned": 90,
+      "candidate_skipped": 54,
+      "negative": 16,
+      "positive": 20
+    },
+    "fresh_untouched_oos": false,
+    "weekly_original": {
+      "all_numeric_pass": 0,
+      "bootstrap_replicates": 960000,
+      "candidate_rows": 24,
+      "negative": 6,
+      "positive": 18,
+      "rows_executed": 54
+    },
+    "weekly_same_calendar_cross_source": {
+      "all_numeric_pass": 0,
+      "bootstrap_replicates": 960000,
+      "candidate_rows": 24,
+      "original_300_day_rows_skipped": 27,
+      "rows_executed": 54
+    }
+  },
+  "files": {
+    ".github/workflows/strat01-base-forward.yml": {
+      "bytes": 11483,
+      "sha256": "35c21a143932da585067d5c6c7b48ace13056e634152207bcc0eae0d8296f0a1"
+    },
+    "RESEARCH_NOW.md": {
+      "bytes": 73671,
+      "sha256": "3890e7a468b22da7713c3772f7a812adbf128a91b3e32ca047a50c0bb4a2c78f"
+    },
+    "docs/en/arz_prospective_broader_crypto_checkpoint_20261228.md": {
+      "bytes": 9764,
+      "sha256": "2dbf824c1653663ee24c42356a09826c040d671182008f0699c2d7e29245ff2d"
+    },
+    "docs/en/strat01_causal_quote_journal_20261228.md": {
+      "bytes": 9028,
+      "sha256": "44cb69972f5d26b6f401b3488ed8651fdac0553f741608ff3aae7ee892eaf385"
+    },
+    "docs/en/strat01_coinbase_weekly_crosscheck_20261228.md": {
+      "bytes": 6154,
+      "sha256": "79889959b4366b209665bdd5b6bf4b45492659e58d07b313a16226ea674c7a12"
+    },
+    "docs/en/strat01_prospective_shadow_20261228.md": {
+      "bytes": 7997,
+      "sha256": "bbc8057a572cc0e3407c9e5b1561432119c62f5993346c3c3f1cddc2d3e4b9d7"
+    },
+    "docs/en/strat01_weekly_cross_asset_20261228.md": {
+      "bytes": 6997,
+      "sha256": "ffb86063c0ebf9736f28ac0139d23e6721b6f3d9f59ac1aeaa82d358540e5eff"
+    },
+    "docs/fa/arz_prospective_broader_crypto_checkpoint_20261228.md": {
+      "bytes": 9509,
+      "sha256": "a4e9c36ac17dfad4b7ee138602a901995ed45876163ec34859e8a43f7074a2a5"
+    },
+    "docs/fa/strat01_causal_quote_journal_20261228.md": {
+      "bytes": 7932,
+      "sha256": "0c1c7518ed2a0484eb31d53282867334b6c30f37eab65b23e506d20979a56391"
+    },
+    "docs/fa/strat01_coinbase_weekly_crosscheck_20261228.md": {
+      "bytes": 8394,
+      "sha256": "85a281d4261acff2e18c4ff9c60780354c5d09a21059bb21b37a62c00af05625"
+    },
+    "docs/fa/strat01_prospective_shadow_20261228.md": {
+      "bytes": 7305,
+      "sha256": "ad29cbc267e0922b3afa8e4aa5561c9c4b7deaf2b6d872c5bb73f66578c8209b"
+    },
+    "docs/fa/strat01_weekly_cross_asset_20261228.md": {
+      "bytes": 9102,
+      "sha256": "cbb9e198f367bf81eb65d54ca43aa1b16d87cf794a38534517a49c2bae6d2bda"
+    },
+    "reports/strat01/2026-12-28-broader-crypto-validation/coinbase_weekly_crosscheck.json": {
+      "bytes": 272903,
+      "sha256": "065b201fa4c464a38ac7511a605cb896e2ba653b171061a2d37070fe5fb1f5a7"
+    },
+    "reports/strat01/2026-12-28-broader-crypto-validation/daily_attempts.json": {
+      "bytes": 130275,
+      "sha256": "35c9fdc3785a04b74fe76b370ba082653d66cf5833463bdf3f5715a38f290ad9"
+    },
+    "reports/strat01/2026-12-28-broader-crypto-validation/hourly_source_audit.json": {
+      "bytes": 8107,
+      "sha256": "b7f052e823f1106e2379d516d555c983fd1ea059dffa4edbf4661aa2929f70c3"
+    },
+    "reports/strat01/2026-12-28-broader-crypto-validation/native_anomaly_audit.json": {
+      "bytes": 11206,
+      "sha256": "749028e162a246d5ea8ac2642b9601d2cadb0f0d6093d9ba7bfb2eb9920cdbfe"
+    },
+    "reports/strat01/2026-12-28-broader-crypto-validation/native_price_crosscheck.json": {
+      "bytes": 2136,
+      "sha256": "a13225dbad3453f5c41ba5791908ed6c0bb0c0080de08a9a4774e57a1384ed19"
+    },
+    "reports/strat01/2026-12-28-broader-crypto-validation/paired_manifest.json": {
+      "bytes": 523,
+      "sha256": "bfe578054d3bc2b0c379128408691da8045db5a611a4907528c6e68e24dfb15a"
+    },
+    "reports/strat01/2026-12-28-causal-quote-protocol/event-fx-diagnostic.json": {
+      "bytes": 4663,
+      "sha256": "0e8fa636454a644b0112989825c33ed057e91a6ca465461f87f38a66ccad150c"
+    },
+    "reports/strat01/2026-12-28-causal-quote-protocol/verification.json": {
+      "bytes": 1867,
+      "sha256": "9e210763b02a793e1784cd94f8b954ee129f34e7a33ac4d9337696e965cccd6f"
+    },
+    "reports/strat01/2026-12-28-prospective-paper/actual_job_observation_receipt.json": {
+      "bytes": 8241,
+      "sha256": "82c53da7dc74f8d810fabc16343b381189e6accc01aa63ebff966be2494f525c"
+    },
+    "reports/strat01/2026-12-28-prospective-paper/latest_failure_inspection.json": {
+      "bytes": 1164,
+      "sha256": "0f221d8512b313f501311e287bb0a64efa0f9bac42a24a874e392e52ebeaeeea"
+    },
+    "reports/strat01/2026-12-28-prospective-paper/operational_audit.json": {
+      "bytes": 41772,
+      "sha256": "17c146136273c1da04c02be221a88b44969f22cb1d2185c41c3c7b562626e148"
+    },
+    "reports/strat01/2026-12-28-prospective-paper/registration_status.json": {
+      "bytes": 779,
+      "sha256": "bd73be3631c35e01b802dd2c0dc47b6a109a1f381c1e71f7bf5bb894451f63f2"
+    },
+    "reports/strat01/2026-12-28-prospective-paper/schedule_tree_snapshot.json": {
+      "bytes": 199399,
+      "sha256": "f4a7a165a235faf03252a8ba5cfa25989e606193a40f0bb665505faf9046dd95"
+    },
+    "reports/strat01/2026-12-28-prospective-paper/test_receipt.json": {
+      "bytes": 3350,
+      "sha256": "73ffeab1476d93d1a281c66335030bb7f0c485d0cff65a87cd3bf138e87b2b31"
+    },
+    "reports/strat01/2026-12-28-prospective-paper/workflow_patch.diff": {
+      "bytes": 3920,
+      "sha256": "5de174ddd059e55fbc7ab4c3d3eadc2d101095ade8a29878f549fa83df3eda2c"
+    },
+    "reports/strat01/2026-12-28-weekly-cross-asset/cycle_concentration_exploratory.json": {
+      "bytes": 16634,
+      "sha256": "d05b47c8819e2b7edadb2956bc52a972b6484ce122ccb42a75c155d91f861e45"
+    },
+    "reports/strat01/2026-12-28-weekly-cross-asset/summary.json": {
+      "bytes": 101798,
+      "sha256": "43e73562206fee55ba37b96cc0599a1f100e325777670f9b48b3cdc63af22ab6"
+    },
+    "reports/strat01/2026-12-28-weekly-cross-asset/weekly_attempts.json": {
+      "bytes": 323710,
+      "sha256": "f64e5cfe90ebe7d38bac7f0ae4da56bbd3ffe1203a63bef066f55aa61004abd7"
+    },
+    "reports/strat01/prospective-shadow-source-only-v1/registration.json": {
+      "bytes": 886,
+      "sha256": "be014960590a246cc6b6a21b44d8e4c39f5b2be0241018fc27dc20f66a1764a2"
+    },
+    "research/strat01/2026-12-28-coinbase-intraday-crosscheck-protocol.json": {
+      "bytes": 990,
+      "sha256": "8a3c0c516e0339b0d1a076016ee358c3e63c90f33b96e221095e21e3e0a95580"
+    },
+    "research/strat01/2026-12-28-coinbase-intraday-gap-coverage-addendum.json": {
+      "bytes": 4612,
+      "sha256": "eb2edbd52da9d18ded7f0a6ff24f0c34ffeea3bedbca57f404d22a07d0bdf84f"
+    },
+    "research/strat01/2026-12-28-daily-cross-market-protocol.json": {
+      "bytes": 2875,
+      "sha256": "abd8cb3a9095c2649a89c50056bb93ba41f86cc45c91706097d244fc65b75e3d"
+    },
+    "research/strat01/2026-12-28-weekly-cross-asset-protocol.json": {
+      "bytes": 9754,
+      "sha256": "784e17b9ef10af44c5bbaee6e8cf37f7ca783683ddfd1fbe284f3d9db47b7dcc"
+    },
+    "scripts/strat01_causal_quote_journal.py": {
+      "bytes": 6571,
+      "sha256": "f483316657f334341cea3f5bd6098eb553cc91857671c5a80ae52f12b6a8d736"
+    },
+    "scripts/strat01_coinbase_hourly_aggregate.py": {
+      "bytes": 8233,
+      "sha256": "199de6f84647b29b9e5684b9b3534dddf6c9213b89511920e4458740d6ccbda7"
+    },
+    "scripts/strat01_coinbase_weekly_crosscheck.py": {
+      "bytes": 15571,
+      "sha256": "a7503a259d78b69323bf1f20eb1febf7c6c4a2c4aea00f955acd9784905cd579"
+    },
+    "scripts/strat01_daily_cross_market.py": {
+      "bytes": 14004,
+      "sha256": "64e6841fcee84cd9588713d0aaae6a25390cb2c0d515d448e01854c8d8084026"
+    },
+    "scripts/strat01_event_fx_diagnostic.py": {
+      "bytes": 6552,
+      "sha256": "859094c74b0e125790de420ac9a38f4b6fc256135a261d0c3ff414589b0d2ae9"
+    },
+    "scripts/strat01_native_anomaly_audit.py": {
+      "bytes": 4064,
+      "sha256": "85aaec9d6522242026d31fe5b26d3872dbbdbabcbc845576332ebfd865758e3a"
+    },
+    "scripts/strat01_prospective_operational_audit.py": {
+      "bytes": 12161,
+      "sha256": "20892aa456fbffcdfa85c1f1bf1fcccb55d828008f26c51cec36b5b3754b2f9c"
+    },
+    "scripts/strat01_prospective_shadow_ledger.py": {
+      "bytes": 12776,
+      "sha256": "d05d319ef3cd4b67c2bd94bb25b9d958bd2f1b6fa2a80571db27f5e227b63337"
+    },
+    "scripts/strat01_weekly_cross_asset.py": {
+      "bytes": 22834,
+      "sha256": "046a964ae4a3019f2528763ff49c5df1682e6143e0c2d5685137ad2f26cdb515"
+    },
+    "scripts/strat01_weekly_cycle_concentration.py": {
+      "bytes": 3903,
+      "sha256": "e83233e856aac35e2475fcf19563b09f68c4a4988dad1f8fda5ef5f331f0a089"
+    },
+    "src/arz/causal_quote_journal.py": {
+      "bytes": 14879,
+      "sha256": "24589e419e5640cf08fefe1e3db1e8150db0ce195c5b02c3414135bd87100a8a"
+    },
+    "tests/test_causal_quote_journal.py": {
+      "bytes": 9101,
+      "sha256": "a96a76a6fe0e534f4bcf6a069eccc18b3e3bf580519fde70caf7c8ce816f0318"
+    },
+    "tests/test_event_fx_diagnostic.py": {
+      "bytes": 2250,
+      "sha256": "1e6ad77719625a633a6d80e9c0f09e6d6d757c9e82ca5b3fa3b9bb365895e43d"
+    },
+    "tests/test_strat01_coinbase_hourly_aggregate.py": {
+      "bytes": 2431,
+      "sha256": "190662001ec861e9cbfe9d95766ef7379dffea74e8d9efccc8d678a6f0e902d4"
+    },
+    "tests/test_strat01_coinbase_weekly_crosscheck.py": {
+      "bytes": 7057,
+      "sha256": "588007b25292c7186c30715540e9e160a11fb2038f1b42c29d1799111d338d94"
+    },
+    "tests/test_strat01_daily_cross_market.py": {
+      "bytes": 7021,
+      "sha256": "17b33135a13cc8fd95d996cd9075951938dd61148e9c100b9c92eabe46088a10"
+    },
+    "tests/test_strat01_prospective_operational_audit.py": {
+      "bytes": 3612,
+      "sha256": "21410a509eafb47661e5af5455d94548ffc78bd1533d427e32eecdbed763d51b"
+    },
+    "tests/test_strat01_prospective_shadow_ledger.py": {
+      "bytes": 7260,
+      "sha256": "c354ae2564e263b44681b1d7bc9bdcd6987786a3b4a08c5ec1b78185eb9a97c0"
+    },
+    "tests/test_strat01_weekly_cross_asset.py": {
+      "bytes": 11189,
+      "sha256": "78d0d71cb9038040ef31b034228deb750750d91c8f991ac4411e10a51fc16493"
+    }
+  },
+  "financial": {
+    "actual_delayed_roundtrips": 0,
+    "authorized_capital_usdc": 0,
+    "canonical_control_change": false,
+    "complete_route_costs_verified": false,
+    "cost_status": "COST_UNVERIFIED",
+    "decision": "NO_GO",
+    "live_trading": "DISABLED",
+    "production_strategy_change": false
+  },
+  "local_software_tests": {
+    "failed": 0,
+    "methods": 105,
+    "not_full_repo_ci": true,
+    "passed": 105,
+    "skipped": 0
+  },
+  "parent_main_sha": "429bb3a35756bba2351cad7a3222f56450e59b8c",
+  "parent_tree_sha": "78f26edacd2c3ffb8fa4a92e1025c34199b3cc46",
+  "prospective": {
+    "fills": 0,
+    "first_eligible_close_utc": "2026-12-28T04:00:00Z",
+    "new_diagnostic_slots": 0,
+    "no_host_deployment": true,
+    "pnl": null,
+    "publication_timestamp_pending_at_local_receipt": true,
+    "qualified_days": 0,
+    "registration_local_utc": "2026-12-28T01:18:27Z",
+    "workflow_jobs_added": 0,
+    "workflow_network_calls_added": 0,
+    "workflow_schedule_changed": false
+  },
+  "schema_version": 1,
+  "source": {
+    "additional_included_explorer_read_reported_credits": 1,
+    "balance_after_reported": 875,
+    "balance_before_reported": 903,
+    "base_daily_common_days": 182,
+    "billing_reconciliation_not_inferred": true,
+    "coinbase_4h_pairs": 1995,
+    "coinbase_daily_asset_rows": 6154,
+    "coinbase_daily_common_days": 2020,
+    "coinbase_hourly_asset_rows": 15980,
+    "coinbase_missing_4h_buckets": 3,
+    "included_credits_reported_by_data_calls": 75,
+    "new_purchase": false,
+    "new_raw_vendor_redistribution": false
+  }
+}

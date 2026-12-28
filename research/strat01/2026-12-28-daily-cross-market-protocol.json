@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "classification": "FROZEN_RESEARCH_DIAGNOSTIC_NOT_UNTOUCHED_OOS_OR_INVESTMENT_APPROVAL",
+  "parent_main_sha": "429bb3a35756bba2351cad7a3222f56450e59b8c",
+  "data_request_predeclared": {
+    "cex": "Coinbase Exchange spot USD daily BTC, ETH, SOL, 2021-05-01 to 2026-12-28 exclusive",
+    "dex": "GeckoTerminal exact Base WETH/USDC and cbBTC/USDC pool daily token-denominated candles, max 1000, cutoff 2026-12-28 UTC",
+    "class_separate": true,
+    "missing_or_less_than_200_consecutive_warmup_days": "SKIP",
+    "raw_vendor_redistribution": false
+  },
+  "chronological_test_periods": [
+    ["2022-01-01","2023-01-01"],["2023-01-01","2024-01-01"],
+    ["2024-01-01","2025-01-01"],["2025-01-01","2026-01-01"],
+    ["2026-01-01","2026-12-28"]
+  ],
+  "target": "Examine net geometric daily account return, robust across calendar regimes; never tune based on test results.",
+  "hypotheses": [
+    {"name":"market_guard","rule":"At close use BTC 200-day SMA absolute filter. Select highest 63-day return positive asset only if asset above 200-day SMA; rebalance only if current asset violates its own 200-day SMA, BTC filter fails, or current asset equals cash; no switching merely by rank."},
+    {"name":"breakout_guard","rule":"Asset closes above max previous 55 closes, require positive 63-day return; if multiple, highest 63-day. Exit when closes below min previous 20 closes; no rotate same decision from an open asset. No market-guard tuning."},
+    {"name":"breadth_guard","rule":"At least two-thirds of available fixed universe above own 100-day SMA; select highest positive 63-day return among qualified assets; hold until breadth or held trend fails; no rank switching while held."}
+  ],
+  "comparators":["cash","buy_hold_each_fixed_asset"],
+  "initial_equity_usd_or_usdc":100,
+  "position_fraction":0.2,
+  "max_all_in_buy_debit":20,
+  "soft_research_drawdown_lock":0.08,
+  "hard_gate_drawdown_max":0.1,
+  "costs_per_leg":[
+    {"name":"low","fraction":0.001,"flat":0.02},
+    {"name":"mid","fraction":0.0025,"flat":0.05},
+    {"name":"stress","fraction":0.005,"flat":0.1}
+  ],
+  "costs_are_assumed_not_calibrated":true,
+  "signal_execution":"Close signal; next daily open only. Open risk stop may defer liquidation until next open. Close mark deducts hypothetical cost to exit; terminal open inventory remains explicitly marked, no fictitious liquidation.",
+  "calendar_fold_reset": true,
+  "confidence":"7- and 30-day circular blocks of daily log returns, 10000 replicates each, fixed seeds, family-wise 0.05 divided by all 90 planned rule/cost/fold/class combinations and 2 block lengths. Descriptive only because retrospective and earlier family selection.",
+  "minimum_closed_cycles":100,
+  "minimum_profit_factor":1.5,
+  "positive_both_corrected_bounds_required":true,
+  "no_real_funds":true,
+  "qualified_paper_days_from_backtest":0
+}

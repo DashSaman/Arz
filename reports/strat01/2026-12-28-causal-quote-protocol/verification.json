@@ -1,0 +1,49 @@
+{
+  "actual_public_event_fx_byte_identical_repeat": true,
+  "classification": "LOCAL_OFFLINE_VERIFICATION_NOT_PROVEN_EXECUTION_PROFIT_OR_FINANCIAL_APPROVAL",
+  "file_hashes": {
+    "docs/en/strat01_causal_quote_journal_20261228.md": {
+      "bytes": 9028,
+      "sha256": "44cb69972f5d26b6f401b3488ed8651fdac0553f741608ff3aae7ee892eaf385"
+    },
+    "docs/fa/strat01_causal_quote_journal_20261228.md": {
+      "bytes": 7932,
+      "sha256": "0c1c7518ed2a0484eb31d53282867334b6c30f37eab65b23e506d20979a56391"
+    },
+    "reports/strat01/2026-12-28-causal-quote-protocol/event-fx-diagnostic.json": {
+      "bytes": 4663,
+      "sha256": "0e8fa636454a644b0112989825c33ed057e91a6ca465461f87f38a66ccad150c"
+    },
+    "scripts/strat01_causal_quote_journal.py": {
+      "bytes": 6571,
+      "sha256": "f483316657f334341cea3f5bd6098eb553cc91857671c5a80ae52f12b6a8d736"
+    },
+    "scripts/strat01_event_fx_diagnostic.py": {
+      "bytes": 6552,
+      "sha256": "859094c74b0e125790de420ac9a38f4b6fc256135a261d0c3ff414589b0d2ae9"
+    },
+    "src/arz/causal_quote_journal.py": {
+      "bytes": 14879,
+      "sha256": "24589e419e5640cf08fefe1e3db1e8150db0ce195c5b02c3414135bd87100a8a"
+    },
+    "tests/test_causal_quote_journal.py": {
+      "bytes": 9101,
+      "sha256": "a96a76a6fe0e534f4bcf6a069eccc18b3e3bf580519fde70caf7c8ce816f0318"
+    },
+    "tests/test_event_fx_diagnostic.py": {
+      "bytes": 2250,
+      "sha256": "1e6ad77719625a633a6d80e9c0f09e6d6d757c9e82ca5b3fa3b9bb365895e43d"
+    }
+  },
+  "financial_decision": "NO-GO",
+  "live_trading": "DISABLED",
+  "new_public_explorer_calls": 1,
+  "new_rpc_quote_calls": 0,
+  "real_capital_authorized_usdc": 0,
+  "synthetic_tests_passed": {
+    "causal_quote_journal": 23,
+    "event_fx_diagnostic": 7
+  },
+  "verified_baseline_main_commit": "429bb3a35756bba2351cad7a3222f56450e59b8c",
+  "wallet_or_order_access": false
+}

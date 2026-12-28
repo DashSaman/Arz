@@ -1,0 +1,390 @@
+{
+  "classification": "POST_OUTCOME_SOURCE_DIFFERENCE_AND_MODEL_FILL_PRICE_DIAGNOSTIC_NOT_PROOF",
+  "coinbase_normalized_csv_sha256": "fc3d099469e0355d001fc9b9e339a0e9456bdc9e050f484fa4f17a816665f38f",
+  "deviations": {
+    "WETH": {
+      "fields": {
+        "close": {
+          "counts_above_ratio": {
+            "0.01": 0,
+            "0.05": 0,
+            "0.1": 0,
+            "0.2": 0,
+            "0.5": 0
+          },
+          "worst_three_utc": [
+            {
+              "abs_ratio_difference": 0.0066203018837266425,
+              "time": "2026-04-12T12:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.0065156234356728016,
+              "time": "2026-11-05T12:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.003872163452768529,
+              "time": "2026-12-04T20:00:00Z"
+            }
+          ]
+        },
+        "high": {
+          "counts_above_ratio": {
+            "0.01": 5,
+            "0.05": 0,
+            "0.1": 0,
+            "0.2": 0,
+            "0.5": 0
+          },
+          "worst_three_utc": [
+            {
+              "abs_ratio_difference": 0.019219679609036033,
+              "time": "2026-03-08T16:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.013097753584135896,
+              "time": "2026-04-10T12:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.012825424132496321,
+              "time": "2026-03-01T20:00:00Z"
+            }
+          ]
+        },
+        "low": {
+          "counts_above_ratio": {
+            "0.01": 24,
+            "0.05": 1,
+            "0.1": 1,
+            "0.2": 0,
+            "0.5": 0
+          },
+          "worst_three_utc": [
+            {
+              "abs_ratio_difference": 0.12585547190853075,
+              "time": "2026-12-04T20:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.04362665098239926,
+              "time": "2026-12-03T08:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.04109799862954522,
+              "time": "2026-12-03T12:00:00Z"
+            }
+          ]
+        },
+        "open": {
+          "counts_above_ratio": {
+            "0.01": 0,
+            "0.05": 0,
+            "0.1": 0,
+            "0.2": 0,
+            "0.5": 0
+          },
+          "worst_three_utc": [
+            {
+              "abs_ratio_difference": 0.006624842778202078,
+              "time": "2026-04-12T16:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.006546536509808187,
+              "time": "2026-11-05T16:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.0036165228701450225,
+              "time": "2026-12-05T00:00:00Z"
+            }
+          ]
+        }
+      },
+      "overlap_count": 1995
+    },
+    "cbBTC": {
+      "fields": {
+        "close": {
+          "counts_above_ratio": {
+            "0.01": 15,
+            "0.05": 1,
+            "0.1": 1,
+            "0.2": 1,
+            "0.5": 0
+          },
+          "worst_three_utc": [
+            {
+              "abs_ratio_difference": 0.33384397031539903,
+              "time": "2026-04-13T12:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.04025471664382341,
+              "time": "2026-03-01T04:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.020797402862985148,
+              "time": "2026-04-08T12:00:00Z"
+            }
+          ]
+        },
+        "high": {
+          "counts_above_ratio": {
+            "0.01": 277,
+            "0.05": 7,
+            "0.1": 0,
+            "0.2": 0,
+            "0.5": 0
+          },
+          "worst_three_utc": [
+            {
+              "abs_ratio_difference": 0.07078201009637486,
+              "time": "2026-10-07T04:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.05979154929577468,
+              "time": "2026-09-27T08:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.05825469638598457,
+              "time": "2026-09-08T16:00:00Z"
+            }
+          ]
+        },
+        "low": {
+          "counts_above_ratio": {
+            "0.01": 1083,
+            "0.05": 489,
+            "0.1": 336,
+            "0.2": 215,
+            "0.5": 104
+          },
+          "worst_three_utc": [
+            {
+              "abs_ratio_difference": 3.2354086956521746,
+              "time": "2026-02-16T04:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 2.694757894736842,
+              "time": "2026-02-08T16:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 1.9736859611231101,
+              "time": "2026-02-08T00:00:00Z"
+            }
+          ]
+        },
+        "open": {
+          "counts_above_ratio": {
+            "0.01": 15,
+            "0.05": 1,
+            "0.1": 1,
+            "0.2": 1,
+            "0.5": 0
+          },
+          "worst_three_utc": [
+            {
+              "abs_ratio_difference": 0.33384397031539903,
+              "time": "2026-04-13T16:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.04025471664382341,
+              "time": "2026-03-01T08:00:00Z"
+            },
+            {
+              "abs_ratio_difference": 0.020797546012269352,
+              "time": "2026-04-08T16:00:00Z"
+            }
+          ]
+        }
+      },
+      "overlap_count": 1995
+    }
+  },
+  "financial_decision": "NO_GO",
+  "modeled_fill_time_price_crosscheck": [
+    {
+      "cost": "mid",
+      "largest_abs_open_ratio_difference": 0.0006763032347358866,
+      "matched_model_fill_open_prices": 8,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_relative_absolute",
+      "unmatched_model_fills": 0
+    },
+    {
+      "cost": "double_mid",
+      "largest_abs_open_ratio_difference": 0.0006763032347358866,
+      "matched_model_fill_open_prices": 8,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_relative_absolute",
+      "unmatched_model_fills": 0
+    },
+    {
+      "cost": "stress",
+      "largest_abs_open_ratio_difference": 0.0006763032347358866,
+      "matched_model_fill_open_prices": 8,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_relative_absolute",
+      "unmatched_model_fills": 0
+    },
+    {
+      "cost": "mid",
+      "largest_abs_open_ratio_difference": 0.0011848349634284716,
+      "matched_model_fill_open_prices": 16,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_breadth_absolute",
+      "unmatched_model_fills": 0
+    },
+    {
+      "cost": "double_mid",
+      "largest_abs_open_ratio_difference": 0.0011848349634284716,
+      "matched_model_fill_open_prices": 16,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_breadth_absolute",
+      "unmatched_model_fills": 0
+    },
+    {
+      "cost": "stress",
+      "largest_abs_open_ratio_difference": 0.0011848349634284716,
+      "matched_model_fill_open_prices": 16,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_breadth_absolute",
+      "unmatched_model_fills": 0
+    },
+    {
+      "cost": "mid",
+      "largest_abs_open_ratio_difference": 0.0011848349634284716,
+      "matched_model_fill_open_prices": 12,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_relative_risk_adjusted",
+      "unmatched_model_fills": 0
+    },
+    {
+      "cost": "double_mid",
+      "largest_abs_open_ratio_difference": 0.0011848349634284716,
+      "matched_model_fill_open_prices": 12,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_relative_risk_adjusted",
+      "unmatched_model_fills": 0
+    },
+    {
+      "cost": "stress",
+      "largest_abs_open_ratio_difference": 0.0011848349634284716,
+      "matched_model_fill_open_prices": 12,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_relative_risk_adjusted",
+      "unmatched_model_fills": 0
+    },
+    {
+      "cost": "mid",
+      "largest_abs_open_ratio_difference": 0.0010668402199707216,
+      "matched_model_fill_open_prices": 16,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_breadth_risk_adjusted",
+      "unmatched_model_fills": 0
+    },
+    {
+      "cost": "double_mid",
+      "largest_abs_open_ratio_difference": 0.0010668402199707216,
+      "matched_model_fill_open_prices": 16,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_breadth_risk_adjusted",
+      "unmatched_model_fills": 0
+    },
+    {
+      "cost": "stress",
+      "largest_abs_open_ratio_difference": 0.0010668402199707216,
+      "matched_model_fill_open_prices": 16,
+      "model_fill_open_price_difference_counts_above_ratio": {
+        "0.01": 0,
+        "0.05": 0,
+        "0.1": 0,
+        "0.2": 0,
+        "0.5": 0
+      },
+      "modeled_daily_marks_hash_verified": true,
+      "rule": "weekly_breadth_risk_adjusted",
+      "unmatched_model_fills": 0
+    }
+  ],
+  "native_intrabar_risk_verified": false,
+  "native_normalized_csv_sha256": "0d6e9aebff641b1e7cb929e35fc5903cc8b0efe55e595eaab93e680bb1cd46cf",
+  "profitability_verified": false,
+  "ratio_definition": "abs(Coinbase USD / exact Base pool indexed USDC - 1); neither is executable order price",
+  "reason_for_discrepancies_verified": false,
+  "rule_parameters_changed": false,
+  "weekly_report_sha256": "f64e5cfe90ebe7d38bac7f0ae4da56bbd3ffe1203a63bef066f55aa61004abd7"
+}

@@ -1,0 +1,57 @@
+{
+  "classification": "CEX_USD_VS_NATIVE_DEX_USDC_DIAGNOSTIC_NOT_EXACT_EXECUTION_PRICE",
+  "crosscheck": {
+    "WETH": {
+      "fields": {
+        "close": {
+          "max_abs_ratio_difference": 0.0066203018837266425,
+          "median_abs_ratio_difference": 0.00044107181621677594,
+          "p95_abs_ratio_difference": 0.0010535548528096683
+        },
+        "high": {
+          "max_abs_ratio_difference": 0.019219679609036033,
+          "median_abs_ratio_difference": 0.003655816136471146,
+          "p95_abs_ratio_difference": 0.007900351128069416
+        },
+        "low": {
+          "max_abs_ratio_difference": 0.12585547190853075,
+          "median_abs_ratio_difference": 0.000364532169312759,
+          "p95_abs_ratio_difference": 0.0051154401791349
+        },
+        "open": {
+          "max_abs_ratio_difference": 0.006624842778202078,
+          "median_abs_ratio_difference": 0.0004341548625604874,
+          "p95_abs_ratio_difference": 0.0010557924677979669
+        }
+      },
+      "overlap_4h_bars": 1995
+    },
+    "cbBTC": {
+      "fields": {
+        "close": {
+          "max_abs_ratio_difference": 0.33384397031539903,
+          "median_abs_ratio_difference": 0.0003988879838867643,
+          "p95_abs_ratio_difference": 0.0011914660441498803
+        },
+        "high": {
+          "max_abs_ratio_difference": 0.07078201009637486,
+          "median_abs_ratio_difference": 0.001079134290800976,
+          "p95_abs_ratio_difference": 0.022316728624536042
+        },
+        "low": {
+          "max_abs_ratio_difference": 3.2354086956521746,
+          "median_abs_ratio_difference": 0.011845705521471794,
+          "p95_abs_ratio_difference": 0.9422990476190478
+        },
+        "open": {
+          "max_abs_ratio_difference": 0.33384397031539903,
+          "median_abs_ratio_difference": 0.0003990896076653261,
+          "p95_abs_ratio_difference": 0.0012063610198018715
+        }
+      },
+      "overlap_4h_bars": 1995
+    }
+  },
+  "native_csv_sha256": "0d6e9aebff641b1e7cb929e35fc5903cc8b0efe55e595eaab93e680bb1cd46cf",
+  "proxy_csv_sha256": "fc3d099469e0355d001fc9b9e339a0e9456bdc9e050f484fa4f17a816665f38f"
+}
