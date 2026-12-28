@@ -6,7 +6,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from scripts.strat01_capture_slot_preflight import decide
+from scripts.strat01_capture_slot_preflight import (
+    decide, PAIR_SOURCE_OUTAGE_FAILED_SLOTS, PAIR_SOURCE_OUTAGE_COOLDOWN_SEC,
+)
 from scripts.strat01_base_identity_forward import START_OOS, BAR
 from tests.test_strat01_investment_readiness import sample_capture, stamp
 
@@ -54,6 +56,92 @@ class RuntimeSlotRedundancyTests(unittest.TestCase):
             result=decide(root,START_OOS+BAR+47*60)
             self.assertTrue(result["capture"])
             self.assertEqual(result["existing_valid_paired_bar_count"],0)
+
+    def test_persistent_distinct_slot_outage_uses_bounded_cooldown(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            self.put(root,sample_capture(bar_index=0))
+            for idx in range(1,PAIR_SOURCE_OUTAGE_FAILED_SLOTS+1):
+                self.put(root,sample_capture(completed=False,bar_index=idx))
+            last=START_OOS+(PAIR_SOURCE_OUTAGE_FAILED_SLOTS+1)*BAR+180
+            result=decide(root,last+1)
+            self.assertFalse(result["capture"])
+            self.assertEqual(result["decision"],"PAIR_SOURCE_OUTAGE_COOLDOWN")
+            health=result["source_health"]
+            self.assertEqual(health["distinct_failed_slots_after_last_pair"],
+                             PAIR_SOURCE_OUTAGE_FAILED_SLOTS)
+            self.assertEqual(health["earliest_same_source_recheck_unix"],
+                             last+PAIR_SOURCE_OUTAGE_COOLDOWN_SEC)
+            self.assertFalse(health["cause_of_missing_market_data_proven"])
+            self.assertFalse(health["replacement_provider_authorized"])
+            self.assertEqual(result["existing_valid_paired_bar_count"],1)
+            self.assertEqual(result["qualifying_paper_days"],0)
+            self.assertEqual(result["financial_decision"],"NO-GO")
+            self.assertEqual(result["live_trading"],"DISABLED")
+
+    def test_duplicate_failed_attempts_do_not_create_distinct_outage_slots(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            for offset in range(PAIR_SOURCE_OUTAGE_FAILED_SLOTS+3):
+                self.put(root,sample_capture(completed=False,offset=offset))
+            result=decide(root,START_OOS+BAR+23*60)
+            self.assertTrue(result["capture"])
+            self.assertEqual(result["source_health"]["distinct_failed_slots_after_last_pair"],1)
+
+    def test_persistent_missing_source_only_rechecks_on_cooldown_boundary(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            for idx in range(PAIR_SOURCE_OUTAGE_FAILED_SLOTS):
+                self.put(root,sample_capture(completed=False,bar_index=idx))
+            last=START_OOS+PAIR_SOURCE_OUTAGE_FAILED_SLOTS*BAR+180
+            boundary=last+PAIR_SOURCE_OUTAGE_COOLDOWN_SEC
+            self.assertFalse(decide(root,boundary-1)["capture"])
+            result=decide(root,boundary)
+            self.assertTrue(result["capture"])
+            self.assertEqual(result["decision"],"CAPTURE_ONCE_AFTER_SOURCE_OUTAGE_COOLDOWN")
+            # A failed check is a new bounded observation, not a way to clear
+            # the cooldown or try a different provider.
+            slot=result["target_bar_start_unix"]
+            idx=(slot-START_OOS)//BAR
+            self.put(root,sample_capture(completed=False,bar_index=idx))
+            self.assertFalse(decide(root,boundary+1)["capture"])
+
+    def test_complete_pair_resets_gap_not_financial_qualification(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            for idx in range(PAIR_SOURCE_OUTAGE_FAILED_SLOTS):
+                self.put(root,sample_capture(completed=False,bar_index=idx))
+            self.put(root,sample_capture(bar_index=PAIR_SOURCE_OUTAGE_FAILED_SLOTS))
+            result=decide(root,START_OOS+(PAIR_SOURCE_OUTAGE_FAILED_SLOTS+2)*BAR+180)
+            self.assertTrue(result["capture"])
+            self.assertEqual(result["source_health"]["distinct_failed_slots_after_last_pair"],0)
+            self.assertEqual(result["qualifying_paper_days"],0)
+
+    def test_latest_explicit_provider_access_refusal_is_not_retried_on_timer(self):
+        for error in ("HTTP_403","HTTP_429","HTTP_529","PROVIDER_ACCESS_STOPPED","OVERSIZE_RESPONSE"):
+            with self.subTest(error=error),TemporaryDirectory() as d:
+                root=Path(d)
+                item=sample_capture(completed=False)
+                item["data"]["provider_candles"][0].update(
+                    status="UNAVAILABLE",error="BoundedError:"+error)
+                self.put(root,item)
+                result=decide(root,START_OOS+BAR+180+30*24*3600)
+                self.assertFalse(result["capture"])
+                self.assertEqual(result["decision"],"PROVIDER_ACCESS_REVIEW_REQUIRED")
+                self.assertIsNone(result["source_health"]["earliest_same_source_recheck_unix"])
+
+    def test_refusal_in_current_gap_survives_later_missing_observation(self):
+        with TemporaryDirectory() as d:
+            root=Path(d)
+            self.put(root,sample_capture(bar_index=0))
+            item=sample_capture(completed=False,bar_index=1)
+            item["data"]["provider_candles"][0].update(
+                status="UNAVAILABLE",error="BoundedError:HTTP_429")
+            self.put(root,item)
+            self.put(root,sample_capture(completed=False,bar_index=2))
+            result=decide(root,START_OOS+4*BAR)
+            self.assertFalse(result["capture"])
+            self.assertEqual(result["decision"],"PROVIDER_ACCESS_REVIEW_REQUIRED")
 
     def test_invalid_source_refuses_to_skip_or_hide_error(self):
         with TemporaryDirectory() as d:

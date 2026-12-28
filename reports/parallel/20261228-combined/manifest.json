@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scope": "research-only combined candidate; no financial acceptance",
+  "main_base": "5aad1c1480b212caa784d570675ee9e94896de21",
+  "main_tree": "25c61aae9bf053717f1e4ce26bf8415fe5939178",
+  "feature_heads": {
+    "101": "47f91e45f88693ba36b05e98196dc2fe861dc72f",
+    "102": "c20920caf60f554a6eb75070948300bfc43ad3c2",
+    "103": "7585c9032fcb36e04e79e15a290707721cbecebf"
+  },
+  "feature_paths_union": 76,
+  "overlap_identical": [
+    "tests/test_strat01_s0_source_preflight.py"
+  ],
+  "preintegration_validation": {
+    "PR101": {
+      "workflows_passed": 8,
+      "full_test_methods": 1703,
+      "skipped": 4,
+      "failures": 0
+    },
+    "PR102": {
+      "workflows_passed": 3,
+      "full_test_methods": 1621,
+      "skipped": 4,
+      "failures": 0,
+      "focused_local_tests": 13
+    },
+    "PR103": {
+      "focused_local_tests": 89,
+      "source_blobs_replayed": 275,
+      "standalone_ci": "initial baseline fixture failures recorded; combined CI required"
+    }
+  },
+  "financial": {
+    "decision": "NO-GO",
+    "live_trading": "DISABLED",
+    "capital_authorized_usd": 0,
+    "qualified_candidates": 0,
+    "qualified_prospective_days": 0,
+    "upstream_data_recovery_proven": false,
+    "execution_costs_verified": false,
+    "untouched_oos_verified": false
+  },
+  "combined_ci": "pending at construction; verify actual exact-head runs",
+  "notice": "Historical dated V7/V8 decision files remain unchanged; ops/v7/apply_safety_fixes.py is an archival one-shot patch, do not rerun. No paid provider, new wallet or order."
+}

@@ -27,7 +27,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: arz-strat01-${{ github.event_name }}
+  # Serialize scheduled and manually dispatched readonly captures together.
+  group: arz-strat01-${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'readonly-capture' || github.event_name }}
   cancel-in-progress: false
 
 jobs:
@@ -70,7 +71,7 @@ jobs:
           retention-days: 30
 
   future_capture:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
@@ -79,6 +80,11 @@ jobs:
       PYTHONPATH: 'src:.'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Refuse stale queued capture before market requests
+        run: |
+          set -eu
+          git fetch --no-tags --depth=1 origin refs/heads/main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
       - name: Fail-closed source, in-run audit contract and trading guards
         run: |
           python -m unittest discover -s tests -p 'test_strat01_base_identity_forward.py' -q

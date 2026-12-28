@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "kind": "V7_CURRENT_MAIN_RECONCILIATION_CANDIDATE",
+  "as_of_utc": "2026-12-27T23:45:30.565Z",
+  "canonical_main": "5aad1c1480b212caa784d570675ee9e94896de21",
+  "historical_merge_base": "6d2afebd4b5f4c607ec6c10dfc8a57c3a7af79a8",
+  "retained_v7_candidate": "8f843ceec11fa259e3918b9165e944b84b14b62f",
+  "verification_scope": "Tree-object comparison and nonoverlapping exact blob import; independent CI and review required",
+  "main_changes_since_merge_base": {
+    "added_capture_and_audit_blobs": 412,
+    "modifications_or_deletions": 0,
+    "other_paths": 0
+  },
+  "v7_changes_since_merge_base": {
+    "added_paths": 59,
+    "modified_paths": 3,
+    "deleted_paths": 0,
+    "overlap_with_main_changes": 0
+  },
+  "expected_preservation": {
+    "main_source_archive": "All current main source/audit bytes retained",
+    "v7_paths": "Exact Git blob IDs from retained V7 head",
+    "no_unrelated_changes": true
+  },
+  "financial_decision": "NO_GO",
+  "cost_status": "COST_UNVERIFIED",
+  "live_trading": "DISABLED",
+  "authorized_real_capital_usdc": 0,
+  "qualified_prospective_days": 0,
+  "positive_financial_proof": "NOT_ESTABLISHED",
+  "independent_current_candidate_ci": "PENDING_WHEN_RECORDED",
+  "imported_v7_blobs": [
+    {
+      "path": "scripts/strat01_independent_collector.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "099ba59888213b16614d7b9d31413e7ec6364a1a"
+    },
+    {
+      "path": "tests/test_strat01_collector_v6_integrity.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84dafd51b1976f19190245c5d72043fe7f054c87"
+    },
+    {
+      "path": "tests/test_strat01_independent_collector.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de5b4d8c4ce3d0852c128eba6b8cd42ee39bdb92"
+    },
+    {
+      "path": ".github/workflows/arz-v7-offline-verification.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07e733181a28884e0afe3cc78712c48bd83d3d03"
+    },
+    {
+      "path": ".github/workflows/mission01-data-recovery.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1944c03ad991df1839322e36192ddba9d7e46ddc"
+    },
+    {
+      "path": ".github/workflows/strat01-paper-infrastructure.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d1a8bc77ef10274e06f52d2a2ae3151a9e2ae9a"
+    },
+    {
+      "path": "deploy/paper/Dockerfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fffc01b80c1c0a7258892d77b7746f5890d934df"
+    },
+    {
+      "path": "deploy/paper/Dockerfile.dockerignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c59dc102b2aaf8b753903d34ce7e74d7dfea8436"
+    },
+    {
+      "path": "deploy/paper/docker-compose.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d61c452374c19899c0ceae7442212e12bad08d2"
+    },
+    {
+      "path": "docs/en/arz_v7_integration_20261111.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ce03eec433eaa93c440c0cfdfac4dc9ad7e6772"
+    },
+    {
+      "path": "docs/en/mission03_quant_research_20261108.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddae4297db1f67a1fffb8ca1b45a60f6d6055400"
+    },
+    {
+      "path": "docs/en/strat01_paper_infrastructure_20261108.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f823e68e15a4de1e8410e86360770ff1dbe91cb"
+    },
+    {
+      "path": "docs/fa/arz_v7_integration_20261111.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e52482f299f5d4e195595e903fa094cbe94a4ad"
+    },
+    {
+      "path": "docs/fa/mission03_quant_research_20261108.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88c7c5844db176c2e5dda3df320aab5735d54ad5"
+    },
+    {
+      "path": "docs/fa/strat01_paper_infrastructure_20261108.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa6f8811c6894296bf6bcce9de97f6fed32522cc"
+    },
+    {
+      "path": "ops/v7/apply_safety_fixes.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6623f9ff1fbadef11ac066c5eeafdfa2b337e80"
+    },
+    {
+      "path": "reports/parallel/data-recovery/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "350b5766d771332af1f249f02354c59deea1317f"
+    },
+    {
+      "path": "reports/parallel/data-recovery/baseline-20261108.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b5853d7c458b55e914bca4f70abb667c4172a18"
+    },
+    {
+      "path": "reports/parallel/data-recovery/verification.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d35ed72f5ab46e5ca0ed3e13cd35b850bf3376bf"
+    },
+    {
+      "path": "reports/parallel/execution-costs/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62aed50cc3822fc8dda5cec1a749f136247256ce"
+    },
+    {
+      "path": "reports/parallel/execution-costs/REPORT.fa.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60345ea2d4e11eaaebe23edb9924fec338bcbc0d"
+    },
+    {
+      "path": "reports/parallel/execution-costs/evidence.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adf95f94e5d2d8c71105236e2bb8f96714ffe0b0"
+    },
+    {
+      "path": "reports/parallel/execution-costs/sensitivity-summary.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ba3b8c236e44b2cf5c99f151c9375029180b905"
+    },
+    {
+      "path": "reports/parallel/master-integration/INDEPENDENT_AUDIT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5f71153d20a197638f19e38923fcd50aa5300c1"
+    },
+    {
+      "path": "reports/parallel/master-integration/INTEGRATION_CONTRACTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25400de87e27978ddd4d54dc49fb62fe71afade3"
+    },
+    {
+      "path": "reports/parallel/master-integration/REVIEW_RECORD_20261108.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fda1aa6ca4327312fdfafc282c3947a4560dfaa"
+    },
+    {
+      "path": "reports/parallel/master-integration/baseline_20261108.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7d1f72cc7c1ea0a47d180c07f5d71ece8851877"
+    },
+    {
+      "path": "reports/parallel/master-integration/saved_metric_recount_20261108.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "326860738d09e45e1bd8c6ba5c9599d1823959f1"
+    },
+    {
+      "path": "reports/parallel/quant-research/financial_evidence_20261108.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "289c06ee2e5e53e90f68892645cf9eb970052895"
+    },
+    {
+      "path": "reports/parallel/quant-research/input_manifest_20261108.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9ac8c1ebb481d41cbd74681c48846112e4d1fbe"
+    },
+    {
+      "path": "reports/parallel/quant-research/pinned_historical_inputs_20261108.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "626b4ae767301f2896b8c19224a6ba7e75c3f3cf"
+    },
+    {
+      "path": "reports/parallel/quant-research/saved_metric_gates_20261108.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e59999c28a956440c48df42c568d4ef743e57841"
+    },
+    {
+      "path": "reports/parallel/quant-research/scenario_ranking_20261108.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b18e8f52265d84f725d553be950a63871f74f701"
+    },
+    {
+      "path": "reports/parallel/quant-research/strategy_inventory_20261108.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdbc89b7ee13332527f581558d7994f06219e4f7"
+    },
+    {
+      "path": "reports/parallel/v7/decision-20261111.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3c6c56068752e8a8614895d2c4052f24e3303a6c"
+    },
+    {
+      "path": "reports/v8/FINAL_COST_FEASIBILITY.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35246010c6b6732a9c762c62c12a7ca5c66c94fe"
+    },
+    {
+      "path": "reports/v8/FINAL_DECISION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d8dfc33761a447839299401d6ccdd386a51ee53"
+    },
+    {
+      "path": "reports/v8/FINAL_PROFITABILITY.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "555ec2bf88c33638a52ece60a02f066e31502866"
+    },
+    {
+      "path": "reports/v8/FINAL_PROFITABILITY_REPORT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2fba2e1c075d62e84dad3f48e3a3dfa4e273d7a1"
+    },
+    {
+      "path": "reports/v8/FINAL_STRATEGY_CLASSIFICATIONS.csv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eed70bf21ea1f51bfc1307182cbe579edbbee7ed"
+    },
+    {
+      "path": "research/strat01/2026-11-08-mission03/future_experiments.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e7905bf9210387317feedf1b98a558054478dc8"
+    },
+    {
+      "path": "scripts/arz_master_integration_gate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef313de78af23e51479db1224b72208ffcf2ed17"
+    },
+    {
+      "path": "scripts/mission03_quant_reaudit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84d513928e0433a4879764f42a320cb7dd448d40"
+    },
+    {
+      "path": "scripts/strat01_data_recovery.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7119c29eb919b9f6b10d34befcc02835e77cd243"
+    },
+    {
+      "path": "scripts/strat01_execution_cost_report.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82a6be014cc0a766d88d48134534d9a2812abd02"
+    },
+    {
+      "path": "scripts/strat01_multi_paper.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d3a7712c165d03a3c3d4c0061c66c171aa817bc"
+    },
+    {
+      "path": "scripts/strat01_paper_backup.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f65da7fa07b1c42fcd75711c666422cf36a3e827"
+    },
+    {
+      "path": "scripts/strat01_paper_runtime.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15bc4bd3f81e6469103fa1272217faa0a1f42d78"
+    },
+    {
+      "path": "scripts/strat01_paper_sbom.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "893c919fdf7646932be11ad6884c881fdce2ca9f"
+    },
+    {
+      "path": "src/arz/execution_costs.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54db5ffc65f69e9bab0a39c22cfa65ee771cdacc"
+    },
+    {
+      "path": "tests/frozen_sources_v7.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa4af6d17dc21159dca945b452a5ded67d24d5fe"
+    },
+    {
+      "path": "tests/test_arz_master_integration_gate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "995248e05cd04acfa96fe65f365336c1da70ab14"
+    },
+    {
+      "path": "tests/test_arz_v7_regressions.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b9498f0e04fef0b780c8e54fe374c488aadb0da"
+    },
+    {
+      "path": "tests/test_execution_costs.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81135c105a2fa5a9ce0d982e5f2e36cf3b4353f5"
+    },
+    {
+      "path": "tests/test_mission03_quant_reaudit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56ba140d28a66d39ae6d9da9c49cff703e4e5176"
+    },
+    {
+      "path": "tests/test_strat01_collector_retries_mission01.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15dcffe1df3c5c32bedf7c5dfc91536dd66a66a6"
+    },
+    {
+      "path": "tests/test_strat01_data_recovery_mission01.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "827f72a30a6c16ca19c19c88ed7b33c6b6fd8243"
+    },
+    {
+      "path": "tests/test_strat01_multi_paper.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99770d1b70d4df1880e0e9afb5a766dd03939884"
+    },
+    {
+      "path": "tests/test_strat01_paper_backup.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c163513003ca25e77b96838cac4b586b4240bf8"
+    },
+    {
+      "path": "tests/test_strat01_paper_runtime.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e0f53ff09e0fd9f30fc16f8cc38675c45d99412"
+    },
+    {
+      "path": "tests/test_strat01_paper_synthetic_integration.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d8391d1779488cfe956a324ea808d9e75adc4c3"
+    },
+    {
+      "path": "tests/test_v7_paper_directory_fsync.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30548be87a0b095889b9f268df9abc7024ecbe07"
+    }
+  ]
+}

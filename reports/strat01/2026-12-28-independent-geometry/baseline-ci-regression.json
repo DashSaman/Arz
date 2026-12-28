@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scope": "baseline time-dependent fixture correction only; no runtime behavior change",
+  "initial_commit": "47b9ac4aae8c2faeff932b746c9367c116265a97",
+  "initial_failed_workflows": [
+    {
+      "run": 52190648551,
+      "job": 161389311529
+    },
+    {
+      "run": 52190648538,
+      "job": 161389311478
+    }
+  ],
+  "initial_full_test_methods": 1621,
+  "initial_failures": 4,
+  "initial_skips": 4,
+  "failed_cases": [
+    "test_unqualified_or_rejected_window_003",
+    "test_unqualified_or_rejected_window_011",
+    "test_unqualified_or_rejected_window_019",
+    "test_unqualified_or_rejected_window_027"
+  ],
+  "failure": "AssertionError: ValueError not raised; synthetic future dates had become historical",
+  "repair": "Pin synthetic actual clock to cutoff minus one and assert exact error; same independently reviewed correction as PR101",
+  "reference_commit": "47f91e45f88693ba36b05e98196dc2fe861dc72f",
+  "new_ci_pending": true,
+  "financial_decision": "NO-GO",
+  "live_trading": "DISABLED",
+  "capital_authorized_usd": 0
+}

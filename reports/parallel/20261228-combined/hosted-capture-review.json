@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "scope": "reviewed hosted capture concurrency protection; no financial or source-recovery claim",
+  "prior_combined_head": "57f8a051262872e1e60e326f50730cbc6cd46ac9",
+  "prior_combined_ci": [
+    {
+      "id": 52191315263,
+      "name": "Research-only checks",
+      "conclusion": "success"
+    },
+    {
+      "id": 52191315218,
+      "name": "ARZ V7 offline integration verification",
+      "conclusion": "success"
+    },
+    {
+      "id": 52191315222,
+      "name": "STRAT-01 offline paper infrastructure",
+      "conclusion": "success"
+    },
+    {
+      "id": 52191315217,
+      "name": "Arz offline-only tests",
+      "conclusion": "success"
+    },
+    {
+      "id": 52191315215,
+      "name": "STRAT-01 Frozen S0 source and future OOS preflight",
+      "conclusion": "success"
+    },
+    {
+      "id": 52191315296,
+      "name": "STRAT-01 independent Base identity and first-seen observations",
+      "conclusion": "success"
+    },
+    {
+      "id": 52191315247,
+      "name": "Arz local collector operational HTML dashboard (NO-GO)",
+      "conclusion": "success"
+    },
+    {
+      "id": 52191315214,
+      "name": "ARZ M01 immutable Base H4 coverage (offline NO-GO)",
+      "conclusion": "success"
+    },
+    {
+      "id": 52191315245,
+      "name": "Arz collector release recovery and isolated container checks",
+      "conclusion": "success"
+    }
+  ],
+  "prior_combined_full_test_methods": 1722,
+  "prior_combined_skipped": 4,
+  "prior_combined_failures": 0,
+  "review_finding": "Scheduled and manual capture triggers had separate concurrency groups. Queued runs could read stale original source snapshots and both probe.",
+  "changes": [
+    "Common readonly-capture concurrency group for schedule and manual dispatch",
+    "Manual capture restricted to main ref",
+    "Refuse stale event checkout versus freshly fetched main before any source-request step",
+    "Static workflow regression guards"
+  ],
+  "limitations": [
+    "A failed transport before retention is not counted in the archive-based provider cooldown",
+    "GitHub scheduling may still miss slots; no independent host or durable cross-host request cap",
+    "No source restoration, backfill, paper day or investment approval"
+  ],
+  "future_ci": "pending exact repaired head",
+  "financial_decision": "NO-GO",
+  "live_trading": "DISABLED",
+  "capital_authorized_usd": 0
+}
