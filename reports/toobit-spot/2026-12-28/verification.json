@@ -1,0 +1,53 @@
+{
+  "actual_profit_proven": false,
+  "actual_toobit_api_market_calls": 0,
+  "authorized_capital_quote": 0,
+  "classification": "OFFLINE_SYNTHETIC_TESTS_AND_PUBLIC_DOCUMENTS_ONLY_NOT_PERMISSION_OR_RETURNS",
+  "compileall_passed": true,
+  "file_hashes": {
+    "docs/en/toobit_spot_due_diligence_20261228.md": {
+      "bytes": 11946,
+      "sha256": "8c35d70583a251ea8e13262180cce5dda78ca7ec7dabd75668220cec9e45af0f"
+    },
+    "docs/fa/toobit_spot_due_diligence_20261228.md": {
+      "bytes": 12290,
+      "sha256": "045041383fd86cc91eb171fe785cfd309ac1976fa83b140703b30b579528f49b"
+    },
+    "reports/toobit-spot/2026-12-28/documentation-review.json": {
+      "bytes": 3358,
+      "sha256": "8c451a559f37fe35f90de82cf60bb246a06fda8f24d7716f39d33221b93700d9"
+    },
+    "reports/toobit-spot/2026-12-28/synthetic-book-evidence.json": {
+      "bytes": 2027,
+      "sha256": "ec45f27bd76f4d9f0ed24f420bcbbf1f5810e46ee16173d23be3876e8bbbf88e"
+    },
+    "reports/toobit-spot/2026-12-28/synthetic-book-result.json": {
+      "bytes": 27866,
+      "sha256": "22f66cb89c9ab6a2e3611ae746fcd2589fa5c8a0456c50f2eaf67836d83e8125"
+    },
+    "scripts/strat01_toobit_spot_cost.py": {
+      "bytes": 719,
+      "sha256": "186e569924cdfd128857b710f30f275c94996f5142ba1e0ab258e9cc4d618d42"
+    },
+    "src/arz/spot_book_model.py": {
+      "bytes": 11629,
+      "sha256": "de0ce9c18c836c60d0b1e41bf9bf7b0e6911259793d9eeb7c867ef87c525d34e"
+    },
+    "src/arz/toobit_spot_evidence.py": {
+      "bytes": 13768,
+      "sha256": "7858febd817294844295c0acc5caff1cb38da402a4a20016a5bd427e821364e3"
+    },
+    "tests/test_toobit_spot_evidence.py": {
+      "bytes": 11011,
+      "sha256": "65b44e72028ea7f412f77f3f5e9111a64f1e976e3de6cade58401ec2d96e7e9c"
+    }
+  },
+  "financial_decision": "NO-GO",
+  "live_trading": "DISABLED",
+  "no_network_code_or_order_endpoint": true,
+  "synthetic_cli_result_repeat_byte_identical": true,
+  "synthetic_tests_failed": 0,
+  "synthetic_tests_passed": 31,
+  "toobit_account_calls": 0,
+  "venue_activation": "DISABLED"
+}

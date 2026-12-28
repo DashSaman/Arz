@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "id": "ARZ-GENERIC-INTRADAY-SPOT-HYPOTHESES-2026-12-28-V1",
+  "classification": "FROZEN_BEFORE_NEW_RULE_OUTCOMES_ON_KNOWN_HISTORICAL_SOURCES_NOT_UNTOUCHED_OOS",
+  "rationale": "Four deliberately distinct generic technical trading concepts; not proprietary copies and no claims of a famous trader's endorsement or achieved results. More frequent than prior weekly or daily studies, designed to test cycle count and friction sensitivity, not guarantee profits. Fixed round-number hypotheses selected without new rule performance.",
+  "source_specs": {
+    "COINBASE_PRIMARY_SPOT_USD_1H": {
+      "class": "CEX_PROXY",
+      "asset_map": {
+        "WETH": "ETH-USD",
+        "cbBTC": "BTC-USD"
+      },
+      "bar_seconds": 3600,
+      "file_sha256": {
+        "BTC-USD.gap.1.json": "dcde898917599358549e86f6da1ad500fb54e29f47ebfba0975128e902648fca",
+        "BTC-USD.gap.2.json": "94ad0f3407d62ec80091e5877ec8f776b5c1cc62d5fc7d48ca46f31d1f96714b",
+        "BTC-USD.hourly.1.csv": "c3cf205630d9ea62d581b2cf35cfb8c80dfe48cc530ea86fe7bfa908eadba531",
+        "BTC-USD.hourly.1.meta.json": "27680628f151605ced157e6bad04e62a21ca653e31dc5f46c58c7519fdf70637",
+        "BTC-USD.hourly.2.csv": "d28b49f769cb4c160d7aee5d3ccd72006349c7f7e8b37005f0a9405ca997422e",
+        "BTC-USD.hourly.2.meta.json": "8dc8d72a12608a50ee477e4489adc6726f55fcfd1d8cf484470eab3a954a3bfc",
+        "BTC-USD.hourly.3.csv": "5cb16e6573382a125b8d513808954cb6a103d05475a57b8abf27461a98d11feb",
+        "BTC-USD.hourly.3.meta.json": "625385f3301a306a72126b928199a59532837963adc440c16f6944ab5bc68134",
+        "ETH-USD.gap.1.json": "1f656f2af0b797670780cb8c0db019f882e98e67d959c4ec25862125cdd7bd66",
+        "ETH-USD.gap.2.json": "d9b313e73e7aafb09d62d49b8de6072779b6b5afa5175665162ff5b6ae97e1dd",
+        "ETH-USD.hourly.1.csv": "8510825382544d22f13dcf947caef08de5c01e5b3a8bae3a0f5e5e103727f126",
+        "ETH-USD.hourly.1.meta.json": "7f6dd03a130ea358e6fdc703b04978791dc0e4b59737b500de12cce45f9ccb33",
+        "ETH-USD.hourly.2.csv": "0ed7ccb2348d74c44bfa2646930bb60a02dbabe35a328d401771f99be2ebef4f",
+        "ETH-USD.hourly.2.meta.json": "b6aabe50afd604ca4daacd56436097f2f72f58d3bb70b0eebdb6848714eda511",
+        "ETH-USD.hourly.3.csv": "5ac01e393d2176dbc9fbe58bae2d12f1aa2e753aab99e7be02118f6a3f30722f",
+        "ETH-USD.hourly.3.meta.json": "d3648ad2782a1f7f92259534987d56d19d6e0c4ee0d9d046eb80b98929d73a58"
+      },
+      "loader_sha256": "199de6f84647b29b9e5684b9b3534dddf6c9213b89511920e4458740d6ccbda7",
+      "exclude_missing_or_zero_volume_hours": true,
+      "known_synchronized_absent_hours": [
+        "2026-05-08T05:00:00Z",
+        "2026-12-19T17:00:00Z"
+      ],
+      "known_synchronized_zero_volume_hours": [
+        "2026-05-08T02:00:00Z",
+        "2026-05-08T03:00:00Z",
+        "2026-05-08T04:00:00Z",
+        "2026-05-08T06:00:00Z"
+      ]
+    },
+    "NATIVE_BASE_4H": {
+      "class": "BASE_DEX_CANDLES_UNVERIFIED",
+      "bar_seconds": 14400,
+      "csv_sha256": "0d6e9aebff641b1e7cb929e35fc5903cc8b0efe55e595eaab93e680bb1cd46cf",
+      "manifest_sha256": "72e5d09e405d396f5da1b87fdb61c99362efe09f5df8713c0a5794fcf3480dc9",
+      "native_ohlc_anomalies_known": true
+    },
+    "BINANCE_LABELLED_MIRROR_4H": {
+      "class": "CEX_PROXY",
+      "bar_seconds": 14400,
+      "csv_sha256": "c7caace04fb3dcc952a53e04a4c90b10e4c9381af031ae295531c9fae46707f0",
+      "manifest_sha256": "60253b26d69e1c61503c956337ffc9016c3fbf9ce4daffe411de9eed1e454924",
+      "third_party_price_proxy_not_primary": true
+    }
+  },
+  "legacy_loader_sha256": "6f690e1fd919a20841060d8fcb4c8af0a49d9702fe97a74312d1a0c8c4917b19",
+  "fixed_nonoverlapping_score_windows": [
+    {
+      "source": "COINBASE_PRIMARY_SPOT_USD_1H",
+      "id": "CB_H1",
+      "start": "2026-02-02",
+      "end": "2026-05-08"
+    },
+    {
+      "source": "COINBASE_PRIMARY_SPOT_USD_1H",
+      "id": "CB_H2",
+      "start": "2026-05-13",
+      "end": "2026-12-19"
+    },
+    {
+      "source": "NATIVE_BASE_4H",
+      "id": "DEX_H1",
+      "start": "2026-03-01",
+      "end": "2026-07-01"
+    },
+    {
+      "source": "NATIVE_BASE_4H",
+      "id": "DEX_H2",
+      "start": "2026-07-01",
+      "end": "2026-12-28"
+    },
+    {
+      "source": "BINANCE_LABELLED_MIRROR_4H",
+      "id": "MIRROR_2021_2022",
+      "start": "2021-01-01",
+      "end": "2023-01-01"
+    },
+    {
+      "source": "BINANCE_LABELLED_MIRROR_4H",
+      "id": "MIRROR_2023_2025",
+      "start": "2023-01-01",
+      "end": "2026-01-01"
+    }
+  ],
+  "window_semantics": "Independent starting $100 simulation per fixed nonoverlap window, not continuous across windows or compounded across gaps. Same UTC daily log accounting. Known data; no fitting or holdout claims. Coinbase boundaries only coverage-based: 96h warmup and complete UTC day rounding; exact first two known long segments, remaining late December too short (predeclared minimum 60 scored days). 4h sources fixed temporal windows chosen before new performance, 96-bar warmup required. Any coverage gap refuses complete window, no interpolation. Bar-based rules differ in calendar horizon on 1h versus 4h, portability diagnostic not matched venue causal comparison. Native close/open anomalies still count; no performance-based filtering.",
+  "warmup_bars": 96,
+  "candidates": {
+    "rsi_recovery_trend": {
+      "entry": "Simple RSI(6 bar), previous <=30 and current >30; current close > SMA(48). Rank by current RSI improvement descending.",
+      "exit": "RSI >=60 or close <= SMA(48) or held 12 bars.",
+      "rationale": "Mean reversion recovery, conditioned on positive intermediate trend; not Wilder smoothing."
+    },
+    "z_recovery_trend": {
+      "entry": "Current close z-score versus prior 24 closes (population standard deviation); previous z <= -1.5 and current z > previous z; close > SMA(72). Rank by z improvement.",
+      "exit": "z >=0 or close <= SMA(72) or held 12 bars.",
+      "rationale": "Price recovery toward local mean in established trend; explicit finite z."
+    },
+    "donchian_close_24_12": {
+      "entry": "Latest close strictly above max previous 24 closes. Rank relative excess over channel.",
+      "exit": "Latest close strictly below min previous 12 closes or held 24 bars.",
+      "rationale": "Short-horizon channel breakout with finite holding cap; close-only, not a Turtle implementation."
+    },
+    "trend_pullback_cross": {
+      "entry": "Close now > SMA(12), previous close <= its SMA(12); previous two closes declined; latest close > close 72 bars back. Rank 72-bar simple return.",
+      "exit": "Close <= SMA(12) or 72-bar return <=0 or held 16 bars.",
+      "rationale": "Short moving-average reclaim after pullback within positive longer trend."
+    }
+  },
+  "indicator_rules": "Each signal uses only 96 completed closes. SMA includes latest close, channels and z-score reference exclude latest. RSI is arithmetic mean gain/loss ratio over exactly 6 changes; no movement=50, no losses with gains=100. If z std=0 then z=0. Ranking tie configured WETH then cbBTC. No parameter tuning, shorting, or leverage.",
+  "benchmarks": [
+    "cash_only",
+    "hold_WETH_passive",
+    "hold_cbBTC_passive"
+  ],
+  "execution": "One long position only, no rotation; boundary t receives completed prior bars only. Execute pending suggestion exclusively next bar open t+STEP, a full-bar delay. At most one instruction outstanding. Cancel pending buys if stop triggered. After sell no same-open buy. Track buy time; held bars measured from actual fill boundary to signal. Passive buys scheduled from first score boundary, no stop; explicit mark of unrealized ending inventory, no terminal fictitious liquidation.",
+  "initial_account_usd": 100,
+  "fraction_of_cash": 0.2,
+  "max_all_in_buy_usd": 20,
+  "cash_reserve_usd": 10,
+  "minimum_all_in_usd": 5,
+  "soft_account_drawdown_lock": 0.08,
+  "hard_observed_open_close_dd_gate": 0.1,
+  "exit_cost_adjusted_equity_mark": true,
+  "actual_intrabar_fills_not_modeled": true,
+  "assumed_costs_per_leg": {
+    "spot_low": {
+      "relative": 0.001,
+      "fixed_usd": 0
+    },
+    "spot_mid": {
+      "relative": 0.0025,
+      "fixed_usd": 0.02
+    },
+    "spot_stress": {
+      "relative": 0.005,
+      "fixed_usd": 0.05
+    }
+  },
+  "cost_scope": "Hypothetical spot all-in friction proxies, not observed Toobit fees or spreads, impact, rounding/minimums or native gas. Stress deliberately above low proportional assumption; use identical scenarios across all sources for frank portability stress.",
+  "statistical_diagnostics": {
+    "daily_geometric_whole_account": true,
+    "closed_cycles_min": 100,
+    "pf_min": 1.5,
+    "dd_max": 0.1,
+    "both_block_lowers_positive": true,
+    "blocks": [
+      7,
+      30
+    ],
+    "reps_each": 20000,
+    "min_days_per_block": 4,
+    "seed": 20261228,
+    "multiplicity": 144,
+    "comparison_count_explanation": "6 disjoint-scoring windows x4 candidates x3 assumed costs x2 block lengths, includes skips. Corrects family only, not previously attempted historical families. Descriptive only."
+  },
+  "planned_rows": 126,
+  "planned_candidate_rows": 72,
+  "planned_benchmark_rows": 54,
+  "selection": "No winner ranking, no parameter adjustment, report every candidate, cost, benchmark, and refusal. Joint conjunction across all six windows and all costs, count evidence; not investment approval.",
+  "no_lookahead": true,
+  "no_raw_source_prices_redistributed": true,
+  "financial_decision": "NO_GO",
+  "live_trading": "DISABLED",
+  "authorized_capital_usd": 0,
+  "profitability_proved": false,
+  "untouched_oos_verified": false,
+  "verified_execution_costs": false,
+  "independent_closed_cycles_verified": false,
+  "qualified_prospective_days": 0,
+  "toobit_scope": "No Toobit market observations or executable quotes in this freeze; additional independently received Toobit source can only be evaluated under separate pre-outcome coverage receipt and unmodified strategy implementation; no transferability or live approval."
+}

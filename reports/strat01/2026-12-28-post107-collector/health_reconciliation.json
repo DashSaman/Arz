@@ -1,0 +1,215 @@
+{
+  "actual_clock_preflight": {
+    "actual_wall_clock_utc": "2026-12-28T01:34:19+00:00",
+    "capture": false,
+    "classification": "RUNTIME_SLOT_PREFLIGHT_NOT_MARKET_DATA",
+    "decision": "PAIR_SOURCE_OUTAGE_COOLDOWN",
+    "existing_longest_contiguous_timely": 5,
+    "existing_source_file_count": 275,
+    "existing_valid_paired_bar_count": 125,
+    "financial_decision": "NO-GO",
+    "live_trading": "DISABLED",
+    "matching_timely_source_files": [],
+    "operational_lag_diagnostic_seconds": 3600,
+    "qualifying_paper_days": 0,
+    "read_only_quoter_is_filled_order": false,
+    "real_capital_authorized_usd": 0,
+    "schema_version": 1,
+    "source_health": {
+      "cause_of_missing_market_data_proven": false,
+      "classification": "PAIR_SOURCE_AVAILABILITY_DIAGNOSTIC_NOT_MARKET_DATA",
+      "cooldown_seconds": 86400,
+      "distinct_failed_slots_after_last_pair": 52,
+      "earliest_same_source_recheck_unix": 1798491751,
+      "last_complete_paired_observation_unix": 1796892874,
+      "last_retained_observation_unix": 1798405351,
+      "outage_trigger_distinct_slots": 6,
+      "replacement_provider_authorized": false,
+      "state": "PAIR_SOURCE_OUTAGE_COOLDOWN"
+    },
+    "source_publication_independently_verified": false,
+    "target_bar_closed_at_unix": 1798416000,
+    "target_bar_start_unix": 1798401600
+  },
+  "actual_main_commit": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+  "alternative_prior_typed_evidence": {
+    "assets": [
+      {
+        "asset": "WETH",
+        "head_observed_at_ms": 1798418554115,
+        "pool": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "quote": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "record_count_in_historical_page": 1000,
+        "reported_age_after_target_close_seconds": 2554.115,
+        "selected_row_sha256": "10c501c7e20028ee030fbfb84ea50401e50f625faf8e59e1862125fb580fe705",
+        "selected_target_open_utc": "2026-12-27T20:00:00Z",
+        "token": "0x4200000000000000000000000000000000000006",
+        "typed_metadata_sha256": "b9ddf34e17711a5ce080f039fbd24c3b3f0994e22980ea6be8328cf85c45f324",
+        "typed_page_sha256": "d0a6c18279936fbec2a7d7cbd62e165980c487300967521d33cf5a9dc2e93ba6",
+        "within_1h_diagnostic": true
+      },
+      {
+        "asset": "cbBTC",
+        "head_observed_at_ms": 1798418554358,
+        "pool": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "quote": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "record_count_in_historical_page": 1000,
+        "reported_age_after_target_close_seconds": 2554.358,
+        "selected_row_sha256": "e1ec060fdf4e127f6d7fe745b01774f6f517c90ff5da33e55c2910bb4d4ff8f5",
+        "selected_target_open_utc": "2026-12-27T20:00:00Z",
+        "token": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+        "typed_metadata_sha256": "af33dffdb9186daa1fa3e24b8e16d2bc7be280de72d4b80f0c43f09337679a08",
+        "typed_page_sha256": "dd8ea7dc8626a317b06d8c0f127d31360dd24e2a2f096d075eb03aaf917dd174",
+        "within_1h_diagnostic": true
+      }
+    ],
+    "both_exact_target_rows_present": true,
+    "both_reported_within_one_hour": true,
+    "classification": "EARLIER_RETAINED_TYPED_INDEXED_SOURCE_TIMING_DIAGNOSTIC_NOT_NEW_PROSPECTIVE_DATA",
+    "current_live_endpoint_probed": false,
+    "execution_costs_verified": false,
+    "financial_decision": "NO-GO",
+    "full_swap_log_completeness_verified": false,
+    "live_trading": "DISABLED",
+    "not_registered_post107_shadow_observation": true,
+    "observed_at_is_provider_connector_reported_not_independent_host_clock": true,
+    "paper_qualified_days": 0,
+    "raw_upstream_http_bytes_verified": false,
+    "real_capital_authorized_usd": 0,
+    "same_candle_semantics_as_legacy_proven": false,
+    "target_closed_at_utc": "2026-12-28T00:00:00Z"
+  },
+  "asof_utc": "2026-12-28T01:34:19Z",
+  "cause_beyond_recorded_empty_body_and_errors_proven": false,
+  "classification": "COLLECTOR_ARCHIVE_HEALTH_OFFLINE_NO_SOURCE_QUERY",
+  "control_observation": {
+    "actual_wall_clock_utc": "2026-12-28T01:34:19+00:00",
+    "classification": "CONTROL_OBSERVATION_NOT_MARKET_SOURCE_NOT_PAPER",
+    "decision": "PAIR_SOURCE_OUTAGE_COOLDOWN",
+    "execution_costs_verified": false,
+    "financial_decision": "NO-GO",
+    "live_trading": "DISABLED",
+    "paper_qualified_days": 0,
+    "prospective_observation_qualified": false,
+    "real_capital_authorized_usd": 0,
+    "reason": "NO_NEW_SOURCE_QUERY_CONTROL_ONLY",
+    "shadow_market_receipt_created": false,
+    "source_bar_created": false,
+    "target_bar_start_unix": 1798401600
+  },
+  "cooldown_recheck_earliest_utc": "2026-12-28T21:02:31Z",
+  "current_main_tree_metadata_sha256": "9457aa4e58aecded3a81f6b11d7778079bbd1125bd9ca0909fb7aedfedf4dd74",
+  "current_main_tree_verified": true,
+  "distinct_complete_pairs": 125,
+  "distinct_timely_pairs": 43,
+  "execution_costs_verified": false,
+  "financial_decision": "NO-GO",
+  "latest_capture_utc": "2026-12-27T21:02:31Z",
+  "latest_complete_bar_close_utc": "2026-12-10T08:00:00Z",
+  "latest_complete_pair_observed_at_utc": "2026-12-10T08:54:34Z",
+  "limitations": [
+    "Empty-body digest is retained collector evidence, not independently retained original HTTP transport bytes or provider outage root-cause proof.",
+    "Base RPC informational quotes are not delayed follower BUY and SELL execution evidence.",
+    "Current preflight determines no-capture based on its exact state. A future clock after cooldown is not evidence that a provider became reliable or allowed.",
+    "No price bars are fabricated or carried forward. Toobit spot market data and order execution are economically and operationally separate from Base DEX source."
+  ],
+  "live_trading": "DISABLED",
+  "longest_complete_pairs": 5,
+  "longest_timely_pairs": 5,
+  "no_live_market_requests_in_this_analysis": true,
+  "outage_since_last_successful_pair_seconds": 1528785,
+  "paper_qualified_days": 0,
+  "paper_shadow_source_only_registration_distinct_from_actual_fills": true,
+  "pinned_list_sha256": "963c75c28d2d13ce82bc1ec7d6fada3ab9a4dd90dd482521e57dbe47a86ad7c9",
+  "prior_source_pin_commit": "9843ccd2eb640a4c81c88b97903afe43bedc6c3c",
+  "real_capital_authorized_usd": 0,
+  "recorded_explicit_stop_codes": [
+    "BoundedError:HTTP_403",
+    "BoundedError:HTTP_429",
+    "BoundedError:HTTP_529",
+    "BoundedError:OVERSIZE_RESPONSE",
+    "BoundedError:PROVIDER_ACCESS_STOPPED"
+  ],
+  "replacement_source_authorized": false,
+  "repo": "DashSaman/Arz",
+  "saved_preflight_sha256": "8a2d6565a3e426b739803f14c776e94c237758652763184f607cea9ce9fab662",
+  "schema_version": 1,
+  "scopes": {
+    "all": {
+      "attempts": 275,
+      "base_rpc_errors": {
+        "ValueError:Not a completed Base post-cutoff head": 6
+      },
+      "candle_errors": {
+        "WETH|BoundedError:HTTP_500": 8,
+        "cbBTC|BoundedError:HTTP_500": 8,
+        "cbBTC|BoundedError:TimeoutError": 1
+      },
+      "candles": {
+        "WETH|MISSING_CANDLE_AMBIGUOUS": 87,
+        "WETH|RECORDED_SHA256_EMPTY_BODY": 87,
+        "WETH|SINGLE_BAR_FIRST_SEEN_POTENTIALLY_DELAYED": 180,
+        "WETH|UNAVAILABLE": 8,
+        "cbBTC|MISSING_CANDLE_AMBIGUOUS": 87,
+        "cbBTC|RECORDED_SHA256_EMPTY_BODY": 87,
+        "cbBTC|SINGLE_BAR_FIRST_SEEN_POTENTIALLY_DELAYED": 179,
+        "cbBTC|UNAVAILABLE": 9
+      },
+      "complete_files": 179,
+      "explicit_access_stop_errors": {},
+      "network_cost_errors": {
+        "BoundedError:INVALID_RPC_RESPONSE": 9
+      },
+      "quote_errors": {
+        "WETH|BoundedError:INVALID_RPC_RESPONSE": 18,
+        "cbBTC|BoundedError:INVALID_RPC_RESPONSE": 10
+      },
+      "quotes": {
+        "WETH|READ_ONLY_SNAPSHOT_NOT_ORDER": 251,
+        "WETH|UNAVAILABLE": 18,
+        "cbBTC|READ_ONLY_SNAPSHOT_NOT_ORDER": 259,
+        "cbBTC|UNAVAILABLE": 10
+      },
+      "target_slots": 181,
+      "timely_files": 43
+    },
+    "current_outage_after_last_pair": {
+      "attempts": 90,
+      "base_rpc_errors": {
+        "ValueError:Not a completed Base post-cutoff head": 2
+      },
+      "candle_errors": {
+        "WETH|BoundedError:HTTP_500": 8,
+        "cbBTC|BoundedError:HTTP_500": 8
+      },
+      "candles": {
+        "WETH|MISSING_CANDLE_AMBIGUOUS": 82,
+        "WETH|RECORDED_SHA256_EMPTY_BODY": 82,
+        "WETH|UNAVAILABLE": 8,
+        "cbBTC|MISSING_CANDLE_AMBIGUOUS": 82,
+        "cbBTC|RECORDED_SHA256_EMPTY_BODY": 82,
+        "cbBTC|UNAVAILABLE": 8
+      },
+      "complete_files": 0,
+      "explicit_access_stop_errors": {},
+      "network_cost_errors": {
+        "BoundedError:INVALID_RPC_RESPONSE": 8
+      },
+      "quote_errors": {
+        "WETH|BoundedError:INVALID_RPC_RESPONSE": 15,
+        "cbBTC|BoundedError:INVALID_RPC_RESPONSE": 8
+      },
+      "quotes": {
+        "WETH|READ_ONLY_SNAPSHOT_NOT_ORDER": 73,
+        "WETH|UNAVAILABLE": 15,
+        "cbBTC|READ_ONLY_SNAPSHOT_NOT_ORDER": 80,
+        "cbBTC|UNAVAILABLE": 8
+      },
+      "target_slots": 52,
+      "timely_files": 0
+    }
+  },
+  "source_manifest_files": 275,
+  "source_permission_inferred_from_absence_of_stop": false,
+  "source_tree_matches_prior_pin": true
+}

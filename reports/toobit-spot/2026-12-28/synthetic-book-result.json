@@ -1,0 +1,782 @@
+{
+  "account_or_region_eligibility_verified": false,
+  "actual_api_trading_approval_verified": false,
+  "actual_fee_asset": null,
+  "actual_maker_fee_rate": null,
+  "actual_net_pnl_quote": null,
+  "actual_taker_fee_rate": null,
+  "actual_total_cost_quote": null,
+  "additional_unknown_costs": [
+    "actual_account_commission_tier_asset_precision",
+    "post_observation_depth_changes_slippage_rejects",
+    "deposits_withdrawals_network_conversion",
+    "custody_operational_and_other_charges"
+  ],
+  "api_zero_fee_promotion_applies": false,
+  "authorized_capital_quote": 0,
+  "base_asset": "ETH",
+  "budget_quote": {
+    "decimal_display": "20.000000000000000000",
+    "fraction": "20"
+  },
+  "buy_evidence": {
+    "book_age_at_receipt_ms": 80,
+    "book_body_sha256": "4ce9e534e75e6ea42952ae2cae82f1480aa97ba5e0abb6e030cfb8b240acdc35",
+    "book_latency_ms": 100,
+    "book_matching_time_ms": 1798416060020,
+    "book_received_ms": 1798416060100,
+    "book_request_sent_ms": 1798416060000,
+    "book_source_url": "https://api.toobit.com/quote/v1/depth?symbol=ETHUSDT&limit=100",
+    "effective_min_notional_quote": {
+      "decimal_display": "10.000000000000000000",
+      "fraction": "10"
+    },
+    "filters_present": [
+      "LOT_SIZE",
+      "MARKET_TRADING",
+      "MIN_NOTIONAL",
+      "OPEN_QUOTE",
+      "PRICE_FILTER",
+      "TRADE_AMOUNT"
+    ],
+    "market_price_band_latest_trade_reference_unverified": true,
+    "market_restriction_schedule_if_present": [
+      0,
+      0
+    ],
+    "max_base_quantity": {
+      "decimal_display": "2000.000000000000000000",
+      "fraction": "2000"
+    },
+    "max_notional_quote": {
+      "decimal_display": "1000000.000000000000000000",
+      "fraction": "1000000"
+    },
+    "min_base_quantity": {
+      "decimal_display": "0.001000000000000000",
+      "fraction": "1/1000"
+    },
+    "qty_step": {
+      "decimal_display": "0.001000000000000000",
+      "fraction": "1/1000"
+    },
+    "rules_body_sha256": "1bddcb0664f1af04eaa4a79f853946562c156546cd05ecd9641fe64b8dd48639",
+    "rules_server_time_ms": 1798416059050,
+    "rules_source_url": "https://api.toobit.com/api/v1/exchangeInfo",
+    "signal_claim_unattested": null,
+    "spread": {
+      "absolute_spread_quote_per_base": {
+        "decimal_display": "1.000000000000000000",
+        "fraction": "1"
+      },
+      "ask_level_count": 2,
+      "best_ask": {
+        "decimal_display": "2000.000000000000000000",
+        "fraction": "2000"
+      },
+      "best_bid": {
+        "decimal_display": "1999.000000000000000000",
+        "fraction": "1999"
+      },
+      "bid_level_count": 2,
+      "mid": {
+        "decimal_display": "1999.500000000000000000",
+        "fraction": "3999/2"
+      },
+      "relative_spread_bps": {
+        "decimal_display": "5.001250312578144536",
+        "fraction": "20000/3999"
+      }
+    },
+    "tick_size": {
+      "decimal_display": "0.010000000000000000",
+      "fraction": "1/100"
+    }
+  },
+  "campaign_end_utc_date": "2027-03-26",
+  "campaign_extension_source": "https://www.toobit.com/en-US/blog/zero-fee-spot-trading-stays-on-toobit-into-2027",
+  "campaign_source": "https://www.toobit.com/en-US/announcement/enjoy-0-maker-and-taker-fees-on-spot-pairs",
+  "causal_signal_claim_proven": false,
+  "classification": "OFFLINE_SCHEMA_EVIDENCE_AND_HYPOTHETICAL_BOOK_WALK_NOT_TRADING",
+  "compound_profit_verified": false,
+  "double_fee_only_not_double_all_in_cost": true,
+  "fee_policy_source": "https://www.toobit.com/support/spot-trading-fees-faqs",
+  "financial_decision": "NO-GO",
+  "full_market_order_rules_verified": false,
+  "immediate_book_walk_taker_only": true,
+  "live_trading": "DISABLED",
+  "maker_execution_modeled": false,
+  "maker_queue_or_fill_evidence": false,
+  "mode": "STATIC_SNAPSHOT_DIAGNOSTIC",
+  "network_access_performed": false,
+  "profile": "SYNTHETIC_TEST_ONLY",
+  "provider_provenance_or_clock_independently_authenticated": false,
+  "public_approved_api_fixed_maker_rate_fraction": "3/4000",
+  "public_approved_api_fixed_taker_rate_fraction": "1/1000",
+  "public_promotion_eligible_pair_fee_rate_fraction": "0",
+  "public_standard_vip0_maker_rate_fraction": "3/4000",
+  "public_standard_vip0_taker_rate_fraction": "1/1000",
+  "quote_asset": "USDT",
+  "regional_terms_review_status": "RESTRICTED_REGIONS_INCLUDE_EUROPE_AND_IRAN_CURRENT_ELIGIBILITY_UNKNOWN",
+  "scenarios": [
+    {
+      "actual_commission": null,
+      "basic_price_lot_notional_filters_compatible": true,
+      "budget_quote": {
+        "decimal_display": "20.000000000000000000",
+        "fraction": "20"
+      },
+      "buy": {
+        "depth_impact_beyond_best_quote": {
+          "decimal_display": "0.005000000000000000",
+          "fraction": "1/200"
+        },
+        "depth_levels_consumed": 2,
+        "filled_base_quantity_assumed": {
+          "decimal_display": "0.009000000000000000",
+          "fraction": "9/1000"
+        },
+        "gross_quote_before_commission": {
+          "decimal_display": "18.005000000000000000",
+          "fraction": "3601/200"
+        },
+        "modeled_base_commission": {
+          "decimal_display": "0.000000000000000000",
+          "fraction": "0"
+        },
+        "modeled_gross_quote_debit_before_commission": {
+          "decimal_display": "18.010000000000000000",
+          "fraction": "1801/100"
+        },
+        "modeled_quote_commission": {
+          "decimal_display": "0.020000000000000000",
+          "fraction": "1/50"
+        },
+        "modeled_total_quote_debit": {
+          "decimal_display": "18.030000000000000000",
+          "fraction": "1803/100"
+        },
+        "quoted_shadow_base_after_assumed_buy_fee": {
+          "decimal_display": "0.009000000000000000",
+          "fraction": "9/1000"
+        },
+        "spread_cost_vs_snapshot_mid": {
+          "decimal_display": "0.004500000000000000",
+          "fraction": "9/2000"
+        },
+        "total_book_shortfall_vs_mid": {
+          "decimal_display": "0.009500000000000000",
+          "fraction": "19/2000"
+        },
+        "vwap_quote_per_base": {
+          "decimal_display": "2000.555555555555555556",
+          "fraction": "18005/9"
+        },
+        "worst_consumed_price": {
+          "decimal_display": "2001.000000000000000000",
+          "fraction": "2001"
+        }
+      },
+      "buy_fee_asset_assumption": "QUOTE",
+      "classification": "HYPOTHETICAL_TAKER_BOOK_WALK_NOT_FILL_OR_VERIFIED_COST",
+      "fill_verified": false,
+      "full_market_order_rules_verified": false,
+      "hypothetical_quote_cash_after_pair": {
+        "decimal_display": "19.930000000000000000",
+        "fraction": "1993/100"
+      },
+      "hypothetical_quote_cash_delta_after_modeled_commissions_not_all_costs": {
+        "decimal_display": "-0.070000000000000000",
+        "fraction": "-7/100"
+      },
+      "name": "APPROVED_API_PUBLISHED_TAKER_QUOTE_FEE_HYPOTHESIS",
+      "net_after_all_costs": null,
+      "rate_buy_fraction": "1/1000",
+      "rate_sell_fraction": "1/1000",
+      "remaining_base_dust_unvalued": {
+        "decimal_display": "0.000000000000000000",
+        "fraction": "0"
+      },
+      "rounding_assumption": "Per-leg gross quote rounded up BUY/down SELL and scenario commissions rounded up to supplied quanta; actual fee asset/rounding unknown.",
+      "sell": {
+        "depth_impact_beyond_best_quote": {
+          "decimal_display": "0.004000000000000000",
+          "fraction": "1/250"
+        },
+        "depth_levels_consumed": 2,
+        "filled_base_quantity_assumed": {
+          "decimal_display": "0.009000000000000000",
+          "fraction": "9/1000"
+        },
+        "gross_quote_before_commission": {
+          "decimal_display": "17.987000000000000000",
+          "fraction": "17987/1000"
+        },
+        "modeled_gross_quote_credit_before_commission": {
+          "decimal_display": "17.980000000000000000",
+          "fraction": "899/50"
+        },
+        "modeled_quote_commission": {
+          "decimal_display": "0.020000000000000000",
+          "fraction": "1/50"
+        },
+        "modeled_quote_credit_after_commission": {
+          "decimal_display": "17.960000000000000000",
+          "fraction": "449/25"
+        },
+        "spread_cost_vs_snapshot_mid": {
+          "decimal_display": "0.004500000000000000",
+          "fraction": "9/2000"
+        },
+        "total_book_shortfall_vs_mid": {
+          "decimal_display": "0.008500000000000000",
+          "fraction": "17/2000"
+        },
+        "vwap_quote_per_base": {
+          "decimal_display": "1998.555555555555555556",
+          "fraction": "17987/9"
+        },
+        "worst_consumed_price": {
+          "decimal_display": "1998.000000000000000000",
+          "fraction": "1998"
+        }
+      },
+      "sell_fee_asset_assumption": "QUOTE",
+      "spread_and_depth_embedded_in_gross_not_readded": true,
+      "status": "CONDITIONAL_ONLY",
+      "unspent_quote_after_buy": {
+        "decimal_display": "1.970000000000000000",
+        "fraction": "197/100"
+      }
+    },
+    {
+      "actual_commission": null,
+      "basic_price_lot_notional_filters_compatible": true,
+      "budget_quote": {
+        "decimal_display": "20.000000000000000000",
+        "fraction": "20"
+      },
+      "buy": {
+        "depth_impact_beyond_best_quote": {
+          "decimal_display": "0.005000000000000000",
+          "fraction": "1/200"
+        },
+        "depth_levels_consumed": 2,
+        "filled_base_quantity_assumed": {
+          "decimal_display": "0.009000000000000000",
+          "fraction": "9/1000"
+        },
+        "gross_quote_before_commission": {
+          "decimal_display": "18.005000000000000000",
+          "fraction": "3601/200"
+        },
+        "modeled_base_commission": {
+          "decimal_display": "0.000009000000000000",
+          "fraction": "9/1000000"
+        },
+        "modeled_gross_quote_debit_before_commission": {
+          "decimal_display": "18.010000000000000000",
+          "fraction": "1801/100"
+        },
+        "modeled_quote_commission": {
+          "decimal_display": "0.000000000000000000",
+          "fraction": "0"
+        },
+        "modeled_total_quote_debit": {
+          "decimal_display": "18.010000000000000000",
+          "fraction": "1801/100"
+        },
+        "quoted_shadow_base_after_assumed_buy_fee": {
+          "decimal_display": "0.008991000000000000",
+          "fraction": "8991/1000000"
+        },
+        "spread_cost_vs_snapshot_mid": {
+          "decimal_display": "0.004500000000000000",
+          "fraction": "9/2000"
+        },
+        "total_book_shortfall_vs_mid": {
+          "decimal_display": "0.009500000000000000",
+          "fraction": "19/2000"
+        },
+        "vwap_quote_per_base": {
+          "decimal_display": "2000.555555555555555556",
+          "fraction": "18005/9"
+        },
+        "worst_consumed_price": {
+          "decimal_display": "2001.000000000000000000",
+          "fraction": "2001"
+        }
+      },
+      "buy_fee_asset_assumption": "BASE",
+      "classification": "HYPOTHETICAL_TAKER_BOOK_WALK_NOT_FILL_OR_VERIFIED_COST",
+      "fill_verified": false,
+      "full_market_order_rules_verified": false,
+      "hypothetical_quote_cash_after_pair": {
+        "decimal_display": "17.950000000000000000",
+        "fraction": "359/20"
+      },
+      "hypothetical_quote_cash_delta_after_modeled_commissions_not_all_costs": {
+        "decimal_display": "-2.050000000000000000",
+        "fraction": "-41/20"
+      },
+      "name": "APPROVED_API_PUBLISHED_TAKER_BUY_BASE_FEE_HYPOTHESIS",
+      "net_after_all_costs": null,
+      "rate_buy_fraction": "1/1000",
+      "rate_sell_fraction": "1/1000",
+      "remaining_base_dust_unvalued": {
+        "decimal_display": "0.000991000000000000",
+        "fraction": "991/1000000"
+      },
+      "rounding_assumption": "Per-leg gross quote rounded up BUY/down SELL and scenario commissions rounded up to supplied quanta; actual fee asset/rounding unknown.",
+      "sell": {
+        "depth_impact_beyond_best_quote": {
+          "decimal_display": "0.003000000000000000",
+          "fraction": "3/1000"
+        },
+        "depth_levels_consumed": 2,
+        "filled_base_quantity_assumed": {
+          "decimal_display": "0.008000000000000000",
+          "fraction": "1/125"
+        },
+        "gross_quote_before_commission": {
+          "decimal_display": "15.989000000000000000",
+          "fraction": "15989/1000"
+        },
+        "modeled_gross_quote_credit_before_commission": {
+          "decimal_display": "15.980000000000000000",
+          "fraction": "799/50"
+        },
+        "modeled_quote_commission": {
+          "decimal_display": "0.020000000000000000",
+          "fraction": "1/50"
+        },
+        "modeled_quote_credit_after_commission": {
+          "decimal_display": "15.960000000000000000",
+          "fraction": "399/25"
+        },
+        "spread_cost_vs_snapshot_mid": {
+          "decimal_display": "0.004000000000000000",
+          "fraction": "1/250"
+        },
+        "total_book_shortfall_vs_mid": {
+          "decimal_display": "0.007000000000000000",
+          "fraction": "7/1000"
+        },
+        "vwap_quote_per_base": {
+          "decimal_display": "1998.625000000000000000",
+          "fraction": "15989/8"
+        },
+        "worst_consumed_price": {
+          "decimal_display": "1998.000000000000000000",
+          "fraction": "1998"
+        }
+      },
+      "sell_fee_asset_assumption": "QUOTE",
+      "spread_and_depth_embedded_in_gross_not_readded": true,
+      "status": "CONDITIONAL_ONLY",
+      "unspent_quote_after_buy": {
+        "decimal_display": "1.990000000000000000",
+        "fraction": "199/100"
+      }
+    },
+    {
+      "actual_commission": null,
+      "basic_price_lot_notional_filters_compatible": true,
+      "budget_quote": {
+        "decimal_display": "20.000000000000000000",
+        "fraction": "20"
+      },
+      "buy": {
+        "depth_impact_beyond_best_quote": {
+          "decimal_display": "0.005000000000000000",
+          "fraction": "1/200"
+        },
+        "depth_levels_consumed": 2,
+        "filled_base_quantity_assumed": {
+          "decimal_display": "0.009000000000000000",
+          "fraction": "9/1000"
+        },
+        "gross_quote_before_commission": {
+          "decimal_display": "18.005000000000000000",
+          "fraction": "3601/200"
+        },
+        "modeled_base_commission": {
+          "decimal_display": "0.000000000000000000",
+          "fraction": "0"
+        },
+        "modeled_gross_quote_debit_before_commission": {
+          "decimal_display": "18.010000000000000000",
+          "fraction": "1801/100"
+        },
+        "modeled_quote_commission": {
+          "decimal_display": "0.040000000000000000",
+          "fraction": "1/25"
+        },
+        "modeled_total_quote_debit": {
+          "decimal_display": "18.050000000000000000",
+          "fraction": "361/20"
+        },
+        "quoted_shadow_base_after_assumed_buy_fee": {
+          "decimal_display": "0.009000000000000000",
+          "fraction": "9/1000"
+        },
+        "spread_cost_vs_snapshot_mid": {
+          "decimal_display": "0.004500000000000000",
+          "fraction": "9/2000"
+        },
+        "total_book_shortfall_vs_mid": {
+          "decimal_display": "0.009500000000000000",
+          "fraction": "19/2000"
+        },
+        "vwap_quote_per_base": {
+          "decimal_display": "2000.555555555555555556",
+          "fraction": "18005/9"
+        },
+        "worst_consumed_price": {
+          "decimal_display": "2001.000000000000000000",
+          "fraction": "2001"
+        }
+      },
+      "buy_fee_asset_assumption": "QUOTE",
+      "classification": "HYPOTHETICAL_TAKER_BOOK_WALK_NOT_FILL_OR_VERIFIED_COST",
+      "fill_verified": false,
+      "full_market_order_rules_verified": false,
+      "hypothetical_quote_cash_after_pair": {
+        "decimal_display": "19.890000000000000000",
+        "fraction": "1989/100"
+      },
+      "hypothetical_quote_cash_delta_after_modeled_commissions_not_all_costs": {
+        "decimal_display": "-0.110000000000000000",
+        "fraction": "-11/100"
+      },
+      "name": "DOUBLE_MODELED_API_TAKER_FEE_ONLY_QUOTE",
+      "net_after_all_costs": null,
+      "rate_buy_fraction": "1/500",
+      "rate_sell_fraction": "1/500",
+      "remaining_base_dust_unvalued": {
+        "decimal_display": "0.000000000000000000",
+        "fraction": "0"
+      },
+      "rounding_assumption": "Per-leg gross quote rounded up BUY/down SELL and scenario commissions rounded up to supplied quanta; actual fee asset/rounding unknown.",
+      "sell": {
+        "depth_impact_beyond_best_quote": {
+          "decimal_display": "0.004000000000000000",
+          "fraction": "1/250"
+        },
+        "depth_levels_consumed": 2,
+        "filled_base_quantity_assumed": {
+          "decimal_display": "0.009000000000000000",
+          "fraction": "9/1000"
+        },
+        "gross_quote_before_commission": {
+          "decimal_display": "17.987000000000000000",
+          "fraction": "17987/1000"
+        },
+        "modeled_gross_quote_credit_before_commission": {
+          "decimal_display": "17.980000000000000000",
+          "fraction": "899/50"
+        },
+        "modeled_quote_commission": {
+          "decimal_display": "0.040000000000000000",
+          "fraction": "1/25"
+        },
+        "modeled_quote_credit_after_commission": {
+          "decimal_display": "17.940000000000000000",
+          "fraction": "897/50"
+        },
+        "spread_cost_vs_snapshot_mid": {
+          "decimal_display": "0.004500000000000000",
+          "fraction": "9/2000"
+        },
+        "total_book_shortfall_vs_mid": {
+          "decimal_display": "0.008500000000000000",
+          "fraction": "17/2000"
+        },
+        "vwap_quote_per_base": {
+          "decimal_display": "1998.555555555555555556",
+          "fraction": "17987/9"
+        },
+        "worst_consumed_price": {
+          "decimal_display": "1998.000000000000000000",
+          "fraction": "1998"
+        }
+      },
+      "sell_fee_asset_assumption": "QUOTE",
+      "spread_and_depth_embedded_in_gross_not_readded": true,
+      "status": "CONDITIONAL_ONLY",
+      "unspent_quote_after_buy": {
+        "decimal_display": "1.950000000000000000",
+        "fraction": "39/20"
+      }
+    },
+    {
+      "actual_commission": null,
+      "basic_price_lot_notional_filters_compatible": true,
+      "budget_quote": {
+        "decimal_display": "20.000000000000000000",
+        "fraction": "20"
+      },
+      "buy": {
+        "depth_impact_beyond_best_quote": {
+          "decimal_display": "0.005000000000000000",
+          "fraction": "1/200"
+        },
+        "depth_levels_consumed": 2,
+        "filled_base_quantity_assumed": {
+          "decimal_display": "0.009000000000000000",
+          "fraction": "9/1000"
+        },
+        "gross_quote_before_commission": {
+          "decimal_display": "18.005000000000000000",
+          "fraction": "3601/200"
+        },
+        "modeled_base_commission": {
+          "decimal_display": "0.000018000000000000",
+          "fraction": "9/500000"
+        },
+        "modeled_gross_quote_debit_before_commission": {
+          "decimal_display": "18.010000000000000000",
+          "fraction": "1801/100"
+        },
+        "modeled_quote_commission": {
+          "decimal_display": "0.000000000000000000",
+          "fraction": "0"
+        },
+        "modeled_total_quote_debit": {
+          "decimal_display": "18.010000000000000000",
+          "fraction": "1801/100"
+        },
+        "quoted_shadow_base_after_assumed_buy_fee": {
+          "decimal_display": "0.008982000000000000",
+          "fraction": "4491/500000"
+        },
+        "spread_cost_vs_snapshot_mid": {
+          "decimal_display": "0.004500000000000000",
+          "fraction": "9/2000"
+        },
+        "total_book_shortfall_vs_mid": {
+          "decimal_display": "0.009500000000000000",
+          "fraction": "19/2000"
+        },
+        "vwap_quote_per_base": {
+          "decimal_display": "2000.555555555555555556",
+          "fraction": "18005/9"
+        },
+        "worst_consumed_price": {
+          "decimal_display": "2001.000000000000000000",
+          "fraction": "2001"
+        }
+      },
+      "buy_fee_asset_assumption": "BASE",
+      "classification": "HYPOTHETICAL_TAKER_BOOK_WALK_NOT_FILL_OR_VERIFIED_COST",
+      "fill_verified": false,
+      "full_market_order_rules_verified": false,
+      "hypothetical_quote_cash_after_pair": {
+        "decimal_display": "17.930000000000000000",
+        "fraction": "1793/100"
+      },
+      "hypothetical_quote_cash_delta_after_modeled_commissions_not_all_costs": {
+        "decimal_display": "-2.070000000000000000",
+        "fraction": "-207/100"
+      },
+      "name": "DOUBLE_MODELED_API_TAKER_FEE_ONLY_BUY_BASE",
+      "net_after_all_costs": null,
+      "rate_buy_fraction": "1/500",
+      "rate_sell_fraction": "1/500",
+      "remaining_base_dust_unvalued": {
+        "decimal_display": "0.000982000000000000",
+        "fraction": "491/500000"
+      },
+      "rounding_assumption": "Per-leg gross quote rounded up BUY/down SELL and scenario commissions rounded up to supplied quanta; actual fee asset/rounding unknown.",
+      "sell": {
+        "depth_impact_beyond_best_quote": {
+          "decimal_display": "0.003000000000000000",
+          "fraction": "3/1000"
+        },
+        "depth_levels_consumed": 2,
+        "filled_base_quantity_assumed": {
+          "decimal_display": "0.008000000000000000",
+          "fraction": "1/125"
+        },
+        "gross_quote_before_commission": {
+          "decimal_display": "15.989000000000000000",
+          "fraction": "15989/1000"
+        },
+        "modeled_gross_quote_credit_before_commission": {
+          "decimal_display": "15.980000000000000000",
+          "fraction": "799/50"
+        },
+        "modeled_quote_commission": {
+          "decimal_display": "0.040000000000000000",
+          "fraction": "1/25"
+        },
+        "modeled_quote_credit_after_commission": {
+          "decimal_display": "15.940000000000000000",
+          "fraction": "797/50"
+        },
+        "spread_cost_vs_snapshot_mid": {
+          "decimal_display": "0.004000000000000000",
+          "fraction": "1/250"
+        },
+        "total_book_shortfall_vs_mid": {
+          "decimal_display": "0.007000000000000000",
+          "fraction": "7/1000"
+        },
+        "vwap_quote_per_base": {
+          "decimal_display": "1998.625000000000000000",
+          "fraction": "15989/8"
+        },
+        "worst_consumed_price": {
+          "decimal_display": "1998.000000000000000000",
+          "fraction": "1998"
+        }
+      },
+      "sell_fee_asset_assumption": "QUOTE",
+      "spread_and_depth_embedded_in_gross_not_readded": true,
+      "status": "CONDITIONAL_ONLY",
+      "unspent_quote_after_buy": {
+        "decimal_display": "1.990000000000000000",
+        "fraction": "199/100"
+      }
+    },
+    {
+      "actual_commission": null,
+      "basic_price_lot_notional_filters_compatible": true,
+      "budget_quote": {
+        "decimal_display": "20.000000000000000000",
+        "fraction": "20"
+      },
+      "buy": {
+        "depth_impact_beyond_best_quote": {
+          "decimal_display": "0.005000000000000000",
+          "fraction": "1/200"
+        },
+        "depth_levels_consumed": 2,
+        "filled_base_quantity_assumed": {
+          "decimal_display": "0.009000000000000000",
+          "fraction": "9/1000"
+        },
+        "gross_quote_before_commission": {
+          "decimal_display": "18.005000000000000000",
+          "fraction": "3601/200"
+        },
+        "modeled_base_commission": {
+          "decimal_display": "0.000000000000000000",
+          "fraction": "0"
+        },
+        "modeled_gross_quote_debit_before_commission": {
+          "decimal_display": "18.010000000000000000",
+          "fraction": "1801/100"
+        },
+        "modeled_quote_commission": {
+          "decimal_display": "0.000000000000000000",
+          "fraction": "0"
+        },
+        "modeled_total_quote_debit": {
+          "decimal_display": "18.010000000000000000",
+          "fraction": "1801/100"
+        },
+        "quoted_shadow_base_after_assumed_buy_fee": {
+          "decimal_display": "0.009000000000000000",
+          "fraction": "9/1000"
+        },
+        "spread_cost_vs_snapshot_mid": {
+          "decimal_display": "0.004500000000000000",
+          "fraction": "9/2000"
+        },
+        "total_book_shortfall_vs_mid": {
+          "decimal_display": "0.009500000000000000",
+          "fraction": "19/2000"
+        },
+        "vwap_quote_per_base": {
+          "decimal_display": "2000.555555555555555556",
+          "fraction": "18005/9"
+        },
+        "worst_consumed_price": {
+          "decimal_display": "2001.000000000000000000",
+          "fraction": "2001"
+        }
+      },
+      "buy_fee_asset_assumption": "QUOTE",
+      "classification": "HYPOTHETICAL_TAKER_BOOK_WALK_NOT_FILL_OR_VERIFIED_COST",
+      "fill_verified": false,
+      "full_market_order_rules_verified": false,
+      "hypothetical_quote_cash_after_pair": {
+        "decimal_display": "19.970000000000000000",
+        "fraction": "1997/100"
+      },
+      "hypothetical_quote_cash_delta_after_modeled_commissions_not_all_costs": {
+        "decimal_display": "-0.030000000000000000",
+        "fraction": "-3/100"
+      },
+      "name": "MANUAL_PROMOTIONAL_ZERO_FEE_SENSITIVITY_NOT_API",
+      "net_after_all_costs": null,
+      "rate_buy_fraction": "0",
+      "rate_sell_fraction": "0",
+      "remaining_base_dust_unvalued": {
+        "decimal_display": "0.000000000000000000",
+        "fraction": "0"
+      },
+      "rounding_assumption": "Per-leg gross quote rounded up BUY/down SELL and scenario commissions rounded up to supplied quanta; actual fee asset/rounding unknown.",
+      "sell": {
+        "depth_impact_beyond_best_quote": {
+          "decimal_display": "0.004000000000000000",
+          "fraction": "1/250"
+        },
+        "depth_levels_consumed": 2,
+        "filled_base_quantity_assumed": {
+          "decimal_display": "0.009000000000000000",
+          "fraction": "9/1000"
+        },
+        "gross_quote_before_commission": {
+          "decimal_display": "17.987000000000000000",
+          "fraction": "17987/1000"
+        },
+        "modeled_gross_quote_credit_before_commission": {
+          "decimal_display": "17.980000000000000000",
+          "fraction": "899/50"
+        },
+        "modeled_quote_commission": {
+          "decimal_display": "0.000000000000000000",
+          "fraction": "0"
+        },
+        "modeled_quote_credit_after_commission": {
+          "decimal_display": "17.980000000000000000",
+          "fraction": "899/50"
+        },
+        "spread_cost_vs_snapshot_mid": {
+          "decimal_display": "0.004500000000000000",
+          "fraction": "9/2000"
+        },
+        "total_book_shortfall_vs_mid": {
+          "decimal_display": "0.008500000000000000",
+          "fraction": "17/2000"
+        },
+        "vwap_quote_per_base": {
+          "decimal_display": "1998.555555555555555556",
+          "fraction": "17987/9"
+        },
+        "worst_consumed_price": {
+          "decimal_display": "1998.000000000000000000",
+          "fraction": "1998"
+        }
+      },
+      "sell_fee_asset_assumption": "QUOTE",
+      "spread_and_depth_embedded_in_gross_not_readded": true,
+      "status": "CONDITIONAL_ONLY",
+      "unspent_quote_after_buy": {
+        "decimal_display": "1.990000000000000000",
+        "fraction": "199/100"
+      }
+    }
+  ],
+  "schema": "ARZ_TOOBIT_SPOT_BOOK_DIAGNOSTIC_RESULT_V1",
+  "selected_pair_promotion_and_account_eligibility_verified": false,
+  "sell_evidence": null,
+  "source_bytes_digest_validated": true,
+  "static_book_not_a_backtest_return": true,
+  "symbol": "ETHUSDT",
+  "terms_source": "https://www.toobit.com/en-US/support/terms-of-service",
+  "venue_activation": "DISABLED",
+  "zero_fee_sensitivity_is_manual_only_not_bot_baseline": true
+}

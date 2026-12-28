@@ -1,0 +1,37 @@
+{
+  "actual_275_source_files_git_blobs_reverified": true,
+  "actual_new_prospective_observation": 0,
+  "actual_preflight_saved_and_reproduced": true,
+  "classification": "DIRECT_GITHUB_PUBLICATION_AND_READONLY_OFFLINE_COLLECTOR_HEALTH_NO_FINANCIAL_GO",
+  "dependencies_sha256": {
+    "strat01_base_identity_forward.py": "98a0396ac53420ca5674a8f1b1997d53d1ea1f8327cf3d5693fcc6d1f337c03d",
+    "strat01_capture_slot_preflight.py": "cbbca306252c1632b8b970cd69b27de845d57f79b827dedb760306d2a0d70749",
+    "strat01_geckoterminal_native_candle_recovery.py": "0cd4cc61dac5d23a44d207187b176aed391b01c027df18765699b7d69ef058f9",
+    "strat01_investment_readiness.py": "94eea5037ee3f727f3796f20fc7413e613f6040be83e10ee8d90291e71af2bbd"
+  },
+  "errors": 0,
+  "exit_code": 0,
+  "failed": 0,
+  "file_sha256": {
+    "docs/en/strat01_post107_collector_health_20261228.md": "8674ef7574db01c6a2207ae89148f2efa5e5a1dcc965e8444e0085ad6761a768",
+    "docs/fa/strat01_post107_collector_health_20261228.md": "16d03e7e85ed0a2e731cf461b78957c66b6af67bf7abfabf7c06100316c83813",
+    "reports/strat01/2026-12-28-post107-collector/actual_preflight_receipt.json": "8a2d6565a3e426b739803f14c776e94c237758652763184f607cea9ce9fab662",
+    "reports/strat01/2026-12-28-post107-collector/current_main_tree_observation.json": "9457aa4e58aecded3a81f6b11d7778079bbd1125bd9ca0909fb7aedfedf4dd74",
+    "reports/strat01/2026-12-28-post107-collector/health_reconciliation.json": "7f59cd80f3e0659b0c0ada43e947c083957009f256f8f177996f3fce531b5b21",
+    "reports/strat01/2026-12-28-post107-collector/publication_ci_observation.json": "fa596342d1811366d57478e3fc9f4173fe5a8fb06243f7c9587e22b09be988e2",
+    "scripts/strat01_collector_health_reconciliation.py": "6ea289a7ae8c2bea379d012ae3ef90ac61835b0777e96ebb6631d5c2e6611d49",
+    "tests/test_strat01_collector_health_reconciliation.py": "f9d0f1df377c4781df270d1e00b7b7177ef9f2bb5f412bd21606d2817daecc91"
+  },
+  "financial_decision": "NO-GO",
+  "health_aggregate_repeat_byte_identical": true,
+  "live_trading": "DISABLED",
+  "local_test_command": "python -m unittest discover -s tests -p test_strat01_collector_health_reconciliation.py -v",
+  "new_test_methods": 10,
+  "no_automatic_retry_or_alternate_switch": true,
+  "no_provider_requests": true,
+  "paper_qualified_days": 0,
+  "passed": 10,
+  "real_capital_authorized_usd": 0,
+  "reviewed_main": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+  "schema_version": 1
+}

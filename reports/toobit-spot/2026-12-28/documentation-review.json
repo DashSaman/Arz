@@ -1,0 +1,76 @@
+{
+  "account_region_eligibility_verified": false,
+  "actual_account_maker_fee": null,
+  "actual_account_taker_fee": null,
+  "actual_api_approval_verified": false,
+  "actual_execution_cost": null,
+  "actual_toobit_account_records": 0,
+  "actual_toobit_api_market_records": 0,
+  "api_zero_fee_promotion_applies": false,
+  "authorized_capital_quote": 0,
+  "classification": "OFFICIAL_DOCUMENTATION_REVIEW_ONLY_NO_TOOBIT_API_MARKET_OR_ACCOUNT_ACCESS",
+  "current_pair_and_fee_asset_verified": false,
+  "financial_decision": "NO-GO",
+  "live_trading": "DISABLED",
+  "manual_marketing_eligibility_verified": false,
+  "official_approved_api_maker_rate_fraction": "3/4000",
+  "official_approved_api_taker_rate_fraction": "1/1000",
+  "official_sources": [
+    {
+      "finding": "Europe and Iran included in restricted regions; scope restrictions and no circumventing; data rights limited; custody/delay risk.",
+      "page_date": "2026-12-10",
+      "sections": [
+        "6.4",
+        "7",
+        "13.2",
+        "13.3",
+        "16"
+      ],
+      "url": "https://www.toobit.com/en-US/support/terms-of-service"
+    },
+    {
+      "finding": "Supplementary terms; current specific Service Terms governs covered inconsistencies per its introduction.",
+      "page_date": "2026-06-16",
+      "url": "https://www.toobit.com/support/toobit-terms-of-use"
+    },
+    {
+      "finding": "Restricts trading/deposits for restricted residence/current location; no VPN/proxy or inaccurate information to evade.",
+      "page_date": "2026-12-04",
+      "url": "https://www.toobit.com/announcement/notice-on-regional-service-availability"
+    },
+    {
+      "finding": "Selected manual promotional spot pairs; 2027-03-26 UTC end; API excluded. Separate approval for existing spot API users; fixed 0.075% maker, 0.1% taker.",
+      "page_date": "2026-06-26",
+      "url": "https://www.toobit.com/en-US/announcement/enjoy-0-maker-and-taker-fees-on-spot-pairs"
+    },
+    {
+      "finding": "Reaffirms API exclusion and fixed approved API rates.",
+      "page_date": "2026-11-30",
+      "url": "https://www.toobit.com/en-US/blog/zero-fee-spot-trading-stays-on-toobit-into-2027"
+    },
+    {
+      "finding": "Generic promotion selected pairs excludes Innovation Zone; VIP0 standard 0.075% maker/0.1% taker; no maker guarantee.",
+      "page_date": "2026-11-18",
+      "url": "https://www.toobit.com/support/spot-trading-fees-faqs"
+    },
+    {
+      "finding": "VIP0 standard fee schedule for Innovation Zone; fee terms may change.",
+      "page_date": "2026-06-26",
+      "url": "https://www.toobit.com/en-US/support/fee-rate"
+    },
+    {
+      "finding": "Public REST schema examples time/exchangeInfo/depth/klines; current actual market rules absent. Depth weight unclear; default 100. Spot symbols separate from contracts.",
+      "url": "https://api-docs.toobit.com/api/spot-market-data.html"
+    },
+    {
+      "finding": "Documented API-key REST request weight 3000/min, 60 order requests/2s, 403/429 behavior and deprecation notice. No actual quota or access proven.",
+      "url": "https://api-docs.toobit.com/api/basic-information.html"
+    },
+    {
+      "finding": "Documented WebSocket message limits; no implementation.",
+      "url": "https://api-docs.toobit.com/api/spot-example.html"
+    }
+  ],
+  "review_date": "2026-12-28",
+  "venue_activation": "DISABLED"
+}

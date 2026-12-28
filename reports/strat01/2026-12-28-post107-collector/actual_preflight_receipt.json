@@ -1,0 +1,32 @@
+{
+  "actual_wall_clock_utc": "2026-12-28T01:34:19+00:00",
+  "capture": false,
+  "classification": "RUNTIME_SLOT_PREFLIGHT_NOT_MARKET_DATA",
+  "decision": "PAIR_SOURCE_OUTAGE_COOLDOWN",
+  "existing_longest_contiguous_timely": 5,
+  "existing_source_file_count": 275,
+  "existing_valid_paired_bar_count": 125,
+  "financial_decision": "NO-GO",
+  "live_trading": "DISABLED",
+  "matching_timely_source_files": [],
+  "operational_lag_diagnostic_seconds": 3600,
+  "qualifying_paper_days": 0,
+  "read_only_quoter_is_filled_order": false,
+  "real_capital_authorized_usd": 0,
+  "schema_version": 1,
+  "source_health": {
+    "cause_of_missing_market_data_proven": false,
+    "classification": "PAIR_SOURCE_AVAILABILITY_DIAGNOSTIC_NOT_MARKET_DATA",
+    "cooldown_seconds": 86400,
+    "distinct_failed_slots_after_last_pair": 52,
+    "earliest_same_source_recheck_unix": 1798491751,
+    "last_complete_paired_observation_unix": 1796892874,
+    "last_retained_observation_unix": 1798405351,
+    "outage_trigger_distinct_slots": 6,
+    "replacement_provider_authorized": false,
+    "state": "PAIR_SOURCE_OUTAGE_COOLDOWN"
+  },
+  "source_publication_independently_verified": false,
+  "target_bar_closed_at_unix": 1798416000,
+  "target_bar_start_unix": 1798401600
+}

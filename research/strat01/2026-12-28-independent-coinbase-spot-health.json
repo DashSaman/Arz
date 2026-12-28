@@ -1,0 +1,86 @@
+{
+  "actual_fill_verified": false,
+  "continuous_uptime_verified": false,
+  "dex_health_verified_by_this_report": false,
+  "pairs": {
+    "BTC-USD": {
+      "book": {
+        "book_age_seconds": 0.899882,
+        "book_sequence": 142805538737,
+        "book_valid": true,
+        "hypothetical_20_usd_best_ask_depth_sufficient": true,
+        "hypothetical_20_usd_best_bid_depth_sufficient": true,
+        "observed_at_ms": 1798421810165,
+        "quoted_spread_bps": 0.0020431261014365117
+      },
+      "candles": {
+        "candle_window_valid": true,
+        "completed_candles": 24,
+        "excluded_unclosed_candles": 1,
+        "first_completed_open_utc": "2026-12-27T01:00:00Z",
+        "last_completed_close_age_seconds": 2210.134,
+        "last_completed_close_utc": "2026-12-28T01:00:00Z",
+        "missing_completed_candles": 0,
+        "observed_at_ms": 1798421810134,
+        "prior_export_mismatches": 0,
+        "prior_export_overlap": 23
+      },
+      "prior_export_sha256": "5cb16e6573382a125b8d513808954cb6a103d05475a57b8abf27461a98d11feb",
+      "provider_request_ids": [
+        "69562ede-c5f0-4eeb-9009-f052d7e14570",
+        "2fb79f19-b81d-480a-a44f-a4f79b0005d2"
+      ],
+      "source_urls": [
+        "https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=3600&start=2026-12-27T01%3A00%3A00Z&end=2026-12-28T01%3A00%3A00Z",
+        "https://api.exchange.coinbase.com/products/BTC-USD/book?level=2"
+      ],
+      "upstream_statuses": [
+        200,
+        200
+      ]
+    },
+    "ETH-USD": {
+      "book": {
+        "book_age_seconds": 1.943734,
+        "book_sequence": 107621827397,
+        "book_valid": true,
+        "hypothetical_20_usd_best_ask_depth_sufficient": true,
+        "hypothetical_20_usd_best_bid_depth_sufficient": true,
+        "observed_at_ms": 1798421810145,
+        "quoted_spread_bps": 0.891981090000892
+      },
+      "candles": {
+        "candle_window_valid": true,
+        "completed_candles": 24,
+        "excluded_unclosed_candles": 1,
+        "first_completed_open_utc": "2026-12-27T01:00:00Z",
+        "last_completed_close_age_seconds": 2210.184,
+        "last_completed_close_utc": "2026-12-28T01:00:00Z",
+        "missing_completed_candles": 0,
+        "observed_at_ms": 1798421810184,
+        "prior_export_mismatches": 0,
+        "prior_export_overlap": 23
+      },
+      "prior_export_sha256": "5ac01e393d2176dbc9fbe58bae2d12f1aa2e753aab99e7be02118f6a3f30722f",
+      "provider_request_ids": [
+        "41aa1564-c010-40e6-bd6a-7c770c93180a",
+        "fa8f9641-86d5-4e27-ae8b-d84f03b2f07b"
+      ],
+      "source_urls": [
+        "https://api.exchange.coinbase.com/products/ETH-USD/candles?granularity=3600&start=2026-12-27T01%3A00%3A00Z&end=2026-12-28T01%3A00%3A00Z",
+        "https://api.exchange.coinbase.com/products/ETH-USD/book?level=2"
+      ],
+      "upstream_statuses": [
+        200,
+        200
+      ]
+    }
+  },
+  "paper_credit": 0,
+  "raw_normalized_response_sha256": "4cf1f8d5a2f6c6ceae572274e6472341eafdc58b67479aad70d45870a3d683ea",
+  "response_observation_span_ms": 50,
+  "scope": "COINBASE_POINT_IN_TIME_INDEPENDENT_DIAGNOSTIC_ONLY",
+  "snapshot_status": "PASS_SINGLE_SNAPSHOT",
+  "source": "Coinbase Exchange via authorized data connector",
+  "toobit_health_verified": false
+}
