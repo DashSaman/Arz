@@ -1,0 +1,43 @@
+{
+  "asof_utc": "2026-12-28T23:08:26Z",
+  "classification": "BOUNDED_OFFLINE_VALIDATION_NO_NEW_MARKET_OR_EXECUTION_DATA",
+  "combined_strat01_offline_suite_test_count": 207,
+  "combined_strat01_suite_result": "PASS",
+  "combined_test_scope": "Selected copied existing STRAT01 investment, preflight, ledger, elapsed-coverage and archive reconciliation tests plus new archive replay tests; not a full checkout-wide test suite. Initial staging omitted existing test fixtures; after copying unchanged workflow, two existing finance/source reports and state fixture, the complete selected suite passed.",
+  "compiled_new_script_and_tests": true,
+  "current_main": "568ec15c61d77c38a5850591876e6036bd9a869e",
+  "deployment": false,
+  "deterministic_actual_archived_replay_byte_identical": true,
+  "dispatches": 0,
+  "existing_local_dependency_git_blob_ids": {
+    ".github/workflows/strat01-base-forward.yml": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9",
+    "scripts/strat01_base_identity_forward.py": "afbc3adc1464a4f97895800a508370489f33c17d",
+    "scripts/strat01_capture_slot_preflight.py": "271b1f073430f315759589604d504f62dad1998f",
+    "scripts/strat01_investment_readiness.py": "2ee2df712590ad25fead517ea9140a15c6780c9c",
+    "scripts/strat01_prospective_shadow_ledger.py": "8638d19f14fd787516f5fb86fe0438f8d41d4102",
+    "scripts/strat01_shadow_archive_reconciliation.py": "35fc4cd9489a0f5d48c3a7517d09af3e0587d8a7",
+    "scripts/strat01_shadow_elapsed_coverage.py": "f1928fcf0922bda5b5a8d185c5d8fcc2b5f28d96"
+  },
+  "file_sha256": {
+    "docs/en/strat01_schedule_artifact_replay_20261229.md": "1a85c70fbb93b21b2623fc6fa67a1ebe9ce041478f82201b2e46ab288e6b2443",
+    "docs/fa/strat01_schedule_artifact_replay_20261229.md": "87d32f218eda18647c5e241c28f767a67b65fb6016b2e69cc8190d78b10eac25",
+    "reports/strat01/2026-12-29-schedule-artifact-replay/artifact-replay.json": "7535eccf7c0e12a658ef8925202711df8f64acc1ca73cefc1cb7ec5302fed66d",
+    "reports/strat01/2026-12-29-schedule-artifact-replay/schedule-tree-receipt.json": "cfb100194eb95eb59a759ebf606fe424f26a14ab9e9e8283792518014e35f885",
+    "scripts/strat01_schedule_artifact_replay.py": "111f480159ac08ef4d17862d97b3dc2343676305a895c72e71e71879bec3b796",
+    "tests/test_strat01_schedule_artifact_replay.py": "3d1ebed5459311456f6bee55686e3420f21e1c861056ead03600ed2b3a8c86b6"
+  },
+  "financial_decision": "NO-GO",
+  "new_test_count": 10,
+  "paper_qualified_days": 0,
+  "pnl_usdc": null,
+  "raw_private_artifacts_published": false,
+  "registration_changed": false,
+  "remote_writes_by_paper_replay_task": 0,
+  "runtime_changed": false,
+  "schema_version": 1,
+  "shadow_ledger_events_added": 0,
+  "source_audit_verified_occurrences": 1100,
+  "source_or_audit_records_added": 0,
+  "source_provider_requests": 0,
+  "targeted_new_and_existing_related_test_count": 62
+}

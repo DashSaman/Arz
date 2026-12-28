@@ -1,0 +1,80 @@
+{
+  "account_rows": 15,
+  "comparison_denominator": 240,
+  "continuous_account": "Choose longest contiguous complete paired UTC-day segment by timestamp, earliest tie, remove first two whole days for warmup. Same exact causal rule and fixed schedule; separate accounts each $100, one position, all-in cap min($20, 20% cash, cash\u2212$10), nominal >=$5, reserve $10. Permanent 8% soft drawdown lock on open/close liquidation-equity and conservative high-before-low envelope learned at bar completion. Queue liquidation one full bar after detection (existing earlier scheduled exit permitted), no subsequent buys, never reset. Passive controls excluded from lock. Account geometric return includes all calendar days. No fictional terminal exit.",
+  "cost_caveat": "Modeled relative and fixed all-in friction from prior experiments, not actual Toobit fees or execution. Fixed debit $20, gross=(20-fixed)/(1+relative); units=gross/entry_open; net proceeds=units*exit_open*(1-relative)-fixed. Nonpositive proceeds score unavailable.",
+  "costs_per_leg": {
+    "fee_floor_sensitivity": [
+      0.001,
+      0.0
+    ],
+    "heavy_assumed": [
+      0.005,
+      0.05
+    ],
+    "mid_assumed": [
+      0.0025,
+      0.02
+    ]
+  },
+  "decision": "At UTC midnight only, require both preceding complete UTC days for each asset. Compute previous day closed price direction versus preceding day close using strict greater/less. Trigger if BTC and ETH have strictly opposite signs. Long previous loser; contemporaneous opposite asset is prior winner. No other filter, no tie trigger, no short.",
+  "economic_hypothesis": "At a daily BTC/ETH direction disagreement, temporary common-market repricing may leave the prior loser relatively underpriced. Test fixed sign disagreement, not a fitted spread magnitude/threshold, shock recovery confirmation, volume filter, trend or oscillator. The always-signed test expands the prior sparse event family but does not force trade counts or imply an equilibrium relationship. No fit or tuning after seeing any numeric result.",
+  "eras": {
+    "2018-2020": [
+      "2018-01-01",
+      "2021-01-01"
+    ],
+    "2021-2023": [
+      "2021-01-01",
+      "2024-01-01"
+    ],
+    "2024-2026": [
+      "2024-01-01",
+      "2026-12-28"
+    ],
+    "all": [
+      "2018-01-01",
+      "2026-12-28"
+    ],
+    "note": "Signal-date attribution; exit can cross era boundary; full overlaps eras, none fresh OOS."
+  },
+  "event_inference": "Four era/full \u00d7 three costs \u00d7 two event metrics (own and paired excess) \u00d7 7/30-day circular calendar blocks =48 planned. Shared uniform block resamples across metrics for each era/block, 20,000 draws each metric, seed 20261229. Ratio of sums to sampled event count; empty draws counted omitted, no inactive zero event. Require >=2 observations and >=4 calendar blocks. Nominal 5% and adjusted 5%/240 one-sided lower order statistic. 6 further candidate-account comparisons; retain earlier PR110 denominator 186 plus 54 new = 240. This is not exhaustive project-wide multiplicity correction; serial dependence and nonstationarity limit inference.",
+  "event_rows": 12,
+  "financial_gate": "NO_GO, live disabled, authorized capital $0, prospective paper days 0. No funding, deposits, orders, true Toobit costs/trades, untouched forward OOS, actual provider request or permission. No investment approval from this study regardless of score.",
+  "frozen_before_any_real_return_scoring_utc": "2026-12-28T23:11:06.284246+00:00",
+  "id": "ARZ-PRIMARY-DAILY-DISAGREEMENT-20261229-V1",
+  "matched_benchmarks": [
+    "Same contemporaneous prior winner, same $20 all-in debit, 24-hour duration and matched coverage/cost. Report subset counts and both means; paired excess defined as loser minus winner.",
+    "Mathematical equal-asset-choice mean (mean of alternative $20 outcomes), not executable 2-position portfolio.",
+    "Continuous same-timing winner control with same cap/reserve/permanent risk lock but independent state, cash and one-time BTC/ETH capped passive20 without lock. No full-invested comparator claim."
+  ],
+  "numeric_diagnostics": [
+    "100 closed cycles (not independent)",
+    "PF >=1.5",
+    "Conservative envelope drawdown <=10%",
+    "Positive net calendar geometric daily return",
+    "Both corrected account lower bounds positive",
+    "Strict excess over cash/passives/same timing winner diagnostic only"
+  ],
+  "planned_comparisons": 54,
+  "prior_dependency_sha256": "08b4da025ce341ccf7592e233e59eefebdc74ed67f681c879d53553926b206df",
+  "reviewed_main": "568ec15c61d77c38a5850591876e6036bd9a869e",
+  "schedule": "At signal t enter loser at t+6h open, hold 24h, intended exit at t+30h open. Prohibit overlap and same-boundary reentry; earliest eligible trigger reserves its fixed slot before checking future coverage. Score all evaluable triggers independent of account lock; record all trigger dispositions, missing held bars and exit censor; no imputation. Winner separate matched window. Account with complete contiguous data executes right-censored intended entry causally and marks any remaining asset at modeled exit cost rather than forced sale.",
+  "script_sha256": "0bf3e98b7aa148b0d7cf5a9921e1d344e3640f47cb3ae9fcd5fabbb09017f47a",
+  "source": {
+    "BTC-USD": [
+      "4c01bfad35b06b8a27b78b537fd1182a1ed749a48e0339449672ad67f496c299",
+      "faccdb1c17db12457f8171c10c82ab2b002c6286c52a77d8bc5fb06cd8ce3bdf"
+    ],
+    "ETH-USD": [
+      "a8bdee79d86333f67ff7d054264f5cc8ec0ed0936d0e4efb529785e50481ab0d",
+      "852e3ad10a7a31002fa7888f9b4b301a5e4230c2131c2f09cb086506aafd3e25"
+    ],
+    "exclusive_end_utc": "2026-12-28T00:00:00Z",
+    "resolution_seconds": 21600,
+    "source_validation": "Exact prior validation implementation and market file pins; completed positive volume aligned OHLCV only; no new requests, no raw source rows redistributed.",
+    "start_utc": "2018-01-01T00:00:00Z"
+  },
+  "source_dependency_sha256": "8a67ceedfae82c837ff17a615a74e229c19efa6402e07822a9017b7dd470a5ce",
+  "tests_sha256": "7a0a64f64e0e42dc3aea301f4a655eceed31fe1193b9f697807036c46eefe7b3"
+}

@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "classification": "GITHUB_REPOSITORY_PUBLICATION_EVIDENCE_RETROSPECTIVELY_RETRIEVED_NOT_MARKET_AUTHENTICATION",
+  "repository": "DashSaman/Arz",
+  "reviewed_main": "568ec15c61d77c38a5850591876e6036bd9a869e",
+  "assembled_at_utc": "2026-12-28T23:09:32Z",
+  "registration_path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+  "registration_byte_size": 886,
+  "registration_sha256": "be014960590a246cc6b6a21b44d8e4c39f5b2be0241018fc27dc20f66a1764a2",
+  "registration_git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160",
+  "pre_registration_content_lookup": {
+    "ref": "429bb3a35756bba2351cad7a3222f56450e59b8c",
+    "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+    "error_code": "NOT_FOUND",
+    "status": "404"
+  },
+  "pr_metadata": [
+    {
+      "number": 107,
+      "state": "closed",
+      "merged": true,
+      "base": "main",
+      "base_sha": "429bb3a35756bba2351cad7a3222f56450e59b8c",
+      "head_sha": "e6ceab6077cad5adf5945686b440010a568667bc",
+      "merge_commit_sha": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+      "head_repo_full_name": "DashSaman/Arz",
+      "created_at": "2026-12-28T01:27:34Z",
+      "merged_at": "2026-12-28T01:28:41Z",
+      "changed_files": 55,
+      "url": "https://github.com/DashSaman/Arz/pull/107"
+    },
+    {
+      "number": 108,
+      "state": "closed",
+      "merged": true,
+      "base": "main",
+      "base_sha": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+      "head_sha": "e468890216070af0c16e7f3c19f6d48f5e452a42",
+      "merge_commit_sha": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "head_repo_full_name": "DashSaman/Arz",
+      "created_at": "2026-12-28T01:48:09Z",
+      "merged_at": "2026-12-28T01:49:12Z",
+      "changed_files": 33,
+      "url": "https://github.com/DashSaman/Arz/pull/108"
+    },
+    {
+      "number": 109,
+      "state": "closed",
+      "merged": true,
+      "base": "main",
+      "base_sha": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "head_sha": "b20d766971ab78bd55b3108372f6899363ea6779",
+      "merge_commit_sha": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+      "head_repo_full_name": "DashSaman/Arz",
+      "created_at": "2026-12-28T11:42:33Z",
+      "merged_at": "2026-12-28T11:43:37Z",
+      "changed_files": 38,
+      "url": "https://github.com/DashSaman/Arz/pull/109"
+    },
+    {
+      "number": 110,
+      "state": "closed",
+      "merged": true,
+      "base": "main",
+      "base_sha": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+      "head_sha": "4c2978627dd2a1b667a0230e46215d39339bd374",
+      "merge_commit_sha": "568ec15c61d77c38a5850591876e6036bd9a869e",
+      "head_repo_full_name": "DashSaman/Arz",
+      "created_at": "2026-12-28T12:02:00Z",
+      "merged_at": "2026-12-28T12:03:00Z",
+      "changed_files": 31,
+      "url": "https://github.com/DashSaman/Arz/pull/110"
+    }
+  ],
+  "first_pr_added_registration": {
+    "filename": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+    "status": "added",
+    "additions": 22,
+    "deletions": 0,
+    "changes": 22,
+    "previous_filename": null
+  },
+  "first_pr_registration_patch": {
+    "filename": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+    "patch": "@@ -0,0 +1,22 @@\n+{\n+  \"actual_fills\": 0,\n+  \"allow_fill_or_qualification\": false,\n+  \"classification\": \"LOCAL_CLOCK_REGISTRATION_PENDING_INDEPENDENT_PUBLICATION_ATTESTATION\",\n+  \"execution_costs_verified\": false,\n+  \"financial_decision\": \"NO-GO\",\n+  \"first_eligible_close_unix\": 1798430400,\n+  \"first_eligible_close_utc\": \"2026-12-28T04:00:00Z\",\n+  \"hypothetical_fills\": 0,\n+  \"kind\": \"ARZ_DIAGNOSTIC_SHADOW_REGISTRATION_V1\",\n+  \"live_trading\": \"DISABLED\",\n+  \"maximum_append_delay_seconds\": 900,\n+  \"paper_qualified_days\": 0,\n+  \"pnl_usdc\": null,\n+  \"protocol\": \"ARZ-PROSPECTIVE-SOURCE-ONLY-NO-FILL-20261228-V1\",\n+  \"real_capital_authorized_usd\": 0,\n+  \"registered_at_unix\": 1798420707,\n+  \"registered_at_utc\": \"2026-12-28T01:18:27Z\",\n+  \"reviewed_baseline_main\": \"429bb3a35756bba2351cad7a3222f56450e59b8c\",\n+  \"runtime_sha256\": \"64a2d4ba8fbd34c2165c3295b2ca286bacb859a59b4e841336509c4b027beb31\",\n+  \"source_only\": true\n+}"
+  },
+  "first_pr_changed_paths_count": 55,
+  "first_pr_changed_paths_includes_registration": true,
+  "adjacent_comparisons": [
+    {
+      "base": "429bb3a35756bba2351cad7a3222f56450e59b8c",
+      "head": "e6ceab6077cad5adf5945686b440010a568667bc",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "base_commit_sha": "429bb3a35756bba2351cad7a3222f56450e59b8c",
+      "merge_base_commit_sha": "429bb3a35756bba2351cad7a3222f56450e59b8c",
+      "returned_changed_files_count": 55,
+      "protected_path_changes": [
+        {
+          "filename": ".github/workflows/strat01-base-forward.yml",
+          "status": "modified",
+          "additions": 45,
+          "deletions": 0,
+          "changes": 45
+        },
+        {
+          "filename": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+          "status": "added",
+          "additions": 22,
+          "deletions": 0,
+          "changes": 22
+        },
+        {
+          "filename": "scripts/strat01_prospective_shadow_ledger.py",
+          "status": "added",
+          "additions": 203,
+          "deletions": 0,
+          "changes": 203
+        }
+      ]
+    },
+    {
+      "base": "e6ceab6077cad5adf5945686b440010a568667bc",
+      "head": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "base_commit_sha": "e6ceab6077cad5adf5945686b440010a568667bc",
+      "merge_base_commit_sha": "e6ceab6077cad5adf5945686b440010a568667bc",
+      "returned_changed_files_count": 0,
+      "protected_path_changes": []
+    },
+    {
+      "base": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+      "head": "e468890216070af0c16e7f3c19f6d48f5e452a42",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "base_commit_sha": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+      "merge_base_commit_sha": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+      "returned_changed_files_count": 33,
+      "protected_path_changes": []
+    },
+    {
+      "base": "e468890216070af0c16e7f3c19f6d48f5e452a42",
+      "head": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "base_commit_sha": "e468890216070af0c16e7f3c19f6d48f5e452a42",
+      "merge_base_commit_sha": "e468890216070af0c16e7f3c19f6d48f5e452a42",
+      "returned_changed_files_count": 0,
+      "protected_path_changes": []
+    },
+    {
+      "base": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "head": "b20d766971ab78bd55b3108372f6899363ea6779",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "base_commit_sha": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "merge_base_commit_sha": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "returned_changed_files_count": 38,
+      "protected_path_changes": []
+    },
+    {
+      "base": "b20d766971ab78bd55b3108372f6899363ea6779",
+      "head": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "base_commit_sha": "b20d766971ab78bd55b3108372f6899363ea6779",
+      "merge_base_commit_sha": "b20d766971ab78bd55b3108372f6899363ea6779",
+      "returned_changed_files_count": 0,
+      "protected_path_changes": []
+    },
+    {
+      "base": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+      "head": "4c2978627dd2a1b667a0230e46215d39339bd374",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "base_commit_sha": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+      "merge_base_commit_sha": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+      "returned_changed_files_count": 31,
+      "protected_path_changes": []
+    },
+    {
+      "base": "4c2978627dd2a1b667a0230e46215d39339bd374",
+      "head": "568ec15c61d77c38a5850591876e6036bd9a869e",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "base_commit_sha": "4c2978627dd2a1b667a0230e46215d39339bd374",
+      "merge_base_commit_sha": "4c2978627dd2a1b667a0230e46215d39339bd374",
+      "returned_changed_files_count": 0,
+      "protected_path_changes": []
+    }
+  ],
+  "overall_first_merge_to_current_comparison": {
+    "base": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+    "head": "568ec15c61d77c38a5850591876e6036bd9a869e",
+    "status": "ahead",
+    "ahead_by": 6,
+    "behind_by": 0,
+    "total_commits": 6,
+    "base_commit_sha": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+    "merge_base_commit_sha": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+    "returned_changed_files_count": 100,
+    "protected_path_changes": []
+  },
+  "file_blob_matrix": [
+    {
+      "ref": "e6ceab6077cad5adf5945686b440010a568667bc",
+      "files": [
+        {
+          "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+          "git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160"
+        },
+        {
+          "path": "scripts/strat01_prospective_shadow_ledger.py",
+          "git_blob_sha1": "8638d19f14fd787516f5fb86fe0438f8d41d4102"
+        },
+        {
+          "path": "scripts/strat01_investment_readiness.py",
+          "git_blob_sha1": "2ee2df712590ad25fead517ea9140a15c6780c9c"
+        },
+        {
+          "path": "scripts/strat01_base_identity_forward.py",
+          "git_blob_sha1": "afbc3adc1464a4f97895800a508370489f33c17d"
+        },
+        {
+          "path": ".github/workflows/strat01-base-forward.yml",
+          "git_blob_sha1": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9"
+        }
+      ]
+    },
+    {
+      "ref": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+      "files": [
+        {
+          "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+          "git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160"
+        },
+        {
+          "path": "scripts/strat01_prospective_shadow_ledger.py",
+          "git_blob_sha1": "8638d19f14fd787516f5fb86fe0438f8d41d4102"
+        },
+        {
+          "path": "scripts/strat01_investment_readiness.py",
+          "git_blob_sha1": "2ee2df712590ad25fead517ea9140a15c6780c9c"
+        },
+        {
+          "path": "scripts/strat01_base_identity_forward.py",
+          "git_blob_sha1": "afbc3adc1464a4f97895800a508370489f33c17d"
+        },
+        {
+          "path": ".github/workflows/strat01-base-forward.yml",
+          "git_blob_sha1": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9"
+        }
+      ]
+    },
+    {
+      "ref": "e468890216070af0c16e7f3c19f6d48f5e452a42",
+      "files": [
+        {
+          "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+          "git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160"
+        },
+        {
+          "path": "scripts/strat01_prospective_shadow_ledger.py",
+          "git_blob_sha1": "8638d19f14fd787516f5fb86fe0438f8d41d4102"
+        },
+        {
+          "path": "scripts/strat01_investment_readiness.py",
+          "git_blob_sha1": "2ee2df712590ad25fead517ea9140a15c6780c9c"
+        },
+        {
+          "path": "scripts/strat01_base_identity_forward.py",
+          "git_blob_sha1": "afbc3adc1464a4f97895800a508370489f33c17d"
+        },
+        {
+          "path": ".github/workflows/strat01-base-forward.yml",
+          "git_blob_sha1": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9"
+        }
+      ]
+    },
+    {
+      "ref": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "files": [
+        {
+          "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+          "git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160"
+        },
+        {
+          "path": "scripts/strat01_prospective_shadow_ledger.py",
+          "git_blob_sha1": "8638d19f14fd787516f5fb86fe0438f8d41d4102"
+        },
+        {
+          "path": "scripts/strat01_investment_readiness.py",
+          "git_blob_sha1": "2ee2df712590ad25fead517ea9140a15c6780c9c"
+        },
+        {
+          "path": "scripts/strat01_base_identity_forward.py",
+          "git_blob_sha1": "afbc3adc1464a4f97895800a508370489f33c17d"
+        },
+        {
+          "path": ".github/workflows/strat01-base-forward.yml",
+          "git_blob_sha1": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9"
+        }
+      ]
+    },
+    {
+      "ref": "b20d766971ab78bd55b3108372f6899363ea6779",
+      "files": [
+        {
+          "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+          "git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160"
+        },
+        {
+          "path": "scripts/strat01_prospective_shadow_ledger.py",
+          "git_blob_sha1": "8638d19f14fd787516f5fb86fe0438f8d41d4102"
+        },
+        {
+          "path": "scripts/strat01_investment_readiness.py",
+          "git_blob_sha1": "2ee2df712590ad25fead517ea9140a15c6780c9c"
+        },
+        {
+          "path": "scripts/strat01_base_identity_forward.py",
+          "git_blob_sha1": "afbc3adc1464a4f97895800a508370489f33c17d"
+        },
+        {
+          "path": ".github/workflows/strat01-base-forward.yml",
+          "git_blob_sha1": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9"
+        }
+      ]
+    },
+    {
+      "ref": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+      "files": [
+        {
+          "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+          "git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160"
+        },
+        {
+          "path": "scripts/strat01_prospective_shadow_ledger.py",
+          "git_blob_sha1": "8638d19f14fd787516f5fb86fe0438f8d41d4102"
+        },
+        {
+          "path": "scripts/strat01_investment_readiness.py",
+          "git_blob_sha1": "2ee2df712590ad25fead517ea9140a15c6780c9c"
+        },
+        {
+          "path": "scripts/strat01_base_identity_forward.py",
+          "git_blob_sha1": "afbc3adc1464a4f97895800a508370489f33c17d"
+        },
+        {
+          "path": ".github/workflows/strat01-base-forward.yml",
+          "git_blob_sha1": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9"
+        }
+      ]
+    },
+    {
+      "ref": "4c2978627dd2a1b667a0230e46215d39339bd374",
+      "files": [
+        {
+          "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+          "git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160"
+        },
+        {
+          "path": "scripts/strat01_prospective_shadow_ledger.py",
+          "git_blob_sha1": "8638d19f14fd787516f5fb86fe0438f8d41d4102"
+        },
+        {
+          "path": "scripts/strat01_investment_readiness.py",
+          "git_blob_sha1": "2ee2df712590ad25fead517ea9140a15c6780c9c"
+        },
+        {
+          "path": "scripts/strat01_base_identity_forward.py",
+          "git_blob_sha1": "afbc3adc1464a4f97895800a508370489f33c17d"
+        },
+        {
+          "path": ".github/workflows/strat01-base-forward.yml",
+          "git_blob_sha1": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9"
+        }
+      ]
+    },
+    {
+      "ref": "568ec15c61d77c38a5850591876e6036bd9a869e",
+      "files": [
+        {
+          "path": "reports/strat01/prospective-shadow-source-only-v1/registration.json",
+          "git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160"
+        },
+        {
+          "path": "scripts/strat01_prospective_shadow_ledger.py",
+          "git_blob_sha1": "8638d19f14fd787516f5fb86fe0438f8d41d4102"
+        },
+        {
+          "path": "scripts/strat01_investment_readiness.py",
+          "git_blob_sha1": "2ee2df712590ad25fead517ea9140a15c6780c9c"
+        },
+        {
+          "path": "scripts/strat01_base_identity_forward.py",
+          "git_blob_sha1": "afbc3adc1464a4f97895800a508370489f33c17d"
+        },
+        {
+          "path": ".github/workflows/strat01-base-forward.yml",
+          "git_blob_sha1": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9"
+        }
+      ]
+    }
+  ],
+  "post_merge_ci": {
+    "queried_exact_commit": "e12ded91315e9ee93361538b2e685ffa7edfa820",
+    "queried_event": "push",
+    "workflow_run": {
+      "id": 52202495717,
+      "name": "Arz offline-only tests",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_id": 382702853
+    },
+    "job": {
+      "id": 161427313821,
+      "name": "Python offline accounting tests",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 52202495717,
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 2,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run offline unit tests (no keys, no network APIs)",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Evaluate labeled synthetic example",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "number": 8,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "number": 9,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    "selected_log_lines": [
+      "2026-12-28T01:28:51.7082072Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +e12ded91315e9ee93361538b2e685ffa7edfa820:refs/remotes/origin/main",
+      "2026-12-28T01:28:52.3790019Z  * [new ref]         e12ded91315e9ee93361538b2e685ffa7edfa820 -> origin/main",
+      "2026-12-28T01:28:52.3889382Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main",
+      "2026-12-28T01:28:52.5008417Z [command]/usr/bin/git log -1 --format=%H",
+      "2026-12-28T01:28:52.5030034Z e12ded91315e9ee93361538b2e685ffa7edfa820",
+      "2026-12-28T01:28:58.0885555Z Ran 1961 tests in 5.033s",
+      "2026-12-28T01:28:58.0885756Z OK (skipped=4)"
+    ]
+  },
+  "first_pr_ci": {
+    "queried_exact_commit": "e6ceab6077cad5adf5945686b440010a568667bc",
+    "queried_event": "pull_request",
+    "runs": [
+      {
+        "id": 52202372759,
+        "name": "STRAT-01 independent Base identity and first-seen observations",
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_id": 397678963
+      },
+      {
+        "id": 52202372824,
+        "name": "Arz canonical research control plane",
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_id": 396127811
+      },
+      {
+        "id": 52202372776,
+        "name": "Arz offline-only tests",
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_id": 382702853
+      },
+      {
+        "id": 52202372787,
+        "name": "Research-only checks",
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_id": 382715310
+      }
+    ],
+    "strat01_future_capture_job": {
+      "id": 161426916723,
+      "name": "future_capture",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  }
+}

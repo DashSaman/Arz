@@ -1,0 +1,51 @@
+{
+  "actual_all_in_cost_verified": false,
+  "actual_execution_authenticated": false,
+  "actual_fee_verified": false,
+  "actual_full_net_pnl": null,
+  "ancillary_unknown_cycles": 1,
+  "attempt_population_verified": false,
+  "classification": "OFFLINE_SETTLEMENT_DIAGNOSTIC_NOT_AUTHENTICATED",
+  "cost_status": "COST_UNVERIFIED",
+  "cycles_reconciled": 1,
+  "fills_reconciled": 2,
+  "financial_decision": "NO-GO",
+  "independent_source_clock_verified": false,
+  "limitation": "Declared normalized values and statement bytes hash reconcile locally. No claim that values came from the statement, reference was authentic, fees were actual, or all attempts were exported.",
+  "live_trading": "DISABLED",
+  "market": "BTC/USDT",
+  "net_after_declared_known_ancillary": "0.770",
+  "qualified_paper_days": 0,
+  "quote_asset": "USDT",
+  "quote_balance_reconciled": true,
+  "real_capital_authorized_usd": 0,
+  "rows": [
+    {
+      "buy_fill_count": 1,
+      "closed_economic_base": "0.099",
+      "commission_quote_equivalent_at_reference_mid": "0.200",
+      "cycle_index": 1,
+      "known_ancillary_quote": "0.02",
+      "net_after_declared_known_ancillary": "0.770",
+      "quote_buy_debit": "10.0",
+      "quote_sell_credit": "10.790",
+      "quote_trade_pnl": "0.790",
+      "reference_mid_pnl": "0.990",
+      "reference_spread_cost": "0.199",
+      "sell_fill_count": 1,
+      "signed_execution_cost_vs_reference_mid": "0.200",
+      "signed_price_and_delay_deviation": "-0.199",
+      "unknown_ancillary_components": [
+        "withdrawal"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "state": "LOCAL_ARITHMETIC_RECONCILED_AUTHENTICATION_MISSING",
+  "statement_sha256": "f12709b442bd3e42cb8df0f27dcb5adda84583c06f9cda13b52e780294a4488d",
+  "total_commission_quote_equivalent_at_reference_mid": "0.200",
+  "total_declared_known_ancillary_quote": "0.02",
+  "total_quote_trade_pnl": "0.790",
+  "total_signed_execution_cost_vs_mid": "0.200",
+  "venue_eligibility_verified": false
+}
