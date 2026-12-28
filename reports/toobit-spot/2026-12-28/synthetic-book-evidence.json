@@ -1,0 +1,29 @@
+{
+  "base_asset": "ETH",
+  "budget_quote": "20",
+  "buy": {
+    "book": {
+      "body_utf8": "{\"a\":[[\"2001.00\",\"0.1\"],[\"2000.00\",\"0.004\"]],\"b\":[[\"1998.00\",\"0.1\"],[\"1999.00\",\"0.005\"]],\"t\":1798416060020}",
+      "http_status": 200,
+      "request_sent_at_ms": 1798416060000,
+      "response_received_at_ms": 1798416060100,
+      "sha256": "4ce9e534e75e6ea42952ae2cae82f1480aa97ba5e0abb6e030cfb8b240acdc35",
+      "source_url": "https://api.toobit.com/quote/v1/depth?symbol=ETHUSDT&limit=100"
+    },
+    "rules": {
+      "body_utf8": "{\"contracts\":[],\"serverTime\":\"1798416059050\",\"symbols\":[{\"allowMargin\":true,\"baseAsset\":\"ETH\",\"baseAssetPrecision\":\"0.000001\",\"filters\":[{\"filterType\":\"PRICE_FILTER\",\"maxPrice\":\"999999\",\"minPrice\":\"0.01\",\"tickSize\":\"0.01\"},{\"filterType\":\"LOT_SIZE\",\"maxQty\":\"2000\",\"minQty\":\"0.001\",\"stepSize\":\"0.001\"},{\"filterType\":\"MIN_NOTIONAL\",\"minNotional\":\"10\"},{\"filterType\":\"TRADE_AMOUNT\",\"maxAmount\":\"1000000\",\"minAmount\":\"10\",\"minBuyPrice\":\"0.01\"},{\"buyPriceUpRate\":\"0.1\",\"filterType\":\"MARKET_TRADING\",\"sellPriceDownRate\":\"0.1\"},{\"filterType\":\"OPEN_QUOTE\",\"limitMaxPrice\":\"0\",\"limitMinPrice\":\"0\",\"limitOrderEndTime\":\"0\",\"limitOrderStartTime\":\"0\",\"noAllowMarketEndTime\":\"0\",\"noAllowMarketStartTime\":\"0\"}],\"isAggregate\":false,\"quoteAsset\":\"USDT\",\"quotePrecision\":\"0.01\",\"status\":\"TRADING\",\"symbol\":\"ETHUSDT\",\"symbolName\":\"ETHUSDT\"}],\"timezone\":\"UTC\"}",
+      "http_status": 200,
+      "request_sent_at_ms": 1798416059000,
+      "response_received_at_ms": 1798416059100,
+      "sha256": "1bddcb0664f1af04eaa4a79f853946562c156546cd05ecd9641fe64b8dd48639",
+      "source_url": "https://api.toobit.com/api/v1/exchangeInfo"
+    },
+    "signal": null
+  },
+  "mode": "STATIC_SNAPSHOT_DIAGNOSTIC",
+  "profile": "SYNTHETIC_TEST_ONLY",
+  "quote_asset": "USDT",
+  "schema": "ARZ_TOOBIT_SPOT_BOOK_DIAGNOSTIC_V1",
+  "sell": null,
+  "symbol": "ETHUSDT"
+}
