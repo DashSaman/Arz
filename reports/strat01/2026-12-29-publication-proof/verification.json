@@ -1,0 +1,42 @@
+{
+  "account_requests": 0,
+  "actual_fills": 0,
+  "capital_authorization": false,
+  "classification": "LOCAL_OFFLINE_PINNED_REPOSITORY_EVIDENCE_REPLAY_ONLY",
+  "command": "python -m unittest discover -s final29_proof/validation/tests -p test_strat01_registration_publication_proof.py -v",
+  "execution_costs_verified": false,
+  "existing_paths_modified": 0,
+  "file_sha256": {
+    "docs/en/strat01_registration_publication_proof_20261229.md": "79da36ecb9b35a37a018c56104a6d8b005e17c5c46a26b229471b165cc7038f0",
+    "docs/fa/strat01_registration_publication_proof_20261229.md": "f36bb1be8ca0c9db1f8d0d155d9ed8fcdb937830c383db6c90b8d7a30933fb4c",
+    "reports/strat01/2026-12-29-publication-proof/github-publication-receipt.json": "4b828017b503865cd2d4a5df52968121c090837ac3fda82e4de83aa8519301b5",
+    "reports/strat01/2026-12-29-publication-proof/publication-proof.json": "7cc9ee5dec2302d8cb084048bdba72e2d61066133357b3ca4fe377ff5414cfed",
+    "scripts/strat01_registration_publication_proof.py": "c22577a0b5537c1b1d739767f64b2590918fde4dbb586233da1b854965e200ed",
+    "tests/test_strat01_registration_publication_proof.py": "b603eb49f79154711f875370069334acf27718a723ed7884d8538f0d10a5c163"
+  },
+  "financial_decision": "NO-GO",
+  "hypothetical_fills": 0,
+  "independent_market_clock_verified": false,
+  "live_trading": "DISABLED",
+  "local_tests": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 18,
+    "python": "3.12.16",
+    "run": 18,
+    "skipped": 0
+  },
+  "market_provider_requests": 0,
+  "new_files_excluding_this_receipt": 6,
+  "protected_paths_exact_per_commit_reads": 40,
+  "qualified_days_credit": 0,
+  "read_only_github_receipt_retrieved": true,
+  "real_capital_authorized_usd": 0,
+  "remote_writes": 0,
+  "reviewed_main": "568ec15c61d77c38a5850591876e6036bd9a869e",
+  "schema_version": 1,
+  "scope_limitations": "Retrospectively retrieved GitHub-reported metadata and exact matching checkout log, not an external timestamp authority or a market receipt. No new prospective observation or authorization.",
+  "source_authenticity_verified": false,
+  "two_offline_outputs_byte_identical": true,
+  "validation_inputs": "Exact protected raw files materialized from reviewed prior local GitHub references and rechecked against all immutable commit blob IDs"
+}

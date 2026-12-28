@@ -1,0 +1,51 @@
+{
+  "actual_cost_verified": false,
+  "actual_fills": 0,
+  "actual_toobit_data_verified": false,
+  "classification": "RETROSPECTIVE_NEGATIVE_DIAGNOSTIC_NOT_PROFITABILITY_PROOF",
+  "corrected_bounds_evaluated": 54,
+  "data_provider_calls": 0,
+  "exact_dependency_git_blob_sha1": {
+    "scripts/strat01_primary_sixhour_source_audit.py": "2fb4f087c92dedee65128850c2c25b2449f016b1",
+    "scripts/strat01_primary_stress_absorption.py": "0ad6080f711531c8231e470379d586418db95cc1"
+  },
+  "file_sha256": {
+    "docs/en/strat01_primary_daily_disagreement_20261229.md": "7e32a52dcbdabfef6ea7589a1fc11c6f12192344bccd1fd0dd6f85affdda6e6e",
+    "docs/fa/strat01_primary_daily_disagreement_20261229.md": "ceea5a2679d89a8d52ca6ffa0020afa31bef7d8837fab61c58720993aef38be8",
+    "reports/strat01/2026-12-29-primary-daily-disagreement/all_attempts.json": "5f4c3e8fc52df4451e20dade81e5f3d05f0889c57d3cd23c2997b5c6b185f34b",
+    "reports/strat01/2026-12-29-primary-daily-disagreement/summary.json": "515aacc3ce6aa15b77191f1e39ccc772dbdf8ab9bebe3ee8cda4891764712ef3",
+    "research/strat01/2026-12-29-primary-daily-disagreement-protocol.json": "af092e687257c261fafd3f700bb952c53b4be34f81e7a8745151a76f31e6c92d",
+    "scripts/strat01_primary_daily_disagreement.py": "0bf3e98b7aa148b0d7cf5a9921e1d344e3640f47cb3ae9fcd5fabbb09017f47a",
+    "tests/test_strat01_primary_daily_disagreement.py": "7a0a64f64e0e42dc3aea301f4a655eceed31fe1193b9f697807036c46eefe7b3"
+  },
+  "financial_decision": "NO-GO",
+  "full_replay_exit_codes": [
+    0,
+    0
+  ],
+  "full_replay_wall_seconds": [
+    13.647,
+    14.314
+  ],
+  "independent_account_cycle_buy_skip_and_stop_timestamps_verified": true,
+  "independent_account_ending_equity_tolerance": "1e-10",
+  "independent_account_pf_dd_tolerance": "1e-12",
+  "independent_continuous_paths": 15,
+  "independent_event_absolute_tolerance": "1e-13",
+  "independent_event_control_cost_values": 2826,
+  "independent_event_trigger_decisions": 555,
+  "independent_private_validation_script_sha256": "32a9f44d7b2235798a615dab642985b66352d11f37d7c103e49ded8b219c9c3d",
+  "live_trading": "DISABLED",
+  "market_api_calls": 0,
+  "positive_adjusted_lower_bounds": 0,
+  "profitability_proved": false,
+  "prospective_paper_days": 0,
+  "real_capital_authorized_usd": 0,
+  "repeated_actual_report_byte_identical": true,
+  "replay_command": "python -m scripts.strat01_primary_daily_disagreement --input-dir RETAINED_DIR --out NEW_FILE",
+  "reviewed_main": "568ec15c61d77c38a5850591876e6036bd9a869e",
+  "test_command": "python -m unittest discover -s tests -p test_strat01_primary_daily_disagreement.py -q",
+  "test_exit_code": 0,
+  "unit_tests_passed": 10,
+  "verified_at_utc": "2026-12-28T23:15:07.644818+00:00"
+}

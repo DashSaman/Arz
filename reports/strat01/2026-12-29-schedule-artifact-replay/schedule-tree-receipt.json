@@ -1,0 +1,464 @@
+{
+  "schema_version": 1,
+  "repo": "DashSaman/Arz",
+  "head": "568ec15c61d77c38a5850591876e6036bd9a869e",
+  "asof_utc": "2026-12-28T23:08:26Z",
+  "classification": "READ_ONLY_GITHUB_METADATA_RECONCILIATION_NO_NEW_PROVIDER_EVIDENCE",
+  "comparison": {
+    "base": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+    "head": "568ec15c61d77c38a5850591876e6036bd9a869e",
+    "status": "ahead",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "total_commits": 2,
+    "too_large": null,
+    "changed_paths": [
+      {
+        "filename": "RESEARCH_NOW.md",
+        "status": "modified"
+      },
+      {
+        "filename": "docs/en/arz_investment_preparation_20261228.md",
+        "status": "added"
+      },
+      {
+        "filename": "docs/en/strat01_candidate_evidence_intake_20261228.md",
+        "status": "added"
+      },
+      {
+        "filename": "docs/en/strat01_fixed_fill_cost_frontier_20261228.md",
+        "status": "added"
+      },
+      {
+        "filename": "docs/en/strat01_primary_stress_absorption_20261228.md",
+        "status": "added"
+      },
+      {
+        "filename": "docs/en/strat01_shadow_archive_restore_20261228.md",
+        "status": "added"
+      },
+      {
+        "filename": "docs/fa/arz_investment_preparation_20261228.md",
+        "status": "added"
+      },
+      {
+        "filename": "docs/fa/strat01_candidate_evidence_intake_20261228.md",
+        "status": "added"
+      },
+      {
+        "filename": "docs/fa/strat01_fixed_fill_cost_frontier_20261228.md",
+        "status": "added"
+      },
+      {
+        "filename": "docs/fa/strat01_primary_stress_absorption_20261228.md",
+        "status": "added"
+      },
+      {
+        "filename": "docs/fa/strat01_shadow_archive_restore_20261228.md",
+        "status": "added"
+      },
+      {
+        "filename": "reports/strat01/2026-12-28-candidate-intake/current-main-baseline.json",
+        "status": "added"
+      },
+      {
+        "filename": "reports/strat01/2026-12-28-candidate-intake/verification.json",
+        "status": "added"
+      },
+      {
+        "filename": "reports/strat01/2026-12-28-fixed-fill-cost-frontier/all_rows.json",
+        "status": "added"
+      },
+      {
+        "filename": "reports/strat01/2026-12-28-fixed-fill-cost-frontier/verification.json",
+        "status": "added"
+      },
+      {
+        "filename": "reports/strat01/2026-12-28-investment-preparation/verification.json",
+        "status": "added"
+      },
+      {
+        "filename": "reports/strat01/2026-12-28-paper-archive-restore/archive-reconciliation.json",
+        "status": "added"
+      },
+      {
+        "filename": "reports/strat01/2026-12-28-paper-archive-restore/main109-tree-inventory.json",
+        "status": "added"
+      },
+      {
+        "filename": "reports/strat01/2026-12-28-paper-archive-restore/verification.json",
+        "status": "added"
+      },
+      {
+        "filename": "reports/strat01/2026-12-28-primary-stress-absorption/all_attempts.json",
+        "status": "added"
+      },
+      {
+        "filename": "reports/strat01/2026-12-28-primary-stress-absorption/summary.json",
+        "status": "added"
+      },
+      {
+        "filename": "reports/strat01/2026-12-28-primary-stress-absorption/verification.json",
+        "status": "added"
+      },
+      {
+        "filename": "research/strat01/2026-12-28-primary-stress-absorption-protocol.json",
+        "status": "added"
+      },
+      {
+        "filename": "scripts/strat01_candidate_evidence_intake.py",
+        "status": "added"
+      },
+      {
+        "filename": "scripts/strat01_fixed_fill_cost_frontier.py",
+        "status": "added"
+      },
+      {
+        "filename": "scripts/strat01_primary_stress_absorption.py",
+        "status": "added"
+      },
+      {
+        "filename": "scripts/strat01_shadow_archive_reconciliation.py",
+        "status": "added"
+      },
+      {
+        "filename": "tests/test_strat01_candidate_evidence_intake.py",
+        "status": "added"
+      },
+      {
+        "filename": "tests/test_strat01_fixed_fill_cost_frontier.py",
+        "status": "added"
+      },
+      {
+        "filename": "tests/test_strat01_primary_stress_absorption.py",
+        "status": "added"
+      },
+      {
+        "filename": "tests/test_strat01_shadow_archive_reconciliation.py",
+        "status": "added"
+      }
+    ]
+  },
+  "exact_current_blob_pins": {
+    "reports/strat01/2026-12-28-paper-archive-restore/main109-tree-inventory.json": "8c35927999b908493620afe2d31971ab943d59a4",
+    "reports/strat01/prospective-shadow-source-only-v1/registration.json": "1749850967330f82994f984d1f2e7d2408abe160",
+    ".github/workflows/strat01-base-forward.yml": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9",
+    "scripts/strat01_capture_slot_preflight.py": "271b1f073430f315759589604d504f62dad1998f",
+    "scripts/strat01_shadow_archive_reconciliation.py": "35fc4cd9489a0f5d48c3a7517d09af3e0587d8a7"
+  },
+  "queried_workflow_runs_by_head": [
+    {
+      "head": "568ec15c61d77c38a5850591876e6036bd9a869e",
+      "reported_runs": [
+        {
+          "id": 52368540132,
+          "name": "STRAT-01 independent Base identity and first-seen observations",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 338,
+          "jobs_url": "https://api.github.com/repos/DashSaman/Arz/actions/runs/52368540132/jobs",
+          "logs_url": "https://api.github.com/repos/DashSaman/Arz/actions/runs/52368540132/logs",
+          "workflow_id": 397678963
+        },
+        {
+          "id": 52366347036,
+          "name": "STRAT-01 independent Base identity and first-seen observations",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 337,
+          "jobs_url": "https://api.github.com/repos/DashSaman/Arz/actions/runs/52366347036/jobs",
+          "logs_url": "https://api.github.com/repos/DashSaman/Arz/actions/runs/52366347036/logs",
+          "workflow_id": 397678963
+        }
+      ]
+    },
+    {
+      "head": "65aaf999a35f261bee59bfc3570f8a8603e7e2c6",
+      "reported_runs": []
+    },
+    {
+      "head": "b7630d0b9053427a1bfed0f1b9956871a1daca79",
+      "reported_runs": [
+        {
+          "id": 52247774947,
+          "name": "STRAT-01 independent Base identity and first-seen observations",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 336,
+          "jobs_url": "https://api.github.com/repos/DashSaman/Arz/actions/runs/52247774947/jobs",
+          "logs_url": "https://api.github.com/repos/DashSaman/Arz/actions/runs/52247774947/logs",
+          "workflow_id": 397678963
+        },
+        {
+          "id": 52243831957,
+          "name": "STRAT-01 independent Base identity and first-seen observations",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 335,
+          "jobs_url": "https://api.github.com/repos/DashSaman/Arz/actions/runs/52243831957/jobs",
+          "logs_url": "https://api.github.com/repos/DashSaman/Arz/actions/runs/52243831957/logs",
+          "workflow_id": 397678963
+        }
+      ]
+    }
+  ],
+  "scheduled_job_evidence": [
+    {
+      "run_id": "52366347036",
+      "capture_job_id": "161970892930",
+      "jobs": [
+        {
+          "id": 161970892930,
+          "name": "future_capture",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 52366347036,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Refuse stale queued capture before market requests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Fail-closed source, in-run audit contract and trading guards",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Decide current slot at actual UTC runner clock (not nominal cron)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Capture one observed-at-runtime sample",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Audit the captured source and fail closed BEFORE any git push",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Append registered source-only shadow observation (never fill)",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Commit validated source and its financial refusal audit together",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Report shadow failure after preserving independent source evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Preserve both files even when audit, push or branch permissions fail",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            }
+          ]
+        },
+        {
+          "id": 161970895455,
+          "name": "audit",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52366347036,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "artifact_metadata": [
+        {
+          "id": 18077614927,
+          "name": "arz-prospective-capture-plus-investment-audit",
+          "size_in_bytes": 4114433,
+          "url": "https://api.github.com/repos/DashSaman/Arz/actions/artifacts/18077614927",
+          "expired": false,
+          "created_at": "2026-12-28T19:14:47Z",
+          "expires_at": "2027-01-27T19:14:46Z",
+          "updated_at": "2026-12-28T19:14:47Z",
+          "digest": "sha256:6f373ef5ce55814ba5f5dfe11c5bf74c9be8a793b234d7b3abb9880af7fcf53e",
+          "workflow_run": {
+            "id": 52366347036,
+            "repository_id": 1416266043,
+            "head_repository_id": 1416266043,
+            "head_branch": "main",
+            "head_sha": "568ec15c61d77c38a5850591876e6036bd9a869e"
+          }
+        }
+      ],
+      "log_markers": [
+        "2026-12-28T19:14:45.6720823Z {\"capture\": false, \"decision\": \"PAIR_SOURCE_OUTAGE_COOLDOWN\", \"existing_paired\": 125, \"financial_decision\": \"NO-GO\", \"target\": 1798459200}"
+      ]
+    },
+    {
+      "run_id": "52368540132",
+      "capture_job_id": "161978418266",
+      "jobs": [
+        {
+          "id": 161978418266,
+          "name": "future_capture",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 52368540132,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Refuse stale queued capture before market requests",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Fail-closed source, in-run audit contract and trading guards",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Decide current slot at actual UTC runner clock (not nominal cron)",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Capture one observed-at-runtime sample",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 6
+            },
+            {
+              "name": "Audit the captured source and fail closed BEFORE any git push",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 7
+            },
+            {
+              "name": "Append registered source-only shadow observation (never fill)",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 8
+            },
+            {
+              "name": "Commit validated source and its financial refusal audit together",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 9
+            },
+            {
+              "name": "Report shadow failure after preserving independent source evidence",
+              "status": "completed",
+              "conclusion": "skipped",
+              "number": 10
+            },
+            {
+              "name": "Preserve both files even when audit, push or branch permissions fail",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 11
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 22
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 23
+            }
+          ]
+        },
+        {
+          "id": 161978420662,
+          "name": "audit",
+          "status": "completed",
+          "conclusion": "skipped",
+          "run_id": 52368540132,
+          "logs_url": null,
+          "steps": null
+        }
+      ],
+      "artifact_metadata": [
+        {
+          "id": 18078579540,
+          "name": "arz-prospective-capture-plus-investment-audit",
+          "size_in_bytes": 4114434,
+          "url": "https://api.github.com/repos/DashSaman/Arz/actions/artifacts/18078579540",
+          "expired": false,
+          "created_at": "2026-12-28T19:27:16Z",
+          "expires_at": "2027-01-27T19:27:15Z",
+          "updated_at": "2026-12-28T19:27:16Z",
+          "digest": "sha256:1338cf97b424b3f5910969e42e635ab6381046684ebaf5c6ed6670730969f91e",
+          "workflow_run": {
+            "id": 52368540132,
+            "repository_id": 1416266043,
+            "head_repository_id": 1416266043,
+            "head_branch": "main",
+            "head_sha": "568ec15c61d77c38a5850591876e6036bd9a869e"
+          }
+        }
+      ],
+      "log_markers": [
+        "2026-12-28T19:27:14.7986511Z {\"capture\": false, \"decision\": \"PAIR_SOURCE_OUTAGE_COOLDOWN\", \"existing_paired\": 125, \"financial_decision\": \"NO-GO\", \"target\": 1798459200}"
+      ]
+    }
+  ],
+  "no_forward_source_audit_ledger_paths_changed": true,
+  "data_provider_requests": 0,
+  "workflow_dispatches": 0,
+  "remote_writes": 0,
+  "limits": "GitHub read-only metadata and artifacts queried at snapshot; not a current-provider response, schedule future guarantee, or market performance evidence."
+}

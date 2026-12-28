@@ -1,0 +1,29 @@
+{
+  "actual_cost_verified": false,
+  "actual_user_records_available": 0,
+  "file_sha256": {
+    "docs/en/strat01_spot_settlement_cost_intake_20261229.md": "e653658f705e33d6707abf8b96a8809e87449877eabcf6cb3c37d980c816d54c",
+    "docs/fa/strat01_spot_settlement_cost_intake_20261229.md": "a07939b512b449b9f6a5fd37bcb208ffe0988c7093cc7438dc07226aba4118b1",
+    "reports/strat01/2026-12-29-settlement-cost-intake/synthetic_reconciliation.json": "67fee1d125b2dfe438956d992b4ee2a1234515c7046e412dbe3b9fa9267a1aaf",
+    "scripts/strat01_spot_settlement_cost_intake.py": "1fcb8dbc729ab638e91b4dbdad4bb4045117081611952cb94fd252e6277d4c22",
+    "tests/test_strat01_spot_settlement_cost_intake.py": "24b7aa6a76d0d46ece9e17da18c9b8cb78c23ca2025f5df7a965ea2c1ddb6f36"
+  },
+  "financial_decision": "NO-GO",
+  "independent_arithmetic_qa": "pass; separate reviewer before owner-only output permission hardening; final root test replay identical",
+  "live_trading": "DISABLED",
+  "module_market_provider_calls": 0,
+  "posix_0600_under_umask_000_verified": true,
+  "real_capital_authorized_usd": 0,
+  "real_orders": 0,
+  "reviewed_main": "568ec15c61d77c38a5850591876e6036bd9a869e",
+  "synthetic_cli_exit_codes": [
+    2,
+    2
+  ],
+  "synthetic_report_byte_identical": true,
+  "test_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:. python -m unittest discover -s tests -p test_strat01_spot_settlement_cost_intake.py -v",
+  "test_exit_code": 0,
+  "test_log_sha256": "5d793426c9ad0a2a428f79e65f606ce51c4cf8bc87052681bc3ef7b9ffc0b3a2",
+  "tests_passed": 25,
+  "verified_at_utc": "2026-12-28T23:16:08.750369+00:00"
+}

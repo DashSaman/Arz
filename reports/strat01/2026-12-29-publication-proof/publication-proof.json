@@ -1,0 +1,50 @@
+{
+  "actual_execution_costs_verified": false,
+  "actual_fills": 0,
+  "capital_authorization": false,
+  "classification": "REVIEWED_GITHUB_REPOSITORY_PUBLICATION_CHRONOLOGY_ONLY",
+  "details": {
+    "exact_chain_commits_with_identical_protected_blobs": 8,
+    "exact_protected_blob_checks": 40,
+    "first_eligible_close_utc": "2026-12-28T04:00:00Z",
+    "first_post_merge_ci_checkout": {
+      "checkout_commit_log_utc": "2026-12-28T01:28:52.5030034Z",
+      "job_id": 161427313821,
+      "test_conclusion_log_line": "OK (skipped=4)",
+      "tests_log_line": "Ran 1961 tests in 5.033s",
+      "tests_log_utc": "2026-12-28T01:28:58.0885555Z",
+      "workflow_run_id": 52202495717
+    },
+    "first_pr_created_at_utc": "2026-12-28T01:27:34Z",
+    "first_pr_merged_at_utc": "2026-12-28T01:28:41Z",
+    "overall_compare_file_inventory_used_as_continuity_proof": false,
+    "protected_git_blob_identities": {
+      ".github/workflows/strat01-base-forward.yml": "96257a6574ef1c0c66c5ce0089e1a895d0d8b1d9",
+      "reports/strat01/prospective-shadow-source-only-v1/registration.json": "1749850967330f82994f984d1f2e7d2408abe160",
+      "scripts/strat01_base_identity_forward.py": "afbc3adc1464a4f97895800a508370489f33c17d",
+      "scripts/strat01_investment_readiness.py": "2ee2df712590ad25fead517ea9140a15c6780c9c",
+      "scripts/strat01_prospective_shadow_ledger.py": "8638d19f14fd787516f5fb86fe0438f8d41d4102"
+    },
+    "registration_git_blob_sha1": "1749850967330f82994f984d1f2e7d2408abe160",
+    "registration_local_clock_utc": "2026-12-28T01:18:27Z",
+    "registration_runtime_sha256": "64a2d4ba8fbd34c2165c3295b2ca286bacb859a59b4e841336509c4b027beb31",
+    "registration_sha256": "be014960590a246cc6b6a21b44d8e4c39f5b2be0241018fc27dc20f66a1764a2",
+    "reviewed_main": "568ec15c61d77c38a5850591876e6036bd9a869e",
+    "seconds_publication_before_first_target": 9079
+  },
+  "execution_quote_or_fill_verified": false,
+  "financial_decision": "NO-GO",
+  "hypothetical_fills": 0,
+  "independent_market_clock_verified": false,
+  "live_trading": "DISABLED",
+  "market_source_authenticity_verified": false,
+  "pnl_usdc": null,
+  "positive_stage_adapter_implemented": false,
+  "publication_clock_scope": "GitHub-reported PR merge timestamp and matching checkout log; not a cryptographic external timestamp authority",
+  "qualified_prospective_days_credit": 0,
+  "real_capital_authorized_usd": 0,
+  "repository_registration_publication_before_target_verified": true,
+  "reviewed_receipt_sha256": "4b828017b503865cd2d4a5df52968121c090837ac3fda82e4de83aa8519301b5",
+  "schema_version": 1,
+  "source_original_publication_proven": false
+}
