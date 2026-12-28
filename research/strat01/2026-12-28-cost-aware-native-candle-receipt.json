@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "parent_protocol_sha256": "0c7cd222eaadfca23af150775e16527a98877798787283b74040d2fcc92c8f34",
+  "classification": "NATIVE_HISTORICAL_POOL_CANDLES_RESEARCH_ONLY",
+  "data_csv_sha256": "0d6e9aebff641b1e7cb929e35fc5903cc8b0efe55e595eaab93e680bb1cd46cf",
+  "data_manifest_sha256": "72e5d09e405d396f5da1b87fdb61c99362efe09f5df8713c0a5794fcf3480dc9",
+  "source_and_coverage_note": "User-authorized read-only GeckoTerminal typed connector for exact Base WETH/USDC and cbBTC/USDC pool identities, 1998 synchronized 4h completed candles per pool from 2026-01-29 00:00 UTC to 2026-12-28 00:00 UTC exclusive, no gaps; two pages each, deduplicate equivalent overlap; no raw source distribution or commercial-rights claim. A further request returned an explicit nonretryable 502 and collection stopped. No market-price statistics or new outcome were consulted before freezing this receipt. Apply all 15 prior fixed windows including timestamp-only longest contiguous rule and unchanged 194 warmup. Run both the newly frozen cost-aware family and the untouched original four-variant family (legacy implementation SHA256 6f690e1fd919a20841060d8fcb4c8af0a49d9702fe97a74312d1a0c8c4917b19, prior protocol SHA256 7afc981ead94c4e768a4a2dd93a011ae972952649a3f7bb7cf8498fedfc1280f) as separate native-candle historical diagnostics with their respective original semantics, no selection, no invented observations, no comparison unlike risk sizing as a matched control.",
+  "freeze_before_new_outcomes": true,
+  "verified_execution_costs": false,
+  "fresh_oos_verified": false
+}

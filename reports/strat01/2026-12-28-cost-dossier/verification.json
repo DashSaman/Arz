@@ -1,0 +1,63 @@
+{
+  "all_sources_normalized_or_retained_evidence_only": true,
+  "classification": "LOCAL_OFFLINE_VERIFICATION_NOT_PROVEN_EXECUTION_PROFIT_OR_FINANCIAL_APPROVAL",
+  "deterministic_actual_local_audit_repeats": {
+    "public_pool_cost_sample_byte_identical": true,
+    "retained_cost_audit_byte_identical": true
+  },
+  "file_hashes": {
+    "docs/en/strat01_follower_cost_dossier_20261228.md": {
+      "bytes": 9434,
+      "sha256": "e8510637fbffb7dc0a4dfeb11dbfad108c12dc62b4a4df8c93dc138183ff9f85"
+    },
+    "docs/fa/strat01_follower_cost_dossier_20261228.md": {
+      "bytes": 8370,
+      "sha256": "6741fcb21b6211bea5f67d3f05e077fe371e886101dbda272a7559c98d054d9e"
+    },
+    "reports/strat01/2026-12-28-cost-dossier/pinned-capture-git-blobs.json": {
+      "bytes": 44984,
+      "sha256": "963c75c28d2d13ce82bc1ec7d6fada3ab9a4dd90dd482521e57dbe47a86ad7c9"
+    },
+    "reports/strat01/2026-12-28-cost-dossier/public-pool-cost-sample.json": {
+      "bytes": 11891,
+      "sha256": "9350f9f03334f0502748da6549edd76b551248e02ea130c9f8124702c93157ef"
+    },
+    "reports/strat01/2026-12-28-cost-dossier/retained-cost-audit.json": {
+      "bytes": 3770,
+      "sha256": "c751315e9f3dc8e9eb2d65bc66c7646e0a11743e107149837c05d63b615b7f98"
+    },
+    "scripts/strat01_follower_cost_dossier.py": {
+      "bytes": 12044,
+      "sha256": "2e06cda5957fd54cd72d5a832a09985218c1c12862a4c64ce124724677b58017"
+    },
+    "scripts/strat01_public_pool_cost_sample.py": {
+      "bytes": 14685,
+      "sha256": "7f470afeb8962413da31df71915aba7ea9f692c9cf5ba9aae6f7ee53e9e8311a"
+    },
+    "src/arz/follower_cost_evidence.py": {
+      "bytes": 16695,
+      "sha256": "5fab064a98b7edec2e6f594772261525bf663512f41f379b3ec01c533f451400"
+    },
+    "tests/test_follower_cost_evidence.py": {
+      "bytes": 14801,
+      "sha256": "fe289504def1b77facf2c168731b5a808bf8a1dbaee401f66748233f9874114c"
+    },
+    "tests/test_public_pool_cost_sample.py": {
+      "bytes": 8651,
+      "sha256": "eaeaf8937544806d7f06c0d67ed5f5882a0922a6c144df51bd0602f669fcc124"
+    }
+  },
+  "investment_gate": "NO-GO",
+  "live_trading": "DISABLED",
+  "real_capital_authorized_usdc": 0,
+  "tests": {
+    "follower_dossier_synthetic": {
+      "failed": 0,
+      "passed": 27
+    },
+    "public_event_sample_synthetic": {
+      "failed": 0,
+      "passed": 25
+    }
+  }
+}

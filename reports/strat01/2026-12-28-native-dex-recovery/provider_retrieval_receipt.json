@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "classification": "PUBLIC_CONNECTOR_RETRIEVAL_RECEIPT_NO_LIVE_ORDERS",
+  "source": "GeckoTerminal through installed Firecrawl Alexandria connector; public API without paid upgrade",
+  "pool_candle_pages": [
+    {
+      "page": 1,
+      "source_requests": 2,
+      "returned_records_each": [
+        {
+          "pool": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+          "asset": "WETH",
+          "count": 1000,
+          "oldest_utc": "2026-07-14T12:00:00.000Z",
+          "newest_utc": "2026-12-28T00:00:00.000Z",
+          "observed_at_ms": 1798418554115,
+          "source_url": "https://api.geckoterminal.com/api/v2/networks/base/pools/0xd0b53d9277642d899df5c87a3966a349a798f224/ohlcv/hour?aggregate=4&limit=1000&currency=token&before_timestamp=1798416000&token=0x4200000000000000000000000000000000000006"
+        },
+        {
+          "pool": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+          "asset": "cbBTC",
+          "count": 1000,
+          "oldest_utc": "2026-07-14T12:00:00.000Z",
+          "newest_utc": "2026-12-28T00:00:00.000Z",
+          "observed_at_ms": 1798418554358,
+          "source_url": "https://api.geckoterminal.com/api/v2/networks/base/pools/0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef/ohlcv/hour?aggregate=4&limit=1000&currency=token&before_timestamp=1798416000&token=0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+        }
+      ],
+      "reported_included_credits": 10
+    },
+    {
+      "page": 2,
+      "source_requests": 2,
+      "returned_records_each": [
+        {
+          "pool": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+          "asset": "WETH",
+          "count": 1000,
+          "oldest_utc": "2026-01-29T00:00:00.000Z",
+          "newest_utc": "2026-07-14T12:00:00.000Z",
+          "observed_at_ms": 1798418635358,
+          "source_url": "https://api.geckoterminal.com/api/v2/networks/base/pools/0xd0b53d9277642d899df5c87a3966a349a798f224/ohlcv/hour?aggregate=4&limit=1000&currency=token&before_timestamp=1784030400&token=0x4200000000000000000000000000000000000006"
+        },
+        {
+          "pool": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+          "asset": "cbBTC",
+          "count": 1000,
+          "oldest_utc": "2026-01-29T00:00:00.000Z",
+          "newest_utc": "2026-07-14T12:00:00.000Z",
+          "observed_at_ms": 1798418635378,
+          "source_url": "https://api.geckoterminal.com/api/v2/networks/base/pools/0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef/ohlcv/hour?aggregate=4&limit=1000&currency=token&before_timestamp=1784030400&token=0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf"
+        }
+      ],
+      "reported_included_credits": 10
+    }
+  ],
+  "older_cursor_attempt": {
+    "before_timestamp": 1769644800,
+    "requested_pools": 2,
+    "returned_errors": [
+      {
+        "code": "provider_error",
+        "message": "The data source failed in a way that retrying will not fix. Nothing was charged.",
+        "status": 502
+      },
+      {
+        "code": "provider_error",
+        "message": "The data source failed in a way that retrying will not fix. Nothing was charged.",
+        "status": 502
+      }
+    ],
+    "retried": false,
+    "older_data_recovered": false
+  },
+  "trade_pages": {
+    "requested_pools": 2,
+    "returned_per_pool": [
+      {
+        "pool": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+        "count": 300,
+        "observed_at_ms": 1798418820892,
+        "source_url": "https://api.geckoterminal.com/api/v2/networks/base/pools/0xd0b53d9277642d899df5c87a3966a349a798f224/trades?trade_volume_in_usd_greater_than=0"
+      },
+      {
+        "pool": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef",
+        "count": 300,
+        "observed_at_ms": 1798418821344,
+        "source_url": "https://api.geckoterminal.com/api/v2/networks/base/pools/0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef/trades?trade_volume_in_usd_greater_than=0"
+      }
+    ],
+    "reported_included_credits": 10
+  },
+  "explorer": {
+    "successful_selected_transaction_fee_pages": 3,
+    "successful_selected_pool_log_pages": 3,
+    "provider": "Base Blockscout public explorer REST API",
+    "reported_credits": 6
+  },
+  "total_reported_connector_credits": 36,
+  "feedback_reported_refunds": 1,
+  "new_purchase": false,
+  "no_provider_refusal_retry": true,
+  "raw_redistribution": false,
+  "source_terms": "https://www.coingecko.com/en/api_terms",
+  "source_rights_limitation": "Source terms discourage persistent caching and require security/refresh considerations; no commercial or public redistribution rights asserted. Only aggregate replay results, metadata, source pins and code published. Raw source working copies are temporary and not durable licensed archives.",
+  "live_trading": "DISABLED",
+  "financial_decision": "NO-GO",
+  "authorized_capital_usd": 0
+}

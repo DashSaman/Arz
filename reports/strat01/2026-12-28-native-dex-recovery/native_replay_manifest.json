@@ -1,0 +1,12 @@
+{
+  "csv_sha256": "0d6e9aebff641b1e7cb929e35fc5903cc8b0efe55e595eaab93e680bb1cd46cf",
+  "dataset_class": "BASE_DEX_CANDLES_UNVERIFIED",
+  "last_complete_end_utc": "2026-12-28T00:00:00Z",
+  "markets": {
+    "WETH": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+    "cbBTC": "0xfbb6eed8e7aa03b138556eedaf5d271a5e1e43ef"
+  },
+  "provenance_note": "Base chain 8453 pool addresses and token identity pinned by prior repo receipt; prices expressed in USDC token currency, UTC 4h opens. Connector typed historical records, not upstream HTTP bytes or full on-chain log reconstruction; source historic candles do not verify +60s executable quotes, fees, or prospective paper. Deduplicated exact inclusive pagination overlap and excluded unfinished latest candle. No interpolation. Raw source not redistributed; private research only, no commercial rights assertion.",
+  "schema_version": 1,
+  "source": "GeckoTerminal exact Base Uniswap V3 native pools via typed Alexandria connector (two completed pages per market)."
+}

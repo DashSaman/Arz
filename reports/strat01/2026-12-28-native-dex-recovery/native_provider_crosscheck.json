@@ -1,0 +1,223 @@
+{
+  "authorized_capital_usd": 0,
+  "classification": "CROSS_PROVIDER_NATIVE_POOL_SOURCE_CONSISTENCY_DIAGNOSTIC_NOT_EXECUTION_PROOF",
+  "comparison_definition": "100*(new GeckoTerminal token-quote candle price/old retained Trading Strategy candle price - 1); reported absolute and signed summary only, exact timestamp, no time shift",
+  "coverage_is_retroactive_not_prospective_backfill": true,
+  "financial_decision": "NO-GO",
+  "independent_page_reassembly_matches_exact_normalized_rows": true,
+  "limits": [
+    "The new provider is a DEX-indexed typed candle source. Exact typed-page hashes and normalized rows reassemble, not raw upstream HTTP bytes or receipt/log completeness.",
+    "Retained capture and token-quote source may differ in USDC-vs-USD normalization, filtering, and candle construction. No USD/USDC peg assumption or exact matching asserted.",
+    "Extreme high/low disagreements can exceed 5%; no intrabar risk, stop execution, follower quote, or reproducible fee proof may be inferred.",
+    "The 246 historical missing capture slots now having retrospective provider prices are NOT historical original first-seen observations or qualified paper days.",
+    "No raw historical values or external licensed data exported by this aggregate diagnostic."
+  ],
+  "live_trading": "DISABLED",
+  "metrics_by_asset": {
+    "WETH": {
+      "all_overlap": {
+        "close": {
+          "abs_diff_over_0_1pct_count": 1,
+          "abs_diff_over_0_5pct_count": 0,
+          "abs_diff_over_1pct_count": 0,
+          "count": 125,
+          "max_abs_relative_diff_pct": 0.14538799088531038,
+          "median_abs_relative_diff_pct": 0.04899891600830373,
+          "median_signed_relative_diff_pct": 0.047092845183998346,
+          "p95_abs_relative_diff_pct": 0.05880935865656843
+        },
+        "high": {
+          "abs_diff_over_0_1pct_count": 94,
+          "abs_diff_over_0_5pct_count": 37,
+          "abs_diff_over_1pct_count": 0,
+          "count": 125,
+          "max_abs_relative_diff_pct": 0.906134251293762,
+          "median_abs_relative_diff_pct": 0.3224182835181194,
+          "median_signed_relative_diff_pct": 0.3224182835181194,
+          "p95_abs_relative_diff_pct": 0.7387224363736431
+        },
+        "low": {
+          "abs_diff_over_0_1pct_count": 23,
+          "abs_diff_over_0_5pct_count": 6,
+          "abs_diff_over_1pct_count": 0,
+          "count": 125,
+          "max_abs_relative_diff_pct": 0.7812742781558699,
+          "median_abs_relative_diff_pct": 0.042883795365551286,
+          "median_signed_relative_diff_pct": -0.041988889440366356,
+          "p95_abs_relative_diff_pct": 0.4588718469584163
+        },
+        "open": {
+          "abs_diff_over_0_1pct_count": 1,
+          "abs_diff_over_0_5pct_count": 0,
+          "abs_diff_over_1pct_count": 0,
+          "count": 125,
+          "max_abs_relative_diff_pct": 0.2382233695497446,
+          "median_abs_relative_diff_pct": 0.04882762380915739,
+          "median_signed_relative_diff_pct": -0.006448283394306248,
+          "p95_abs_relative_diff_pct": 0.06309057508696751
+        }
+      },
+      "retained_timely_1h_subset": {
+        "close": {
+          "abs_diff_over_0_1pct_count": 0,
+          "abs_diff_over_0_5pct_count": 0,
+          "abs_diff_over_1pct_count": 0,
+          "count": 43,
+          "max_abs_relative_diff_pct": 0.07609885171281007,
+          "median_abs_relative_diff_pct": 0.05276181391592234,
+          "median_signed_relative_diff_pct": 0.05276181391592234,
+          "p95_abs_relative_diff_pct": 0.06415687546794292
+        },
+        "high": {
+          "abs_diff_over_0_1pct_count": 35,
+          "abs_diff_over_0_5pct_count": 15,
+          "abs_diff_over_1pct_count": 0,
+          "count": 43,
+          "max_abs_relative_diff_pct": 0.8048741558837952,
+          "median_abs_relative_diff_pct": 0.35753895298298904,
+          "median_signed_relative_diff_pct": 0.35753895298298904,
+          "p95_abs_relative_diff_pct": 0.7402332872251044
+        },
+        "low": {
+          "abs_diff_over_0_1pct_count": 7,
+          "abs_diff_over_0_5pct_count": 3,
+          "abs_diff_over_1pct_count": 0,
+          "count": 43,
+          "max_abs_relative_diff_pct": 0.6235746275042338,
+          "median_abs_relative_diff_pct": 0.04170647829051511,
+          "median_signed_relative_diff_pct": -0.04170647829051511,
+          "p95_abs_relative_diff_pct": 0.5177841775627648
+        },
+        "open": {
+          "abs_diff_over_0_1pct_count": 0,
+          "abs_diff_over_0_5pct_count": 0,
+          "abs_diff_over_1pct_count": 0,
+          "count": 43,
+          "max_abs_relative_diff_pct": 0.09443103598325382,
+          "median_abs_relative_diff_pct": 0.05176639131525641,
+          "median_signed_relative_diff_pct": 0.04776871907902922,
+          "p95_abs_relative_diff_pct": 0.06800296974549924
+        }
+      }
+    },
+    "cbBTC": {
+      "all_overlap": {
+        "close": {
+          "abs_diff_over_0_1pct_count": 5,
+          "abs_diff_over_0_5pct_count": 2,
+          "abs_diff_over_1pct_count": 1,
+          "count": 125,
+          "max_abs_relative_diff_pct": 1.677685717327947,
+          "median_abs_relative_diff_pct": 0.04803670607165895,
+          "median_signed_relative_diff_pct": 0.03921807444916546,
+          "p95_abs_relative_diff_pct": 0.09208543613061314
+        },
+        "high": {
+          "abs_diff_over_0_1pct_count": 53,
+          "abs_diff_over_0_5pct_count": 29,
+          "abs_diff_over_1pct_count": 13,
+          "count": 125,
+          "max_abs_relative_diff_pct": 3.348843401574431,
+          "median_abs_relative_diff_pct": 0.05899275690030781,
+          "median_signed_relative_diff_pct": 0.05666721726746829,
+          "p95_abs_relative_diff_pct": 2.1137164900914516
+        },
+        "low": {
+          "abs_diff_over_0_1pct_count": 83,
+          "abs_diff_over_0_5pct_count": 59,
+          "abs_diff_over_1pct_count": 47,
+          "count": 125,
+          "max_abs_relative_diff_pct": 7.076052583884447,
+          "median_abs_relative_diff_pct": 0.4551426234340474,
+          "median_signed_relative_diff_pct": -0.39970580164351854,
+          "p95_abs_relative_diff_pct": 5.554838689392848
+        },
+        "open": {
+          "abs_diff_over_0_1pct_count": 4,
+          "abs_diff_over_0_5pct_count": 1,
+          "abs_diff_over_1pct_count": 1,
+          "count": 125,
+          "max_abs_relative_diff_pct": 1.227497626461787,
+          "median_abs_relative_diff_pct": 0.04928109961121275,
+          "median_signed_relative_diff_pct": -0.03816827493404919,
+          "p95_abs_relative_diff_pct": 0.07761307133597724
+        }
+      },
+      "retained_timely_1h_subset": {
+        "close": {
+          "abs_diff_over_0_1pct_count": 2,
+          "abs_diff_over_0_5pct_count": 0,
+          "abs_diff_over_1pct_count": 0,
+          "count": 43,
+          "max_abs_relative_diff_pct": 0.13549941036665605,
+          "median_abs_relative_diff_pct": 0.04753497802238693,
+          "median_signed_relative_diff_pct": 0.038890208436493365,
+          "p95_abs_relative_diff_pct": 0.07650127721703612
+        },
+        "high": {
+          "abs_diff_over_0_1pct_count": 15,
+          "abs_diff_over_0_5pct_count": 8,
+          "abs_diff_over_1pct_count": 3,
+          "count": 43,
+          "max_abs_relative_diff_pct": 2.9279532993344595,
+          "median_abs_relative_diff_pct": 0.05899275690030781,
+          "median_signed_relative_diff_pct": 0.05899275690030781,
+          "p95_abs_relative_diff_pct": 1.2178880795543068
+        },
+        "low": {
+          "abs_diff_over_0_1pct_count": 26,
+          "abs_diff_over_0_5pct_count": 21,
+          "abs_diff_over_1pct_count": 17,
+          "count": 43,
+          "max_abs_relative_diff_pct": 6.616267583712867,
+          "median_abs_relative_diff_pct": 0.4644346035663124,
+          "median_signed_relative_diff_pct": -0.39970580164351854,
+          "p95_abs_relative_diff_pct": 5.729866766268027
+        },
+        "open": {
+          "abs_diff_over_0_1pct_count": 1,
+          "abs_diff_over_0_5pct_count": 0,
+          "abs_diff_over_1pct_count": 0,
+          "count": 43,
+          "max_abs_relative_diff_pct": 0.10209241061362175,
+          "median_abs_relative_diff_pct": 0.0482766818795078,
+          "median_signed_relative_diff_pct": 0.036142660011413946,
+          "p95_abs_relative_diff_pct": 0.06937369423350147
+        }
+      }
+    }
+  },
+  "native_first_open_utc": "2026-01-29T00:00:00Z",
+  "native_last_complete_end_utc": "2026-12-28T00:00:00Z",
+  "native_paired_contiguous_4h_slots": 1998,
+  "native_provider_csv_sha256": "0d6e9aebff641b1e7cb929e35fc5903cc8b0efe55e595eaab93e680bb1cd46cf",
+  "native_source_audit_sha256": "b68d87a301962a58574bfe771fd21099419d33a45879d3fc22d1b1444c2d7058",
+  "onchain_log_completeness_or_same_candle_semantics_proven": false,
+  "overlap_first_open_utc": "2026-10-27T04:00:00Z",
+  "overlap_last_open_utc": "2026-12-10T04:00:00Z",
+  "overlap_paired_slots": 125,
+  "page_verification": {
+    "WETH": {
+      "exact_pagination_overlap_records": 1,
+      "incomplete_or_after_cutoff_excluded": 1,
+      "typed_page_records": 2000,
+      "validated_complete_rows": 1998
+    },
+    "cbBTC": {
+      "exact_pagination_overlap_records": 1,
+      "incomplete_or_after_cutoff_excluded": 1,
+      "typed_page_records": 2000,
+      "validated_complete_rows": 1998
+    }
+  },
+  "proof_of_exact_current_follower_quote_or_cost": false,
+  "qualified_prospective_days": 0,
+  "retained_archive_source_paired_slots": 125,
+  "retained_capture_csv_sha256": "a4ca959dc0ee03f0f1cd624add5384d16ed6347431d7f35edf37ebbf2bb90d98",
+  "retained_historical_requested_grid_slots": 371,
+  "retained_operationally_timely_pair_overlap": 43,
+  "retained_requested_grid_missing_slots_now_covered_by_retro_provider": 246,
+  "schema_version": 1,
+  "source_upstream_http_bytes_verified": false,
+  "volume_comparison_performed": false
+}

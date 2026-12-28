@@ -1,0 +1,206 @@
+{
+  "classification": "LOCAL_RESEARCH_INTEGRATION_NOT_FINANCIAL_APPROVAL",
+  "data": {
+    "asset_rows": 3996,
+    "complete_onchain_raw_logs_verified": false,
+    "completed_4h_pairs": 1998,
+    "historical_warmup_met": true,
+    "public_indexed_swaps": 600,
+    "public_indexed_whole_transaction_fee_matches": 3,
+    "vendor_raw_data_redistributed": false
+  },
+  "files": {
+    "RESEARCH_NOW.md": {
+      "bytes": 70481,
+      "sha256": "f8df6551f4c2835cd3cdba713125c5fd94b1f06303cd3da64d49cb481727d8b1"
+    },
+    "docs/en/arz_native_dex_checkpoint_20261228.md": {
+      "bytes": 7221,
+      "sha256": "aec34baf5483ae1b13c27edc42b224883de67da3a0f21bb21c9eb8aad33cc334"
+    },
+    "docs/en/strat01_cost_aware_improvement_20261228.md": {
+      "bytes": 7947,
+      "sha256": "faa219f267d71f32ba2d5fd0b924c3293396dff5ab5f3aa27c4924d4d7573567"
+    },
+    "docs/en/strat01_follower_cost_dossier_20261228.md": {
+      "bytes": 9434,
+      "sha256": "e8510637fbffb7dc0a4dfeb11dbfad108c12dc62b4a4df8c93dc138183ff9f85"
+    },
+    "docs/en/strat01_native_data_crosscheck_20261228.md": {
+      "bytes": 7756,
+      "sha256": "39917c3b1524ba8a77f4882e88e3229896673735bed62c30a197b98a5be4f06f"
+    },
+    "docs/fa/arz_native_dex_checkpoint_20261228.md": {
+      "bytes": 7056,
+      "sha256": "bf9cf2de5151d7d00c5f2dfc82e300313dcc283808a0f6251387cc5b370cb930"
+    },
+    "docs/fa/strat01_cost_aware_improvement_20261228.md": {
+      "bytes": 9678,
+      "sha256": "7f59087d617a617701158f79472be70cb3cb7d197e01827d9c75d2699f019914"
+    },
+    "docs/fa/strat01_follower_cost_dossier_20261228.md": {
+      "bytes": 8370,
+      "sha256": "6741fcb21b6211bea5f67d3f05e077fe371e886101dbda272a7559c98d054d9e"
+    },
+    "docs/fa/strat01_native_data_crosscheck_20261228.md": {
+      "bytes": 7099,
+      "sha256": "f497aa875f728fabead055f96de8c13b013836b2b7f42e76e1c08c1a10240578"
+    },
+    "reports/strat01/2026-12-28-cost-aware-strategy-improvement/native_improved_attempts.json": {
+      "bytes": 133435,
+      "sha256": "6215f7c89284034e3d027e413ab46f3dd6904e0a4a591634af8ed8cb8960be5d"
+    },
+    "reports/strat01/2026-12-28-cost-aware-strategy-improvement/native_original_attempts.json": {
+      "bytes": 120966,
+      "sha256": "3b2ac1236a33e4fb595c044c6ac3b8c4314b4077c18c95a35974536d68363092"
+    },
+    "reports/strat01/2026-12-28-cost-aware-strategy-improvement/proxy_improved_attempts.json": {
+      "bytes": 272094,
+      "sha256": "065b9e93436513e2fea80e860638829a130de77d6370d2224f62d9323c05ebfb"
+    },
+    "reports/strat01/2026-12-28-cost-aware-strategy-improvement/strategy_independent_review_receipt.json": {
+      "bytes": 3799,
+      "sha256": "9e3c2b703bd3dd3caad1e5780cac8bba73fb155c7f9e2cf4323f528a7e53371d"
+    },
+    "reports/strat01/2026-12-28-cost-aware-strategy-improvement/summary.json": {
+      "bytes": 26302,
+      "sha256": "d94fa94346679ee212b0d6db0d7e5f8d8fa83523157e454c59d91237239b9437"
+    },
+    "reports/strat01/2026-12-28-cost-dossier/pinned-capture-git-blobs.json": {
+      "bytes": 44984,
+      "sha256": "963c75c28d2d13ce82bc1ec7d6fada3ab9a4dd90dd482521e57dbe47a86ad7c9"
+    },
+    "reports/strat01/2026-12-28-cost-dossier/public-pool-cost-sample.json": {
+      "bytes": 11891,
+      "sha256": "9350f9f03334f0502748da6549edd76b551248e02ea130c9f8124702c93157ef"
+    },
+    "reports/strat01/2026-12-28-cost-dossier/retained-cost-audit.json": {
+      "bytes": 3770,
+      "sha256": "c751315e9f3dc8e9eb2d65bc66c7646e0a11743e107149837c05d63b615b7f98"
+    },
+    "reports/strat01/2026-12-28-cost-dossier/verification.json": {
+      "bytes": 2320,
+      "sha256": "6498dd0238909333a2bac33f07506030960892cb458d1f0fb0201ced3a6543c3"
+    },
+    "reports/strat01/2026-12-28-native-dex-recovery/native_candle_source_audit.json": {
+      "bytes": 4493,
+      "sha256": "b68d87a301962a58574bfe771fd21099419d33a45879d3fc22d1b1444c2d7058"
+    },
+    "reports/strat01/2026-12-28-native-dex-recovery/native_provider_crosscheck.json": {
+      "bytes": 9856,
+      "sha256": "cc4b4c9c37f166e4fc03820f8083aad53bd833144845d580179c67e3938c1060"
+    },
+    "reports/strat01/2026-12-28-native-dex-recovery/native_replay_manifest.json": {
+      "bytes": 1012,
+      "sha256": "72e5d09e405d396f5da1b87fdb61c99362efe09f5df8713c0a5794fcf3480dc9"
+    },
+    "reports/strat01/2026-12-28-native-dex-recovery/native_source_recovery_test_receipt.json": {
+      "bytes": 1807,
+      "sha256": "19b74cfe4ca0c35b1359e220913d1f5506a7d7b8236639f72ab83644a09d1ce7"
+    },
+    "reports/strat01/2026-12-28-native-dex-recovery/provider_retrieval_receipt.json": {
+      "bytes": 4780,
+      "sha256": "3cd460b57f0b54379c7ba5864186d8f157a4ac6b466cc3dea6acc8e022af20c9"
+    },
+    "research/strat01/2026-12-28-cost-aware-native-candle-receipt.json": {
+      "bytes": 1582,
+      "sha256": "86dc6592f4e383a25259ad1dc118768600afa8ed5d69c5db8ffbb431f3d3ea87"
+    },
+    "research/strat01/2026-12-28-cost-aware-strategy-improvement-protocol.json": {
+      "bytes": 7964,
+      "sha256": "0c7cd222eaadfca23af150775e16527a98877798787283b74040d2fcc92c8f34"
+    },
+    "scripts/strat01_base_swap_reconstruction.py": {
+      "bytes": 16857,
+      "sha256": "c6dd33f365c67f6395fbf38b73ff278a59e386fd5f9a301f108aec42935ed2c0"
+    },
+    "scripts/strat01_cost_aware_improvement.py": {
+      "bytes": 22136,
+      "sha256": "18760790019d4e1dbaf68ddc135807482c3c577ca3a3e6055b6675a114443804"
+    },
+    "scripts/strat01_follower_cost_dossier.py": {
+      "bytes": 12044,
+      "sha256": "2e06cda5957fd54cd72d5a832a09985218c1c12862a4c64ce124724677b58017"
+    },
+    "scripts/strat01_geckoterminal_native_candle_recovery.py": {
+      "bytes": 9062,
+      "sha256": "0cd4cc61dac5d23a44d207187b176aed391b01c027df18765699b7d69ef058f9"
+    },
+    "scripts/strat01_native_provider_crosscheck.py": {
+      "bytes": 16042,
+      "sha256": "b7ee9ed2959904491ef5143266543256a61bba164e99ab027ebd26e800cb81a2"
+    },
+    "scripts/strat01_public_pool_cost_sample.py": {
+      "bytes": 14685,
+      "sha256": "7f470afeb8962413da31df71915aba7ea9f692c9cf5ba9aae6f7ee53e9e8311a"
+    },
+    "src/arz/follower_cost_evidence.py": {
+      "bytes": 16695,
+      "sha256": "5fab064a98b7edec2e6f594772261525bf663512f41f379b3ec01c533f451400"
+    },
+    "tests/test_follower_cost_evidence.py": {
+      "bytes": 14801,
+      "sha256": "fe289504def1b77facf2c168731b5a808bf8a1dbaee401f66748233f9874114c"
+    },
+    "tests/test_public_pool_cost_sample.py": {
+      "bytes": 8651,
+      "sha256": "eaeaf8937544806d7f06c0d67ed5f5882a0922a6c144df51bd0602f669fcc124"
+    },
+    "tests/test_strat01_base_swap_reconstruction.py": {
+      "bytes": 7095,
+      "sha256": "3ec7c4f557d4c31da8ffac09714b5b93d572b722dce57959a20746138b6bd621"
+    },
+    "tests/test_strat01_cost_aware_improvement.py": {
+      "bytes": 8395,
+      "sha256": "f9334a93e068cb3d8c3b10fada8f8e8301ec4cae34c46ca456e2c34bc9af568a"
+    },
+    "tests/test_strat01_cost_aware_independent_review.py": {
+      "bytes": 7392,
+      "sha256": "0d61358b1d7b6516d307ce3d6127ea0f5eb29d47f66f262d34edf41f988d6b66"
+    },
+    "tests/test_strat01_geckoterminal_native_candle_recovery.py": {
+      "bytes": 5700,
+      "sha256": "48d0308c0e546117b94064c7e8481a7cc900900f3ef7b8461c942ed65931f439"
+    },
+    "tests/test_strat01_native_provider_crosscheck.py": {
+      "bytes": 5467,
+      "sha256": "d66e75bb1b0ec348c4b1756a1a53b1431cee9619a4c749cbf90fd8597623d6cd"
+    }
+  },
+  "financial": {
+    "authorized_capital_usdc": 0,
+    "canonical_control_change": false,
+    "cost_status": "COST_UNVERIFIED",
+    "decision": "NO_GO",
+    "live_change": false,
+    "live_trading": "DISABLED",
+    "new_purchase": false,
+    "production_strategy_change": false,
+    "qualified_dex_delayed_roundtrips": 0,
+    "qualified_prospective_days": 0
+  },
+  "local_software_regression": {
+    "command": "PYTHONPATH=src:. python -m unittest discover -s tests -p 'test_*.py' -v (isolated stage containing 7 new test modules and unchanged legacy script)",
+    "failures": 0,
+    "full_repository_ci": "NOT_CLAIMED_BY_LOCAL_RECEIPT",
+    "legacy_strategy_sha256": "6f690e1fd919a20841060d8fcb4c8af0a49d9702fe97a74312d1a0c8c4917b19",
+    "methods": 103,
+    "passes": 103,
+    "skips": 0
+  },
+  "parent_main_sha": "9843ccd2eb640a4c81c88b97903afe43bedc6c3c",
+  "parent_tree_sha": "247a6926ad01033ae09b71b8f3dc0149928cdb98",
+  "research": {
+    "all_numeric_passes": 0,
+    "bootstrap_replicates_per_run_set": 4560000,
+    "cex_proxy_completed": 84,
+    "completed": 132,
+    "fresh_untouched_oos": false,
+    "native_completed": 48,
+    "negative": 67,
+    "planned": 540,
+    "positive": 65,
+    "skips": 408
+  },
+  "schema_version": 1
+}
