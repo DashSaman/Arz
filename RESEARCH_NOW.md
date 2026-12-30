@@ -9,6 +9,14 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 30 December 2026 UTC | Offline cost sensitivity across periods
+
+Of 44 comparable 2025 clock variants, 24 were positive across three modeled costs.
+Zero stayed positive across those costs in Q1 2026. Missing periods remain unknown.
+See [English](docs/en/clock_persistence.md) and [Persian](docs/fa/clock_persistence.md).
+Next evidence requires independent, complete observations and verified venue costs.
+Financial NO-GO. Live DISABLED.
+
 ## 29 December 2026 Tehran | Verified registration publication, actual archive replay, settlement intake, 471-trade signal falsification; NO-GO
 
 Exact starting main `568ec15c61d77c38a5850591876e6036bd9a869e` (PR110), tree `978ee2e2044b6359590faec9c4f92adb593d1267`. GitHub PR107 created Dec28 01:27:34 UTC, merged 01:28:41 UTC; register first eligible close04:00 UTC, publication margin 9,079s. Pre-base registration absent; exact registration blob on eight PR107–110 commits, 40 protected blob readback checks, actual CI checkout 01:28:52.5030034 UTC. New 18-test offline verifier independently retained publication chronology only, not market clock/source/first-seen authentication or paper credit.
