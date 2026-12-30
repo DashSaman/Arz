@@ -39,6 +39,29 @@ class CostIntake(unittest.TestCase):
         return r
     def invalid(self,why):
         with self.assertRaisesRegex(m.Invalid,why):m.analyze(self.b,RAW)
+    def test_one_positive_receipt_cannot_fund_two_costs(self):
+        fees = self.c["ancillary"]
+        fees["failed_attempt_fee"] = fees["conversion"].copy()
+        self.b["closing_quote_cash"] = "100.75"
+        self.invalid("DUPLICATE_CHARGE_RECEIPT")
+
+    def test_one_positive_receipt_cannot_be_charged_again_in_later_cycle(self):
+        second = copy.deepcopy(self.c)
+        second["cycle_id_sha256"] = h("second")
+        for side, hour in (("buy", "03"), ("sell", "04")):
+            leg = second[side]
+            leg["order_id_sha256"] = h(side + "2")
+            leg["reference"]["receipt_sha256"] = h(side + "ref2")
+            leg["fills"][0]["trade_id_sha256"] = h(side + "fill2")
+            for obj, key in ((leg["reference"], "signal_utc"), (leg["reference"], "observed_utc"),
+                             (leg, "submitted_utc"), (leg["fills"][0], "executed_utc")):
+                obj[key] = obj[key][:11] + hour + obj[key][13:]
+        self.b["cycles"].append(second)
+        self.b["closing_quote_cash"] = "101.54"
+        self.invalid("DUPLICATE_CHARGE_RECEIPT")
+        second["ancillary"]["conversion"]["receipt_sha256"] = h("new conversion")
+        self.assertEqual(self.run_ok()["cycles_reconciled"], 2)
+
     def test_base_buy_fee_quote_sell_fee(self):
         r=self.run_ok();x=r["rows"][0]
         self.assertEqual(m.D(x["quote_trade_pnl"]),m.D(".79"))
@@ -63,6 +86,9 @@ class CostIntake(unittest.TestCase):
         self.b["closing_quote_cash"] = "100.58"
         row = self.run_ok()["rows"][0]
         self.assertEqual(m.D(row["quote_trade_pnl"]), m.D("0.60"))
+        self.assertEqual(m.D(row["commission_paid_in_base"]), m.D("0.001"))
+        self.assertEqual(m.D(row["commission_paid_in_quote"]), m.D("0.13"))
+        self.assertEqual(m.D(row["signed_execution_cost_vs_reference_mid"]), m.D("0.39"))
         self.assertEqual(m.D(row["net_after_declared_known_ancillary"]), m.D("0.58"))
         costs = sum(m.D(row[key]) for key in (
             "reference_spread_cost", "signed_price_and_delay_deviation",
