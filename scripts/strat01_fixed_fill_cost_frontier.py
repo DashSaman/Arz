@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PR109 fixed-execution-path economics. Historical diagnostics only, no venue API."""
+"""Frozen-path cost attribution for the PR109 and PR111 samples. No market access."""
 from __future__ import annotations
 
 import argparse
@@ -49,9 +49,9 @@ def strict_load(raw):
         raise ValueError("nonfinite JSON")
     return json.loads(raw, parse_float=D, object_pairs_hook=pairs, parse_constant=invalid)
 
-def load_pinned(root, rel):
+def load_pinned(root, rel, pins=PINS):
     raw = (root / rel).read_bytes()
-    require(hashlib.sha256(raw).hexdigest() == PINS[rel], "input SHA mismatch: " + rel)
+    require(hashlib.sha256(raw).hexdigest() == pins[rel], "input SHA mismatch: " + rel)
     return strict_load(raw)
 
 def num(x, negative=False):
@@ -183,14 +183,156 @@ def build(root):
             "financial_decision":"NO-GO","live_trading":"DISABLED","real_capital_authorized_usd":0,
             "actual_fee_verified":False,"actual_all_in_cost_verified":False,"paper_days_credit":0}
 
+DAILY_ATTEMPTS = "reports/strat01/2026-12-29-primary-daily-disagreement/all_attempts.json"
+DAILY_PROTOCOL = "research/strat01/2026-12-29-primary-daily-disagreement-protocol.json"
+DAILY_PINS = {
+    DAILY_ATTEMPTS: "5f4c3e8fc52df4451e20dade81e5f3d05f0889c57d3cd23c2997b5c6b185f34b",
+    DAILY_PROTOCOL: "af092e687257c261fafd3f700bb952c53b4be34f81e7a8745151a76f31e6c92d",
+}
+EVENT_DEBIT = D(20)
+
+
+def reference_return(net, rate, fixed):
+    """Undo the frozen $20 round trip, including the fixed charge on each side."""
+    require(0 <= rate < 1 and 0 <= fixed < EVENT_DEBIT and net > -1, "invalid round trip")
+    bought = (EVENT_DEBIT - fixed) / (1 + rate)
+    sold = (EVENT_DEBIT * (1 + net) + fixed) / (1 - rate)
+    return sold / bought - 1
+
+
+def daily_events(data, protocol):
+    """A fixed-debit event diagnostic, separate from the risk-locked cash path."""
+    events = data["events"]
+    scored = [e for e in events if e["disposition"] == "SCORED"]
+    skipped = [e for e in events if e["disposition"] == "OVERLAP_OR_SAME_BOUNDARY_SKIP"]
+    require(len(events) == 555 and len(scored) == 471 and len(skipped) == 84,
+            "incomplete event population")
+    require(all("modeled_trade_returns" not in e for e in skipped), "skipped event was priced")
+    prior_exit = None
+    samples = []
+    for event in scored:
+        signal, entry, exit_time = (event[k] for k in ("signal_utc", "entry_utc", "exit_utc"))
+        require(signal < entry < exit_time and (prior_exit is None or prior_exit < entry),
+                "overlap or unordered scored event")
+        prior_exit = exit_time
+        estimates = event["modeled_trade_returns"]
+        require(set(estimates) == set(SHOCK_COST), "missing cost case")
+        observed = {}
+        for label, (rate, fixed) in SHOCK_COST.items():
+            net = num(estimates[label]["loser_net_return_per_debit"], True)
+            gross = reference_return(net, rate, fixed)
+            if observed:
+                near(gross, reference, "implied same-event price return")
+            else:
+                reference = gross
+            observed[label] = net
+        samples.append((signal[:10], reference, observed))
+
+    result = []
+    for era in ["2018-2020","2021-2023","2024-2026","all"]:
+        start, end = protocol["eras"][era]
+        subset = [(gross, returns) for date, gross, returns in samples if start <= date < end]
+        n = len(subset)
+        require(n > 0, "empty historical interval")
+        gross_mean = sum(x for x, _ in subset) / n
+        scenarios = {}
+        for label in SHOCK_COST:
+            matches = [z for z in data["event_summaries"] if z["signal_era"] == era and z["cost"] == label]
+            require(len(matches) == 1 and matches[0]["loser"]["n"] == n, "event count mismatch")
+            average = sum(v[label] for _, v in subset) / n
+            near(average, num(matches[0]["loser"]["mean"], True), "event mean")
+            scenarios[label] = show(average * 100)
+        result.append({"era": era, "scored": n, "mean_pre_cost_pct_per_debit": show(100*gross_mean),
+                       "mean_net_pct_per_debit": scenarios,
+                       "price_only_positive": gross_mean > TOL})
+    require(sum(row["scored"] for row in result[:-1]) == len(scored), "era partition mismatch")
+    return result
+
+
+def daily_account(row, opportunities):
+    """Recover combined notional from saved two-leg modeled costs and flat cash."""
+    rate, fixed = SHOCK_COST[row["cost"]]
+    n = count(row["closed_cycles"])
+    require(row["ending_position"] is None and n == count(row["buy_fills"]) and n > 0
+            and count(row["infeasible_exit_count"]) == 0, "incomplete daily account")
+    require(num(row["initial_usd"]) == INITIAL, "wrong account size")
+    skipped = count(row["skipped_entries"])
+    require(n + skipped == opportunities, "daily entries do not reconcile")
+    net = num(row["ending_cash_usd"]) - INITIAL
+    near(net, INITIAL * num(row["total_net_return"], True), "daily account return")
+    near(num(row["final_exit_cost_adjusted_equity_usd"]), INITIAL + net, "daily cash vs equity")
+    paid = num(row["modeled_paid_costs_usd"])
+    # paid = rate * (buys + sales) + 2*n*fixed, gross = sales - buys.
+    turnover = (paid - 2*n*fixed) / rate
+    gross = net + paid
+    require(turnover > abs(gross), "nonpositive inferred leg")
+    buy_debits = (turnover - gross) / 2 * (1 + rate) + n*fixed
+    require(buy_debits <= n*EVENT_DEBIT + TOL, "impossible aggregate debit")
+    require(row["all_gates"] is False and row["strictly_beats_all_benchmarks"] is False,
+            "changed reviewed decision")
+    pf = num(row["closed_pf"])
+    drawdown = num(row["max_high_before_low_envelope_drawdown"])
+    require(drawdown <= 1, "invalid drawdown")
+    days = count(row["days"])
+    require(days > 0 and INITIAL + net > 0, "invalid horizon or equity")
+    daily = ((INITIAL + net) / INITIAL) ** (D(1) / days) - 1
+    near(daily, num(row["geometric_daily_net_return"], True), "daily account growth")
+    return {"cost": row["cost"], "days": days, "closed_cycles": n, "lock_utc": row["soft_lock_utc"],
+            "skipped_entries": skipped, "eligible_before_account_checks": opportunities,
+            "ending_cash_usd": show(INITIAL + net), "net_geometric_daily_pct": show(daily * 100),
+            "net_account_pct": show(100*net / INITIAL),
+            "closed_cycle_profit_factor": show(pf),
+            "drawdown_envelope_pct": show(drawdown*100),
+            "frozen_gate_failures": sorted(key for key, passed in row["gates"].items() if not passed),
+            "modeled_paid_cost_usd": show(paid), "net_pnl_usd": show(net),
+            "inferred_combined_turnover_usd": show(turnover),
+            "unchanged_fills_before_costs_usd": show(gross),
+            "signed_break_even_bps_of_combined_turnover": show(10000 * gross / turnover),
+            "cost_removal_alone_sufficient_on_these_fills": gross > TOL}
+
+
+def daily_disagreement(root):
+    """Audit the rejected candidate using saved results, without selecting a new rule."""
+    data = load_pinned(root, DAILY_ATTEMPTS, DAILY_PINS)
+    protocol = load_pinned(root, DAILY_PROTOCOL, DAILY_PINS)
+    require(data["id"] == protocol["id"] == "ARZ-PRIMARY-DAILY-DISAGREEMENT-20261229-V1"
+            and data["protocol_sha256"] == DAILY_PINS[DAILY_PROTOCOL], "daily protocol mismatch")
+    require(protocol["costs_per_leg"] == {k: list(v) for k, v in SHOCK_COST.items()},
+            "daily charge assumptions changed")
+    rows = [r for r in data["continuous_account_summaries"] if r["model"] == "loser_candidate"]
+    require(len(rows) == 3 and {r["cost"] for r in rows} == set(SHOCK_COST), "missing or repeated account")
+    with localcontext() as ctx:
+        ctx.prec = 40
+        events = daily_events(data, protocol)
+        coverage = data["continuous_account_decision_coverage"]
+        opportunities = count(coverage["SCORED"])
+        require(opportunities == 438, "changed continuous window")
+        paths = [daily_account(row, opportunities) for row in rows]
+    return {
+        "classification": "FROZEN_DAILY_DISAGREEMENT_DIAGNOSTIC_ONLY",
+        "source": "Coinbase BTC/USD and ETH/USD historical modeled returns, no Toobit fills",
+        "input_sha256": DAILY_PINS, "experiment": data["id"],
+        "event_counts": {"scored": events[-1]["scored"], "overlap_skips": 84},
+        "event_diagnostics": events, "account_paths": paths,
+        "limitations": [
+            "The 471 scheduled event returns are per $20 debit. They are not compound account returns.",
+            "Account costs are added back at unchanged size, risk lock and exits. No fresh simulation or OOS.",
+            "Combined turnover is inferred from assumed fees, not measured exchange executions.",
+        ],
+        "financial_decision": "NO-GO", "live_trading": "DISABLED", "real_capital_authorized_usd": 0,
+        "paper_days_credit": 0, "actual_venue_pnl_usd": None, "profitability_verified": False,
+    }
+
 def main(argv=None):
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root",type=Path,required=True)
     ap.add_argument("--output",type=Path,required=True)
+    ap.add_argument("--daily-disagreement", action="store_true",
+                    help="Audit the separate PR111 event and risk-locked account paths")
     args=ap.parse_args(argv)
-    result=build(args.root)
+    result=daily_disagreement(args.root) if args.daily_disagreement else build(args.root)
     # Never overwrite previously published reports.
-    with args.output.open("x",encoding="utf-8") as f:
+    with args.output.open("x", encoding="utf-8", newline="\n" if args.daily_disagreement else None) as f:
         f.write(json.dumps(result,sort_keys=True,indent=2,allow_nan=False)+"\n")
     return 0
 
