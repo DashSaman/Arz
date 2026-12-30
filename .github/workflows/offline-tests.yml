@@ -27,6 +27,16 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Check the offline Go bootstrap helper
+        env:
+          GO111MODULE: 'off'
+          GOPROXY: 'off'
+          GOTOOLCHAIN: local
+          CGO_ENABLED: '0'
+        run: |
+          go version
+          go test ./scripts/blockbootstrap
+          go vet ./scripts/blockbootstrap
       - name: Run offline unit tests (no keys, no network APIs)
         run: python3 -m unittest discover -s tests -v
       - name: Evaluate labeled synthetic example

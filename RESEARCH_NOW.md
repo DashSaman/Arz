@@ -1,6 +1,6 @@
 # ARZ RESEARCH NOW — single restart checkpoint
 
-**Latest supplemental research 2026-12-28 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
+**Latest supplemental research 2026-12-30 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
 
 > **Start here before doing anything in Arz.** This is the entry point on `main` even when newer research work lives in unmerged draft branches. `PROJECT_STATUS.md` begins with the older 2026-10-13 MVP checkpoint and must not be mistaken for the latest research status.
 
@@ -8,6 +8,12 @@
 **Detailed Persian:** [docs/fa/research_current_checkpoint.md](docs/fa/research_current_checkpoint.md)  
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
+
+## 30 December 2026 UTC | Offline Go acceleration and fixed-unit cost sensitivity
+
+Reviewed main `39ff216eace4c6c40ccef2d9e638c7fa5c1fb60b`, protocol `d0f8db2`, code `251386c`. [English](docs/en/go_cost_sensitivity_20261230.md) · [فارسی](docs/fa/go_cost_sensitivity_20261230.md). The original nine-case diagnostic matches the Linux archive. The reused Go executable reduced median local CLI time from 1.278 to 0.299 seconds. Removing modeled fees, gas and slippage on the same nine historical paths still left every adjusted lower growth bound negative. **NO-GO · $0 · DISABLED.**
+
+After the control check, run `python3 scripts/strat01_geometric_robustness.py --backend go --cost-removal --output "$(mktemp -d)/cost-removal.json"` with a local Go compiler, or omit `--backend go` for the Python reference. PRs #112–116 were separate at review. Preserve old experiments. The 277 Base source files still give 125/385 paired slots, at most 5/194 consecutive and zero qualified days. Next require independent authorized same-market data and verifiable all-in costs before new validation. No collection or paper runtime changes here.
 
 ## 29 December 2026 Tehran | Verified registration publication, actual archive replay, settlement intake, 471-trade signal falsification; NO-GO
 
