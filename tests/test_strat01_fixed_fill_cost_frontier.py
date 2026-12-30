@@ -98,4 +98,80 @@ class FixedFillTests(unittest.TestCase):
             f.main(["--root",str(ROOT),"--output",str(b)])
             self.assertEqual(a.read_bytes(),b.read_bytes())
 
+class DailyDisagreementAuditTests(unittest.TestCase):
+    def test_roundtrip_inverse_keeps_fixed_cost_on_both_legs(self):
+        for rate, fixed in f.SHOCK_COST.values():
+            buy = (D(20) - fixed) / (1 + rate)
+            for factor in (D(".85"), D(1), D("1.2")):
+                net = (buy * factor * (1 - rate) - fixed) / 20 - 1
+                self.assertAlmostEqual(f.reference_return(net, rate, fixed), factor - 1)
+
+    def test_false_nonpositive_proceeds_rejected(self):
+        with self.assertRaises(ValueError):
+            f.reference_return(D("-1"), D(".001"), D("0"))
+
+    def test_event_sample_and_account_are_distinct(self):
+        out = f.daily_disagreement(ROOT)
+        self.assertEqual(out["event_counts"]["scored"], 471)
+        self.assertEqual(out["event_counts"]["overlap_skips"], 84)
+        self.assertEqual(len(out["event_diagnostics"]), 4)
+        self.assertEqual(sorted(r["closed_cycles"] for r in out["account_paths"]), [18, 19, 20])
+        self.assertEqual(out["financial_decision"], "NO-GO")
+        self.assertIsNone(out["actual_venue_pnl_usd"])
+        self.assertEqual(out["paper_days_credit"], 0)
+
+    def test_event_costs_must_imply_identical_market_move(self):
+        data = f.load_pinned(ROOT, f.DAILY_ATTEMPTS, f.DAILY_PINS)
+        protocol = f.load_pinned(ROOT, f.DAILY_PROTOCOL, f.DAILY_PINS)
+        row = next(e for e in data["events"] if e["disposition"] == "SCORED")
+        row["modeled_trade_returns"]["fee_floor_sensitivity"]["loser_net_return_per_debit"] += D(".01")
+        with self.assertRaisesRegex(ValueError, "implied same-event price return"):
+            f.daily_events(data, protocol)
+
+    def test_closed_account_cannot_substitute_open_inventory_or_wrong_growth(self):
+        data = f.load_pinned(ROOT, f.DAILY_ATTEMPTS, f.DAILY_PINS)
+        row = data["continuous_account_summaries"][0]
+        for field, value in (("ending_position", "BTC-USD"), ("geometric_daily_net_return", D(".01")),
+                             ("modeled_paid_costs_usd", D("999")), ("closed_cycles", False)):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                f.daily_account(dict(row, **{field: value}), 438)
+
+    def test_fee_addback_is_a_deficit_even_before_account_charges(self):
+        report = f.daily_disagreement(ROOT)
+        for event in report["event_diagnostics"]:
+            self.assertLess(D(event["mean_pre_cost_pct_per_debit"]), 0)
+        for path in report["account_paths"]:
+            self.assertFalse(path["cost_removal_alone_sufficient_on_these_fills"])
+            net = D(path["ending_cash_usd"]) - D(100)
+            self.assertLess(net, 0)
+            gross = D(path["unchanged_fills_before_costs_usd"])
+            self.assertAlmostEqual(net + D(path["modeled_paid_cost_usd"]), gross, places=8)
+            self.assertLess(D(path["signed_break_even_bps_of_combined_turnover"]), 0)
+            self.assertTrue(path["frozen_gate_failures"])
+
+    def test_daily_output_is_canonical_lf_and_refuses_overwrite(self):
+        with tempfile.TemporaryDirectory() as work:
+            target = Path(work) / "economics.json"
+            args = ["--root", str(ROOT), "--daily-disagreement", "--output", str(target)]
+            self.assertEqual(f.main(args), 0)
+            raw = target.read_bytes()
+            self.assertNotIn(b"\r", raw)
+            self.assertEqual(json.loads(raw), f.daily_disagreement(ROOT))
+            with self.assertRaises(FileExistsError):
+                f.main(args)
+            self.assertEqual(target.read_bytes(), raw)
+
+    def test_stale_price_result_or_protocol_never_used(self):
+        with tempfile.TemporaryDirectory() as work:
+            for path in f.DAILY_PINS:
+                target = Path(work) / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / path).read_bytes())
+            for path in f.DAILY_PINS:
+                target = Path(work) / path
+                target.write_bytes(target.read_bytes() + b" ")
+                with self.assertRaisesRegex(ValueError, "SHA mismatch"):
+                    f.daily_disagreement(Path(work))
+                target.write_bytes((ROOT / path).read_bytes())
+
 if __name__=="__main__": unittest.main()

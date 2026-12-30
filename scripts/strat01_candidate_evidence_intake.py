@@ -333,6 +333,8 @@ def ledger(p,h,quotes,phase,start,end,minimum_cycles,comparisons,used,cycle_ids,
         prev_end=st
         used.update((buy,sell))
     prior=[INITIAL,INITIAL]; peak=[INITIAL,INITIAL]; dd=[ZERO,ZERO]; logs=[[],[]]
+    settled = [INITIAL, INITIAL]
+    cursor = 0
     for i,d in enumerate(p["days"]):
         obj(d, ("day_utc","first_seen_utc","source_receipt_sha256","base","stress"), "INVALID_DAILY_MARK_SCHEMA")
         day=start+i*DAY
@@ -344,19 +346,24 @@ def ledger(p,h,quotes,phase,start,end,minimum_cycles,comparisons,used,cycle_ids,
         ds=digest(d["source_receipt_sha256"])
         req(ds not in seen_receipts, "REUSED_DAILY_RECEIPT")
         seen_receipts.add(ds)
+        close = day + DAY
+        # A sale realizes the whole account while flat, even if another buy
+        # occurs before midnight. A fill exactly at midnight belongs to tomorrow.
+        first_exit = cursor
+        while cursor < len(cycles) and cycles[cursor][1] < close:
+            cursor += 1
+        held = cursor < len(cycles) and cycles[cursor][0] < close
         for j,k in enumerate(("base","stress")):
             mark=obj(d[k], ("low","high","close"), "INVALID_WHOLE_ACCOUNT_MARK")
             lo,hi,cl=(amount(mark[a]) for a in ("low","high","close"))
             req(lo>0 and lo<=min(prior[j],cl)<=max(prior[j],cl)<=hi, "INVALID_ACCOUNT_MARK_ENVELOPE")
+            for index in range(first_exit, cursor):
+                settled[j] += cycles[index][2][j]
+                req(lo <= settled[j] <= hi, "REALIZED_EQUITY_OUTSIDE_DAILY_ENVELOPE")
             peak[j]=max(peak[j],hi)
             dd[j]=max(dd[j],1-lo/peak[j])
-            close=day+DAY
-            # At a flat boundary, fully reconcile all closed cycle net PnL to
-            # portfolio equity. Held marks still need a native replay adapter.
-            held=any(bt<close<=st for bt,st,_ in cycles)
             if not held:
-                expected=INITIAL+sum((net[j] for _,st,net in cycles if st<close),ZERO)
-                req(cl==expected, "FLAT_ACCOUNT_MARK_RECONCILIATION")
+                req(cl==settled[j], "FLAT_ACCOUNT_MARK_RECONCILIATION")
             logs[j].append(math.log(float(cl/prior[j])))
             prior[j]=cl
     req(prior==cash, "TERMINAL_CASH_RECONCILIATION")
