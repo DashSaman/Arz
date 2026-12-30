@@ -1,6 +1,7 @@
 """Chronological forward checks and conditional uncertainty, no fitting."""
 import random,statistics,math
 from .accounting import Portfolio
+from .metrics import max_drawdown
 
 def chronological_folds(n):
     if type(n) is not int or n<100:raise ValueError("At least 100 bars required for this split policy")
@@ -28,8 +29,8 @@ def buy_hold(bars,config,allocation):
     notional=min(allocation,(p.cash-config.gas_usd)/(1+config.fee_bps/10000))
     if notional<=0:raise ValueError("Benchmark costs exceed capital")
     p.buy(notional,price,config.fee_bps/10000,config.gas_usd)
-    values=[config.initial_capital]+[p.equity(b.close) for b in bars]
-    peak=values[0];dd=0
-    for v in values:
-        peak=max(peak,v);dd=max(dd,1-v/peak)
-    return {"capital_allocated":allocation,"actual_notional":notional,"ending_equity":values[-1],"net_return":values[-1]/config.initial_capital-1,"max_drawdown":dd,"units":p.units,"entry_fees":p.total_fees,"liquidated_terminally":False,"risk_limits_applied":False,"notes":"Benchmark is marked open, pays entry costs only, no false terminal sell; allocation matched to target not time-varying exposure; full-capital baseline violates experimental exposure limits and is only a comparator."}
+    marks = [p.equity(bars[0].close)]
+    for bar in bars[1:]:
+        marks.extend((p.equity(bar.open), p.equity(bar.close)))
+    dd = max_drawdown(config.initial_capital, marks)
+    return {"capital_allocated":allocation,"actual_notional":notional,"ending_equity":marks[-1],"net_return":marks[-1]/config.initial_capital-1,"max_drawdown":dd,"units":p.units,"entry_fees":p.total_fees,"liquidated_terminally":False,"risk_limits_applied":False,"notes":"Benchmark is marked open, pays entry costs only, no false terminal sell; allocation matched to target not time-varying exposure; full-capital baseline violates experimental exposure limits and is only a comparator."}

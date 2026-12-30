@@ -10,6 +10,21 @@ def canonical(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
 
+def strict_json(raw):
+    def unique_fields(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("Duplicate JSON field")
+            result[key] = value
+        return result
+
+    def reject_constant(_):
+        raise ValueError("Nonfinite JSON value")
+
+    return json.loads(raw, object_pairs_hook=unique_fields, parse_constant=reject_constant)
+
+
 def runtime_fingerprint():
     sources = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                for p in sorted(Path(__file__).parent.glob("*.py"))}

@@ -1,7 +1,9 @@
 """Completed OHLCV validation; timestamps denote interval starts."""
 from dataclasses import dataclass, asdict
 import csv
+import io
 import math
+from pathlib import Path
 
 @dataclass(frozen=True)
 class Bar:
@@ -15,6 +17,8 @@ class Bar:
 
 def validate_bars(bars, interval_s, now=None):
     if type(interval_s) is not int or interval_s <= 0: raise ValueError("Invalid interval")
+    if now is not None and (type(now) not in (int, float) or not math.isfinite(now) or now < 0):
+        raise ValueError("Invalid candle cutoff")
     if not bars: raise ValueError("No candles")
     previous = None
     for b in bars:
@@ -36,12 +40,20 @@ def validate_bars(bars, interval_s, now=None):
 
 
 def read_csv(path, interval_s, now=None):
-    with open(path,newline="",encoding="utf-8") as f:
-        rows=list(csv.DictReader(f))
-    bars=[]
-    for row in rows:
-        if set(row) != {"ts","open","high","low","close","volume"}: raise ValueError("Unexpected candle columns")
-        bars.append(Bar(int(row["ts"]),*(float(row[k]) for k in ("open","high","low","close","volume"))))
+    return parse_csv(Path(path).read_bytes(), interval_s, now)
+
+
+def parse_csv(raw, interval_s, now=None):
+    fields = ("ts", "open", "high", "low", "close", "volume")
+    bars = []
+    with io.StringIO(raw.decode("utf-8"), newline="") as f:
+        rows = csv.DictReader(f)
+        if sorted(rows.fieldnames or []) != sorted(fields):
+            raise ValueError("Missing, duplicate or unexpected candle columns")
+        for row in rows:
+            if None in row or None in row.values():
+                raise ValueError("Invalid candle row width")
+            bars.append(Bar(int(row["ts"]), *(float(row[k]) for k in fields[1:])))
     return validate_bars(bars,interval_s,now)
 
 

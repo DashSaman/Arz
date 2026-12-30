@@ -9,14 +9,27 @@ No downloads, market requests, trading engine, parameter changes, or bootstrap.
 Only --output writes a new receipt; source data and existing reports are read-only.
 """
 import argparse, csv, gzip, hashlib, io, json, subprocess, zipfile
+import os
+import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from arz.metrics import calendar_metrics
+
+if __package__:
+    from .mission03_quant_reaudit import run as reconcile_original
+else:
+    from mission03_quant_reaudit import run as reconcile_original
+
 parser=argparse.ArgumentParser(description='Verify existing saved quantitative evidence; no network access or strategy execution.')
 parser.add_argument('--artifact',type=Path,default=Path(__file__).resolve().parents[1]/'reports/strat01/2026-11-01-stateful-causal/stateful-historical-ledgers.zip',help='Exact existing stateful ZIP, artifact13084406841; defaults to the preserved repository copy')
 parser.add_argument('--repo',type=Path,default=Path(__file__).resolve().parents[1])
 parser.add_argument('--output',type=Path,help='Optional JSON receipt output')
 args=parser.parse_args()
+if args.output and args.output.exists():
+    parser.error("Use a new receipt path to preserve existing evidence")
 R=args.repo.resolve(); artifact=args.artifact.resolve()
 def rows(p):
     p=Path(p)
@@ -79,6 +92,8 @@ for s in SR:
 check('all_stateful_legs_within_5_to_25_usd',all(5-1e-9<=float(x['notional_usd'])<=25+1e-9 for x in LG))
 check('all_stateful_marked_cash_reserve_at_least_10',all(float(x['cash_usd'])>=10 for x in MK))
 
+original_audit = reconcile_original(R)
+check("original_pinned_ledger_coverage", original_audit["historical_scenarios_reconciled"] == 24)
 BR=R/'reports/backtests'; original=[]; partial_exit_reconciliation=[]
 for s in rows(BR/'summary.csv'):
     prefix=s['case']+'_'+s['strategy']; eq=rows(BR/(prefix+'_equity.csv')); trades=rows(BR/(prefix+'_closed_trades.csv'))
@@ -86,7 +101,24 @@ for s in rows(BR/'summary.csv'):
     values=[float(x['equity']) for x in eq]; pnls=[float(x['net_pnl']) for x in trades]; p=pf(pnls); reported_pf=num(s['profit_factor'])
     check('original_saved_ledgers:'+prefix,close(values[-1],s['ending_equity']) and close(values[-1]-100,s['net_profit']) and close(dd(values)/100,s['max_drawdown']) and len(trades)==int(s['closed_trades']) and close(realized_from_fills,s['realized_pnl']) and close(float(s['realized_pnl'])+float(s['unrealized_pnl']),s['net_profit']) and (p is None and reported_pf is None or p is not None and reported_pf is not None and close(p,reported_pf)))
     if not close(sum(pnls),s['realized_pnl']): partial_exit_reconciliation.append({'case':prefix,'closed_cycle_net_pnl':sum(pnls),'realized_from_all_saved_fills':realized_from_fills,'reported_realized_pnl':float(s['realized_pnl']),'still_open_partial_exit_realized_pnl':realized_from_fills-sum(pnls),'explanation':'Realized PnL includes partial sells of a still-open cycle; PF and completed counts use closed cycles only.'})
-    original.append({'strategy':s['strategy'],'case':s['case'],'first_candle_utc':dt(s['first_candle']),'last_candle_open_utc':dt(s['last_candle']),'sample_days':float(s['sample_days']),'net_return_pct':float(s['net_return'])*100,'geometric_daily_pct':((float(s['ending_equity'])/100)**(1/float(s['sample_days']))-1)*100,'profit_factor':p,'max_marked_close_drawdown_pct':float(s['max_drawdown'])*100,'closed_cycles':len(trades),'mean_daily_return_block_interval_pct':[float(s['bootstrap_mean_low'])*100,float(s['bootstrap_mean_high'])*100],'verification':'saved_ledger_arithmetic_reconciled','fresh_oos':False})
+    curve = [{"ts": int(x["ts"]), "equity": float(x["equity"]), "observed_at": num(x["observed_at"])}
+             for x in eq]
+    calendar = calendar_metrics(100., curve, 14400)
+    geometric = calendar["geometric_daily_net_return"]
+    original.append({
+        "strategy": s["strategy"], "case": s["case"],
+        "first_candle_utc": dt(s["first_candle"]), "last_candle_open_utc": dt(s["last_candle"]),
+        "sample_days": float(s["sample_days"]), "net_return_pct": float(s["net_return"]) * 100,
+        "complete_utc_days": calendar["complete_utc_days"],
+        "geometric_daily_pct": None if geometric is None else geometric * 100,
+        "complete_day_sharpe": calendar["sharpe"], "profit_factor": p,
+        "max_marked_close_drawdown_pct": float(s["max_drawdown"]) * 100,
+        "max_reference_and_close_drawdown_pct": None, "closed_cycles": len(trades),
+        "mean_daily_return_block_interval_pct": [float(s["bootstrap_mean_low"])*100,
+                                                  float(s["bootstrap_mean_high"])*100],
+        "bootstrap_scope": "Original archived estimate including partial day buckets",
+        "verification": "saved_ledger_arithmetic_reconciled", "fresh_oos": False,
+    })
 
 AR=R/'reports/strat01/2026-10-31-all-strategies'; native_all=rows(AR/'other/clock_native.csv.gz'); selected=rows(R/'reports/strat01/2026-11-01-weth-60m-native/observed_native_periods.csv'); native=[]
 for s in selected:
@@ -147,7 +179,11 @@ def describe_stateful(s):
         'real_execution_delay_stress':None,'intrabar_drawdown':None
     }
 descriptive=[describe_stateful(s) for s in SR]
-controls=subprocess.run(['python','scripts/verify_research_control.py'],cwd=R,env={**__import__('os').environ,'PYTHONPATH':'src:.'},capture_output=True,text=True)
+controls = subprocess.run(
+    [sys.executable, "scripts/verify_research_control.py"], cwd=R,
+    env={**os.environ, "PYTHONPATH": os.pathsep.join(("src", "."))},
+    capture_output=True, text=True,
+)
 check('offline_control_verifier_exit0',controls.returncode==0)
 failures=[x for x in checks if not x['passed']]
 result={
@@ -157,6 +193,7 @@ result={
     'verifier_sha256':h(__file__),'check_count':len(checks),'checks':checks,'failed_checks':failures,
     'stateful_results':stateful,'stateful_descriptive_metrics':descriptive,
     'original_backtest_results':original,'original_partial_exit_reconciliation':partial_exit_reconciliation,
+    'original_pinned_sources':original_audit['revalidated_pinned_source_file_count'],
     'native_selected_results':native,
     'offline_control_verifier':{'exit_code':controls.returncode,'stdout':controls.stdout.strip(),'stderr':controls.stderr.strip()},
     'financial_decision':'NO-GO','live_trading':'DISABLED','capital_authorized_usd':0,
@@ -166,7 +203,8 @@ result={
 serialized=json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False)+chr(10)
 if args.output:
     args.output.parent.mkdir(parents=True,exist_ok=True)
-    args.output.write_text(serialized)
+    with args.output.open("x", encoding="utf-8", newline="\n") as stream:
+        stream.write(serialized)
 print(json.dumps({'check_count':len(checks),'failed_checks':failures,'artifact_sha256':receipt['sha256'],'stateful_descriptive_rows':len(descriptive),'output':str(args.output) if args.output else None}))
 if not args.output: print(serialized)
 raise SystemExit(1 if failures else 0)

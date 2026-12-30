@@ -61,7 +61,8 @@ class Engine:
             raise ValueError("Observation time requires an observed execution reference")
         clock = bar.ts if observed_at is None else observed_at
         p = self.portfolio
-        self.risk.update(clock, p.equity(reference))
+        reference_equity = p.equity(reference)
+        self.risk.update(clock, reference_equity)
         desired = False if self.risk.halt_reason else self.pending
         if trading and self.history:
             side = "buy" if desired and p.units == 0 else "sell" if not desired and p.units > 0 else None
@@ -113,7 +114,8 @@ class Engine:
         self.pending = self.strategy.signal(self.history, p.units > 0)
         if type(self.pending) is not bool:
             raise ValueError("Strategy must return a boolean long/flat target")
-        point = {"ts": bar.ts, "observed_at": observed_at, "equity": value, "cash": p.cash,
+        point = {"ts": bar.ts, "observed_at": observed_at, "reference_equity": reference_equity,
+                 "equity": value, "cash": p.cash,
                  "units": p.units, "position_value": p.units * bar.close, "halted": bool(self.risk.halt_reason)}
         if trading:
             self.equity.append(point)

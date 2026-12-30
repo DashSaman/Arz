@@ -1,8 +1,12 @@
+import hashlib
 import unittest,tempfile,json
 from pathlib import Path
 from dataclasses import replace
 from arz.config import Config
-from arz.data import Bar
+from arz.data import Bar, read_csv, validate_bars, write_csv
+from arz.__main__ import main
+from contextlib import redirect_stdout
+from io import StringIO
 from arz.strategies import Strategy
 try:
     from arz.economics import compound_months, target_capital, recovery_return, withdrawal_effect, roundtrip_cost
@@ -51,6 +55,101 @@ class OperationsTests(unittest.TestCase):
         with self.assertRaises(ValueError):parse_ohlcv(p,Config(),now=20000)
         for rows in ([[0,10,10,10,10,1]]*2,[[0,10,10,10,10,1],[28800,10,10,10,10,1]]):
             with self.assertRaises(ValueError):parse_ohlcv(payload(rows),Config(),now=50000)
+
+    def test_invalid_cutoff_cannot_accept_unclosed_bars(self):
+        for now in (float("nan"), float("inf"), True, -1):
+            with self.subTest(now=now), self.assertRaises(ValueError):
+                validate_bars(fixture(1), 14400, now)
+
+    def test_duplicate_forming_bar_is_not_silently_removed(self):
+        forming = [14400, 10, 10, 10, 10, 10]
+        rows = [[0, 10, 10, 10, 10, 1], forming, forming]
+        with self.assertRaises(ValueError):
+            parse_ohlcv(payload(rows), Config(), now=14401)
+
+    def test_duplicate_price_column_and_missing_field_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "bars.csv"
+            for data in ("ts,open,high,low,close,close,volume\n0,10,11,9,10,11,1\n",
+                         "ts,open,high,low,close,volume\n0,10,11,9,10\n"):
+                path.write_text(data, encoding="utf-8")
+                with self.subTest(data=data), self.assertRaises(ValueError):
+                    read_csv(path, 14400, now=14400)
+
+    def test_backtest_reconciles_market_cutoff_and_raw_values_when_present(self):
+        with tempfile.TemporaryDirectory() as d, redirect_stdout(StringIO()):
+            path = Path(d) / "bars.csv"
+            out = Path(d) / "result.json"
+            raw = path.with_suffix(".raw.json")
+            sidecar = path.with_suffix(".provenance.json")
+            args = ["backtest", "--data", str(path), "--strategy", "trend", "--output", str(out)]
+            write_csv(path, fixture(2))
+            main(args)
+            self.assertEqual(json.loads(out.read_bytes())["input_provenance"], "UNVERIFIED_CSV")
+            config = Config()
+            raw.write_text(json.dumps(payload([[14400,10,10,10,10,100000], [0,10,10,10,10,100000]])))
+            meta = dict(network=config.network, token=config.token, pool=config.pool, interval_s=14400,
+                        first_ts=0, last_ts=14400, completed_as_of=28800, observed_at=28801,
+                        normalized_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                        raw_sha256=hashlib.sha256(raw.read_bytes()).hexdigest())
+            sidecar.write_text(json.dumps(meta))
+            main(args)
+            saved = out.read_bytes()
+            self.assertEqual(json.loads(saved)["input_provenance"], "LOCAL_RAW_AND_CSV_RECONCILED")
+            for change in ({"pool": "other"}, {"completed_as_of": 28799}, {"network": "other"},
+                           {"normalized_sha256": "0"*64}, {"interval_s": 3600}, {"observed_at": 1}):
+                sidecar.write_text(json.dumps({**meta, **change}))
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    main(args)
+                self.assertEqual(out.read_bytes(), saved)
+            raw.write_text(json.dumps(payload([[14400,11,11,11,11,1], [0,10,10,10,10,100000]])))
+            meta["raw_sha256"] = hashlib.sha256(raw.read_bytes()).hexdigest()
+            sidecar.write_text(json.dumps(meta))
+            with self.assertRaises(ValueError):
+                main(args)
+
+    def test_backtest_never_overwrites_its_source_metadata(self):
+        with tempfile.TemporaryDirectory() as d, redirect_stdout(StringIO()):
+            path = Path(d) / "bars.csv"
+            write_csv(path, fixture(2))
+            for suffix in (".raw.json", ".provenance.json"):
+                with self.assertRaises(ValueError):
+                    main(["backtest", "--data", str(path), "--strategy", "trend",
+                          "--output", str(path.with_suffix(suffix))])
+
+    def test_regressed_feed_cannot_relabel_an_old_mark_as_latest(self):
+        c = Config(mode="paper")
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "state.json"
+            paper_step(path, fixture(2), c, Strategy("trend"), now=28801)
+            with self.assertRaisesRegex(ValueError, "regressed"):
+                paper_step(path, fixture(1), c, Strategy("trend"), now=28802)
+            report = paper_step(path, fixture(3), c, Strategy("trend"), now=43201)
+            self.assertEqual(report["status"], "HALTED_REQUIRES_REVIEW")
+            self.assertEqual(report["result"]["metrics"]["fills"], 0)
+
+    def test_ambiguous_journal_keys_fail_before_overwrite(self):
+        c = Config(mode="paper")
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "state.json"
+            paper_step(path, fixture(1), c, Strategy("trend"), now=14401)
+            raw = path.read_bytes().replace(b'{', b'{"version":1,', 1)
+            path.write_bytes(raw)
+            with self.assertRaises(ValueError):
+                paper_step(path, fixture(2), c, Strategy("trend"), now=28801)
+            self.assertEqual(path.read_bytes(), raw)
+
+    def test_repeated_fault_does_not_duplicate_a_halt_on_restart(self):
+        from arz.paper import record_fault
+        c = Config(mode="paper")
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "state.json"
+            for stamp in (14401, 14401, 14405):
+                record_fault(path, c, Strategy("trend"), now=stamp)
+            journal = json.loads(path.read_bytes())
+            self.assertEqual(len(journal["engine"]["commands"]), 1)
+            self.assertEqual(journal["observed_at"], 14405)
+            self.assertEqual(journal["fault"], "network_or_data_error")
 
     def test_transport_rejects_arbitrary_hosts_before_network(self):
         for url in ("http://api.geckoterminal.com/a","https://evil.example/a","https://api.geckoterminal.com@evil.example/a"):
