@@ -1,6 +1,6 @@
 # ARZ RESEARCH NOW — single restart checkpoint
 
-**Latest supplemental research 2026-12-28 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
+**Latest supplemental research 2026-12-30 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
 
 > **Start here before doing anything in Arz.** This is the entry point on `main` even when newer research work lives in unmerged draft branches. `PROJECT_STATUS.md` begins with the older 2026-10-13 MVP checkpoint and must not be mistaken for the latest research status.
 
@@ -8,6 +8,17 @@
 **Detailed Persian:** [docs/fa/research_current_checkpoint.md](docs/fa/research_current_checkpoint.md)  
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
+
+## 30 December 2026 UTC | Lagged leadership rejected on historical Coinbase spot windows
+
+Base `39ff216`, protocol `832520b`, code `6bede58`. The 438 fixed windows support
+171 lagged selections. Each settlement account locked after six closes. With ordinary
+modeled costs, perfect hindsight on this schedule ends at $213.21 versus $234.64
+for $80 cash and a $20 BTC hold. Even the cost-free ceiling is 0.02920% geometric
+daily. Intraday risk and actual costs are unknown. No prospective credit or activation.
+Avoid retuning this schedule. Further investigation requires different opportunities,
+authorized complete venue evidence and independent validation.
+[English](docs/en/paired_breadth.md) · [فارسی](docs/fa/paired_breadth.md)
 
 ## 29 December 2026 Tehran | Verified registration publication, actual archive replay, settlement intake, 471-trade signal falsification; NO-GO
 
