@@ -1,6 +1,6 @@
 # ARZ RESEARCH NOW — single restart checkpoint
 
-**Latest supplemental research 2026-12-28 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
+**Latest supplemental research 2026-12-30 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
 
 > **Start here before doing anything in Arz.** This is the entry point on `main` even when newer research work lives in unmerged draft branches. `PROJECT_STATUS.md` begins with the older 2026-10-13 MVP checkpoint and must not be mistaken for the latest research status.
 
@@ -8,6 +8,14 @@
 **Detailed Persian:** [docs/fa/research_current_checkpoint.md](docs/fa/research_current_checkpoint.md)  
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
+
+## 30 December 2026 | Offline reconciliation · NO-GO · $0 · DISABLED
+
+[English evidence](docs/en/offline_account_20261230.md) · [شواهد فارسی](docs/fa/offline_account_20261230.md)
+
+Main `ed7086ae3cf4318ed1e71c4807b368806d09da31` after #111. Code `4e3de5ace5406ddaac891438713295cd40cf877a`. The 276 retained files yield 125 complete slots and a longest run of 5/194. Both last bodies were empty. One source-only event, zero qualified days and unknown PnL. The account audit rejects absent dates. All nine pinned equity diagnostics failed qualification. Keep the 471-event study rejected. Next verify permitted continuous inputs and same-venue attempt costs. Preserve the journal and protocol. Require technical review and a distinct ID before any changed experiment.
+
+در ۲۷۶ فایل، ۱۲۵ بازهٔ کامل و تنها ۵ کندل پیوسته از ۱۹۴ مورد لازم ثبت شد. آخرین دو پاسخ خالی بودند. یک رخداد تشخیصی، صفر روز معتبر و سود نامعلوم است. حساب روز مفقود را رد می‌کند. هیچ‌یک از ۹ آزمون مالی قبول نشد. مطالعهٔ ۴۷۱ رخداد رد می‌ماند. گام بعدی بررسی دادهٔ مجاز پیوسته و هزینهٔ تلاش‌های همان بازار است. دفتر و پروتکل حفظ شوند. تغییر آزمایش به بازبینی فنی و شناسهٔ مستقل نیاز دارد.
 
 ## 29 December 2026 Tehran | Verified registration publication, actual archive replay, settlement intake, 471-trade signal falsification; NO-GO
 
