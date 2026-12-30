@@ -1,6 +1,6 @@
 # ARZ RESEARCH NOW — single restart checkpoint
 
-**Latest supplemental research 2026-12-28 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
+**Latest supplemental research 2026-12-30 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
 
 > **Start here before doing anything in Arz.** This is the entry point on `main` even when newer research work lives in unmerged draft branches. `PROJECT_STATUS.md` begins with the older 2026-10-13 MVP checkpoint and must not be mistaken for the latest research status.
 
@@ -8,6 +8,15 @@
 **Detailed Persian:** [docs/fa/research_current_checkpoint.md](docs/fa/research_current_checkpoint.md)  
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
+
+## 30 December 2026 UTC | Intraday cash and pre-cost signal audit
+
+[English](docs/en/strat01_net_edge_20261230.md) · [فارسی](docs/fa/strat01_net_edge_20261230.md)
+
+Reviewed `main` `39ff216eace4c6c40ccef2d9e638c7fa5c1fb60b` and code `f2c207d6b904104226232cb49f658675d6af622d`. The two most recent registered diagnostic events still yield no paired slot, fill or qualified day. Net PnL remains unknown. Mean pre-cost price return was −0.2706% per $20 scheduled loser debit across the 471 scored events. All three risk-locked accounts lose even with modeled charges returned on unchanged fills. The intake now checks every intraday realized balance under base and stress. Keep the negative decision. Preserve all lock dates and require a distinct preregistered mechanism, unused chronological evidence and same-venue validation before any new qualification attempt.
+
+در دو مشاهدهٔ تشخیصی دفتر، بازهٔ جفت کامل، اجرا و روز معتبر صفر بود و سود نامعلوم است. میانگین حرکت قیمت پیش از هزینه در ۴۷۱ رخداد منفی ۰٫۲۷۰۶٪ بود. هر سه مسیر حساب با برگرداندن هزینه‌های مدل به همان معاملات هم زیان‌ده ماندند. کنترل دفتر اکنون ماندهٔ پس از هر فروش را در حالت پایه و فشار می‌سنجد. تصمیم منفی و زمان‌های قفل محفوظ‌اند. آزمون تازه به فرضیهٔ متفاوت ثبت‌شده، دورهٔ مستقل و شواهد همان بازار نیاز دارد.
+
 
 ## 29 December 2026 Tehran | Verified registration publication, actual archive replay, settlement intake, 471-trade signal falsification; NO-GO
 
