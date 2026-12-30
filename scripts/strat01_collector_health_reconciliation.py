@@ -107,15 +107,40 @@ def analyze(source_dir,pinned,*,now,expected_main=None):
 
 def _counter():
     return {"attempts":0,"target_slots":set(),"complete_files":0,"timely_files":0,"candles":Counter(),"candle_errors":Counter(),"quotes":Counter(),"quote_errors":Counter(),"base_rpc_errors":Counter(),"network_cost_errors":Counter(),"explicit_access_stop_errors":Counter()}
+
+def _check_missing_receipt(candle, summary):
+    """Check retained request metadata without inferring why the bar is absent."""
+    start = summary["bar_start"]
+    req(integer(start) and start % BAR == 0, "missing closed slot")
+    pair = candle.get("internal_pair_id_unverified")
+    req(integer(pair) and pair == source.SOURCE_ASSETS[candle["asset"]]["old_pair_id"],
+        "missing receipt for wrong market")
+    req(integer(candle.get("requested_bar_start")) and candle["requested_bar_start"] == start
+        and integer(candle.get("bar_closed_at")) and candle["bar_closed_at"] == start + BAR,
+        "missing receipt for wrong slot")
+    seen = candle.get("first_observed_at")
+    collected = int(source.iso_utc(summary["first_seen"]).timestamp())
+    req(integer(seen) and start + BAR <= seen <= collected + 180, "invalid missing receipt time")
+    req(integer(candle.get("bar_count")) and candle["bar_count"] == 0 and candle.get("bars") == [],
+        "missing receipt contains bars")
+    req(source.valid_digest(candle.get("source_sha256")), "missing body digest")
+    req(candle.get("approved_as_execution_price") is False
+        and candle.get("source_publication_at_original_bar_close_proven") is False,
+        "missing receipt promoted")
+
+
 def _update(c,doc,s):
     b=doc["data"];c["attempts"]+=1
     if s["bar_start"] is not None:c["target_slots"].add(s["bar_start"])
     c["complete_files"]+=s["two_asset_bar_received"];c["timely_files"]+=s["operational_timeliness_1h_both_assets"]
     for x in b["provider_candles"]:
         k=x["asset"]+"|"+x["status"];c["candles"][k]+=1
-        if x.get("source_sha256")==EMPTY_SHA:
-            req(x["status"]=="MISSING_CANDLE_AMBIGUOUS" and x.get("bar_count")==0 and x.get("bars")==[],"empty-source digest inconsistent")
-            c["candles"][x["asset"]+"|RECORDED_SHA256_EMPTY_BODY"]+=1
+        if x["status"] == "MISSING_CANDLE_AMBIGUOUS":
+            _check_missing_receipt(x, s)
+            evidence = "RECORDED_SHA256_EMPTY_BODY" if x["source_sha256"] == EMPTY_SHA else "NONEMPTY_BODY_NO_BAR"
+            c["candles"][x["asset"]+"|"+evidence] += 1
+        else:
+            req(x.get("source_sha256") != EMPTY_SHA, "empty-source digest inconsistent")
         if x.get("error"):
             c["candle_errors"][x["asset"]+"|"+x["error"]]+=1
             _stop(c,"candle",x["error"])

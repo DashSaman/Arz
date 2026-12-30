@@ -52,6 +52,32 @@ class CostIntake(unittest.TestCase):
         a["quantity_base"]="0.04";a["fee_amount"]="0.0004"
         b["quantity_base"]="0.06";b["fee_amount"]="0.0006";b["trade_id_sha256"]=h("second");b["executed_utc"]="2026-01-02T01:01:03Z";buy["fills"].append(b)
         r=self.run_ok();self.assertEqual(r["fills_reconciled"],3);self.assertEqual(m.D(r["total_quote_trade_pnl"]),m.D(".79"))
+    def test_mixed_fee_assets_and_prices_reconcile_once(self):
+        fills = self.c["buy"]["fills"]
+        first = fills[0]
+        first.update(quantity_base="0.04", price_quote_per_base="101")
+        second = dict(first, trade_id_sha256=h("second"), quantity_base="0.06",
+                      price_quote_per_base="102", fee_amount="0.03", fee_asset="USDT")
+        fills.append(second)
+        # 0.099 BTC delivered. Debit 4.04 + 6.12 + 0.03, credit 10.89 - 0.10.
+        self.b["closing_quote_cash"] = "100.58"
+        row = self.run_ok()["rows"][0]
+        self.assertEqual(m.D(row["quote_trade_pnl"]), m.D("0.60"))
+        self.assertEqual(m.D(row["net_after_declared_known_ancillary"]), m.D("0.58"))
+        costs = sum(m.D(row[key]) for key in (
+            "reference_spread_cost", "signed_price_and_delay_deviation",
+            "commission_quote_equivalent_at_reference_mid"))
+        self.assertEqual(costs, m.D("0.39"))
+        self.assertEqual(m.D(row["reference_mid_pnl"]) - costs, m.D("0.60"))
+
+    def test_unfilled_or_incomplete_sell_cannot_close_a_cycle(self):
+        fills = self.c["sell"]["fills"]
+        partial = dict(fills[0], quantity_base="0.05")
+        fills.clear()
+        self.invalid("MISSING_OR_EXCESS_FILLS")
+        fills.append(partial)
+        self.invalid("BASE_INVENTORY_NOT_CLOSED_OR_DUST")
+
     def test_sale_fee_in_base(self):
         s=self.c["sell"]["fills"][0];s["fee_asset"]="BTC";s["fee_amount"]="0.001";s["quantity_base"]="0.098"
         self.b["closing_quote_cash"]="100.76"

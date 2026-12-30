@@ -33,19 +33,58 @@ class CollectorHealth(unittest.TestCase):
     def test_bogus_qualification_refused(self):
         p=deepcopy(self.p);p["qualifying_paper_days"]=1
         with self.assertRaises(ValueError):h.source_control_observation(p)
+
+    def recorded_capture(self):
+        path = h.source.FORWARD / "20261229T030337Z.json"
+        return h.strict(path.read_bytes()), path.name
+
     def test_recorded_empty_body_not_assumed_provider_rejection(self):
-        d={"data":{"provider_candles":[{"asset":"WETH","status":"MISSING_CANDLE_AMBIGUOUS","source_sha256":h.EMPTY_SHA,"bars":[],"bar_count":0},{"asset":"cbBTC","status":"UNAVAILABLE","error":"BoundedError:HTTP_500"}],"quotes":[]}}
-        c=h._counter();h._update(c,d,{"bar_start":1798401600,"two_asset_bar_received":False,"operational_timeliness_1h_both_assets":False})
+        d, filename = self.recorded_capture()
+        d["data"]["provider_candles"][1] = {"asset":"cbBTC","status":"UNAVAILABLE","error":"BoundedError:HTTP_500"}
+        summary = h.source.snapshot_summary(d, filename=filename)
+        c = h._counter()
+        h._update(c, d, summary)
         r=h._public(c)
         self.assertEqual(r["candles"]["WETH|RECORDED_SHA256_EMPTY_BODY"],1)
         self.assertEqual(r["candle_errors"]["cbBTC|BoundedError:HTTP_500"],1)
         self.assertEqual(r["explicit_access_stop_errors"],{})
         d["data"]["provider_candles"][1]["error"]="BoundedError:HTTP_429"
-        c=h._counter();h._update(c,d,{"bar_start":1798401600,"two_asset_bar_received":False,"operational_timeliness_1h_both_assets":False})
+        c = h._counter()
+        h._update(c, d, summary)
         self.assertEqual(h._public(c)["explicit_access_stop_errors"],{"candle|BoundedError:HTTP_429":1})
     def test_empty_digest_inconsistency_refused(self):
         d={"data":{"provider_candles":[{"asset":"WETH","status":"SINGLE_BAR_FIRST_SEEN_POTENTIALLY_DELAYED","source_sha256":h.EMPTY_SHA,"bars":[],"bar_count":1}],"quotes":[]}}
         with self.assertRaises(ValueError):h._update(h._counter(),d,{"bar_start":1798401600,"two_asset_bar_received":False,"operational_timeliness_1h_both_assets":False})
+    def test_missing_receipt_must_match_requested_pair_and_closed_slot(self):
+        doc, filename = self.recorded_capture()
+        summary = h.source.snapshot_summary(doc, filename=filename)
+        counts = h._counter()
+        h._update(counts, doc, summary)
+        self.assertEqual(counts["complete_files"], 0)
+        for key, value in (("bars", [{"ts": summary["bar_start"]}]),
+                           ("internal_pair_id_unverified", 0),
+                           ("first_observed_at", summary["bar_start"]),
+                           ("requested_bar_start", summary["bar_start"] - h.BAR),
+                           ("bar_closed_at", summary["bar_start"]),
+                           ("approved_as_execution_price", True),
+                           ("source_sha256", None), ("bar_count", False)):
+            with self.subTest(key=key):
+                changed = deepcopy(doc)
+                candle = changed["data"]["provider_candles"][0]
+                candle[key] = value
+                if key == "bars":
+                    candle["source_sha256"] = h.sha(b"nonempty")
+                with self.assertRaises(ValueError):
+                    h._update(h._counter(), changed, summary)
+
+    def test_nonempty_missing_body_is_distinct_from_empty(self):
+        doc, filename = self.recorded_capture()
+        doc["data"]["provider_candles"][0]["source_sha256"] = h.sha(b" ")
+        counts = h._counter()
+        h._update(counts, doc, h.source.snapshot_summary(doc, filename=filename))
+        self.assertEqual(counts["candles"]["WETH|NONEMPTY_BODY_NO_BAR"], 1)
+        self.assertEqual(counts["candles"]["cbBTC|RECORDED_SHA256_EMPTY_BODY"], 1)
+
     def test_tree_hash_and_mismatch_before_audit(self):
         with tempfile.TemporaryDirectory() as d:
             p=Path(d)/"20261227T210231Z.json";p.write_bytes(b"{}")
