@@ -52,6 +52,42 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(r["halt_reason"],"max_drawdown")
         self.assertGreater(r["portfolio"]["units"],0)  # exit dust cannot masquerade as flat
 
+    def test_drawdown_includes_opening_peak_used_by_risk_and_survives_replay(self):
+        config = self.config(daily_loss=.2)
+        signal = SequenceSignal({1: True, 2: True})
+        engine = Engine(config, signal)
+        for bar in bars([(10, 10), (10, 10), (20, 10)]):
+            engine.step(bar)
+        for current in (engine, Engine.restore(config, signal, engine.state())):
+            result = current.result()
+            self.assertEqual(result["halt_reason"], "max_drawdown")
+            self.assertAlmostEqual(result["metrics"]["max_drawdown"], 1 - 100 / 120)
+            self.assertEqual(result["metrics"]["max_close_drawdown"], 0)
+
+    def test_complete_days_exclude_partial_edges_and_include_idle_days(self):
+        # A partial first day ends at 102. The full day ends at 104, then an idle day.
+        candles = bars([(10, 10), (10, 11)] + [(11, 12)] * 12 + [(12, 14)])
+        candles = [replace(b, ts=b.ts + 4 * 14400) for b in candles]
+        result = run_backtest(candles, self.config(), SequenceSignal({i: True for i in range(1, 16)}))
+        metrics = result["metrics"]
+        self.assertEqual(metrics["complete_utc_days"], 2)
+        self.assertAlmostEqual(metrics["geometric_daily_net_return"], (104 / 102) ** .5 - 1)
+        self.assertAlmostEqual(metrics["ending_equity"], 108)
+        self.assertEqual(metrics["complete_utc_daily_returns"][-1], 0)
+
+    def test_incomplete_or_interrupted_daily_path_does_not_claim_growth(self):
+        engine = Engine(self.config(), SequenceSignal({}))
+        for index, bar in enumerate(bars([(10, 10)] * 18)):
+            engine.step(bar, trading=index != 7)
+            if index == 4:
+                self.assertIsNone(engine.result()["metrics"]["geometric_daily_net_return"])
+        self.assertIsNone(engine.result()["metrics"]["geometric_daily_net_return"])
+
+    def test_opening_midnight_includes_initial_cash(self):
+        result = run_backtest(bars([(10, 10)] * 6), self.config(), SequenceSignal({}))
+        self.assertEqual(result["metrics"]["complete_utc_days"], 1)
+        self.assertEqual(result["metrics"]["geometric_daily_net_return"], 0)
+
     def test_failed_tx_cost_without_fake_fill(self):
         r=run_backtest(bars([(10,10),(10,10)]),self.config(gas_usd=.1),SequenceSignal({1:True}),fail_on={14400})
         self.assertEqual(len(r["fills"]),0)

@@ -216,6 +216,33 @@ class ReviewRegressionTests(unittest.TestCase):
             self.assertNotEqual(run.returncode, 0)
             self.assertIn("Incomplete", run.stderr)
 
+    def test_research_runner_uses_one_snapshot_for_all_scenarios_and_preserves_receipts(self):
+        import hashlib
+        import os
+        with tempfile.TemporaryDirectory() as d:
+            data = Path(d) / "bars.csv"
+            out = Path(d) / "out"
+            data.write_text("ts,open,high,low,close,volume\n" +
+                            "".join(f"{i*14400},10,10,10,10,100000\n" for i in range(120)))
+            command = [sys.executable, "-S", "scripts/run_research.py", "--data", str(data),
+                       "--output", str(out)]
+            run = subprocess.run(command, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": ""})
+            self.assertEqual(run.returncode, 0, run.stderr)
+            manifest = (out / "manifest.json").read_bytes()
+            receipt = json.loads(manifest)
+            self.assertEqual(receipt["runs"], 24)
+            self.assertEqual(receipt["data_sha256"], hashlib.sha256(data.read_bytes()).hexdigest())
+            self.assertEqual(receipt["input_provenance"], "UNVERIFIED_CSV")
+            for path in out.glob("*.json"):
+                if path.name != "manifest.json":
+                    report = json.loads(path.read_bytes())
+                    self.assertEqual(report["input_sha256"], receipt["data_sha256"])
+                    self.assertFalse(report["prospective_observation"])
+                    self.assertIsNone(report["conditional_block_bootstrap"])
+            retry = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(retry.returncode, 0)
+            self.assertEqual((out / "manifest.json").read_bytes(), manifest)
+
 
 if __name__ == "__main__":
     unittest.main()

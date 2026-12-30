@@ -4,15 +4,16 @@ from dataclasses import replace
 import hashlib,json,sys,time
 from pathlib import Path
 from .config import Config
-from .data import read_csv,write_csv
+from .data import write_csv
 from .strategies import Strategy,PARAMETERS
 from .engine import run_backtest
-from .connectors import fetch_bars
+from .connectors import fetch_bars, load_backtest_data
 from .paper import paper_step,atomic_write,record_fault
+from .provenance import strict_json
 
 
 def config_from_file(path):
-    return Config.from_dict(json.loads(Path(path).read_text())) if path else Config()
+    return Config.from_dict(strict_json(Path(path).read_bytes())) if path else Config()
 
 
 def output_json(path,data):
@@ -41,7 +42,13 @@ def main(argv=None):
             p.add_argument("--state",required=True);p.add_argument("--strategy",choices=PARAMETERS,default="trend")
             p.add_argument("--samples",type=int,default=1);p.add_argument("--sleep",type=float,default=20)
     args=parser.parse_args(argv)
-    reject_path_collisions([args.config,args.output,getattr(args,"data",None),getattr(args,"state",None)])
+    paths = [args.config, args.output, getattr(args, "data", None), getattr(args, "state", None)]
+    if args.command in ("backtest", "fetch"):
+        candles = Path(args.data if args.command == "backtest" else args.output)
+        paths.extend([candles.with_suffix(".raw.json"), candles.with_suffix(".provenance.json")])
+    else:
+        paths.append(args.state + ".lock")
+    reject_path_collisions(paths)
     c=config_from_file(args.config)
     if args.command=="fetch":
         bars,meta,raw=fetch_bars(c,before=args.before,limit=args.limit)
@@ -52,8 +59,9 @@ def main(argv=None):
         output_json(target.with_suffix(".provenance.json"),meta)
         print(json.dumps(meta))
     elif args.command=="backtest":
-        bars=read_csv(args.data,c.interval_s,now=time.time())
-        result=run_backtest(bars,c,Strategy(args.strategy));result["input_sha256"]=hashlib.sha256(Path(args.data).read_bytes()).hexdigest()
+        bars, digest, provenance = load_backtest_data(args.data, c, time.time())
+        result = run_backtest(bars, c, Strategy(args.strategy))
+        result.update(input_sha256=digest, input_provenance=provenance)
         output_json(args.output,result);print(json.dumps({"output":args.output,"strategy":args.strategy,"metrics":result["metrics"]}))
     else:
         if not 1<=args.samples<=20 or not 1<=args.sleep<=60:raise ValueError("Paper collection must be bounded: 1..20 samples, 1..60 seconds")

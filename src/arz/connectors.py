@@ -1,10 +1,12 @@
 """Read-only fixed-host public analytics transport. No wallets, quotes or swaps."""
 import hashlib
-import json
+import math
+from pathlib import Path
 import time
 import urllib.parse
 import urllib.request
-from .data import Bar,validate_bars
+from .data import Bar, parse_csv, validate_bars
+from .provenance import strict_json
 
 HOST="api.geckoterminal.com"
 BASE="https://api.geckoterminal.com/api/v2"
@@ -30,7 +32,7 @@ def get_json(url,timeout=15):
     with opener.open(req,timeout=timeout) as response:
         raw=response.read(2_000_001)
     if len(raw)>2_000_000:raise ValueError("Oversized analytics response")
-    parsed=json.loads(raw,parse_constant=lambda x:(_ for _ in ()).throw(ValueError("Nonfinite JSON")))
+    parsed = strict_json(raw)
     return parsed,raw
 
 
@@ -55,9 +57,13 @@ def parse_ohlcv(payload,config,now=None):
         rows=payload["data"]["attributes"]["ohlcv_list"]
         if not isinstance(rows,list):raise ValueError("Missing OHLCV list")
         candles=[];incomplete=0
+        seen = set()
         for row in rows:
             if not isinstance(row,list) or len(row)!=6 or type(row[0]) is not int:raise ValueError("Malformed candle schema")
             bar=Bar(row[0],*row[1:]);validate_bars([bar],config.interval_s)
+            if bar.ts in seen:
+                raise ValueError("Duplicate candle timestamp")
+            seen.add(bar.ts)
             if bar.ts>now:raise ValueError("Source supplied a future candle")
             if bar.ts+config.interval_s>now:incomplete+=1;continue
             candles.append(bar)
@@ -73,3 +79,39 @@ def fetch_bars(config,before=None,limit=1000,transport=get_json,now=None):
     cutoff=observed if before is None else min(observed,before)
     bars,quality=parse_ohlcv(payload,config,cutoff)
     return bars,{"provider":"GeckoTerminal / CoinGecko","url":url,"observed_at":observed,"completed_as_of":cutoff,"raw_sha256":hashlib.sha256(raw).hexdigest(),"quality":quality},raw
+
+
+def load_backtest_data(path, config, now):
+    """Bind the simulated candles to one byte snapshot and check available local evidence."""
+    path = Path(path)
+    raw_path = path.with_suffix(".raw.json")
+    metadata_path = path.with_suffix(".provenance.json")
+    snapshot = path.read_bytes()
+    bars = parse_csv(snapshot, config.interval_s, now)
+    digest = hashlib.sha256(snapshot).hexdigest()
+    if not metadata_path.exists():
+        if raw_path.exists():
+            raise ValueError("Raw candle archive is missing its provenance")
+        return bars, digest, "UNVERIFIED_CSV"
+
+    meta = strict_json(metadata_path.read_bytes())
+    expected = {"network": config.network, "pool": config.pool, "token": config.token,
+                "interval_s": config.interval_s, "first_ts": bars[0].ts, "last_ts": bars[-1].ts,
+                "normalized_sha256": digest}
+    if not isinstance(meta, dict) or any(type(meta.get(k)) is not type(v) or meta[k] != v
+                                         for k, v in expected.items()):
+        raise ValueError("Candle file or market does not match provenance")
+    observed, cutoff = meta.get("observed_at"), meta.get("completed_as_of")
+    if not all(type(t) in (int, float) and math.isfinite(t) for t in (observed, cutoff)):
+        raise ValueError("Invalid source clocks")
+    if not bars[-1].ts + config.interval_s <= cutoff <= observed <= now:
+        raise ValueError("Candle and source clocks do not reconcile")
+    if not raw_path.exists():
+        return bars, digest, "LOCAL_METADATA_MATCH_ONLY"
+    raw = raw_path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != meta.get("raw_sha256"):
+        raise ValueError("Raw candle digest mismatch")
+    original, _ = parse_ohlcv(strict_json(raw), config, cutoff)
+    if original != bars:
+        raise ValueError("Raw and normalized candles disagree")
+    return bars, digest, "LOCAL_RAW_AND_CSV_RECONCILED"

@@ -9,6 +9,7 @@ import tempfile
 import time
 from .data import validate_bars
 from .engine import Engine
+from .provenance import strict_json
 
 
 def digest(obj):
@@ -59,7 +60,9 @@ def _load(path, config, strategy, now):
         return Engine(config, strategy), None, now, None
     if path.stat().st_size > 20_000_000:
         raise ValueError("Journal size requires review")
-    envelope = json.loads(path.read_text(), parse_constant=lambda x: (_ for _ in ()).throw(ValueError("Invalid state JSON")))
+    envelope = strict_json(path.read_bytes())
+    if not isinstance(envelope, dict):
+        raise ValueError("Invalid journal envelope")
     if type(envelope.get("version")) is not int or envelope["version"] != 2:
         raise ValueError("Unsupported journal schema; explicit migration review required")
     body = {k: v for k, v in envelope.items() if k != "envelope_sha256"}
@@ -97,8 +100,9 @@ def record_fault(path, config, strategy, reason="network_or_data_error", now=Non
         raise ValueError("Invalid fault observation time")
     with locked(path):
         engine, fault, started, previous_observation = _load(path, config, strategy, now)
-        fault = fault or reason
-        engine.halt(fault)
+        if fault is None:
+            fault = reason
+            engine.halt(fault)
         _save(path, engine, fault, started, max(now, previous_observation or now), "HALTED_REQUIRES_REVIEW")
 
 
@@ -116,13 +120,17 @@ def paper_step(path, bars, config, strategy, now=None):
             if previous_observation is not None and now < previous_observation:
                 raise ValueError("Observation clock cannot move backwards")
             validate_bars(bars, config.interval_s, now)
+            if engine.history and bars[-1].ts < engine.history[-1].ts:
+                fault = fault or "source_revision"
+                raise ValueError("Latest source candle regressed behind the journal")
             shared = {b.ts: b for b in bars}
             if any(b.ts in shared and shared[b.ts] != b for b in engine.history):
                 fault = fault or "source_revision"
                 raise ValueError("Historical source revision detected in overlapping candles")
         except ValueError:
             fault = fault or "invalid_data"
-            engine.halt(fault)
+            if not engine.commands or engine.commands[-1]["kind"] != "halt":
+                engine.halt(fault)
             stamp = max(previous_observation if previous_observation is not None else load_time, load_time)
             _save(path, engine, fault, started, stamp, "HALTED_INVALID_DATA")
             raise
