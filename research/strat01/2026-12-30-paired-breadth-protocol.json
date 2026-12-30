@@ -1,0 +1,19 @@
+{
+  "id": "ARZ-PAIRED-BREADTH-20261230-V1",
+  "base": "39ff216eace4c6c40ccef2d9e638c7fa5c1fb60b",
+  "scope": "Offline exploratory falsification on reused Coinbase USD spot observations. No fresh holdout, prospective credit or activation.",
+  "archive": "reports/strat01/2026-12-29-primary-daily-disagreement/all_attempts.json",
+  "archive_sha256": "5f4c3e8fc52df4451e20dade81e5f3d05f0889c57d3cd23c2997b5c6b185f34b",
+  "parent_sha256": "0bf3e98b7aa148b0d7cf5a9921e1d344e3640f47cb3ae9fcd5fabbb09017f47a",
+  "parent_protocol_sha256": "af092e687257c261fafd3f700bb952c53b4be34f81e7a8745151a76f31e6c92d",
+  "hypothesis": "A simultaneous advance of BTC and ETH in the last completed disagreement window signals broad demand. Its stronger asset should continue to lead through the next disagreement window. This uses lagged absolute returns of both assets, independent of which one fell yesterday.",
+  "decision": "Inherit all scheduled nonoverlapping PR111 opportunities in the longest complete paired segment after two warmup days. Start without memory at 2018-08-13 00:00 UTC. At each 00:00 UTC signal use only the last strictly earlier settled opportunity, including observed windows when flat. Both gross returns must be strictly positive, with a unique leader. Otherwise abstain. No stale state across missing coverage. Never use a skipped overlap as an observation. Enter 06:00 and exit 24 hours later. End exclusive 2026-12-28 00:00 UTC.",
+  "paired_control": "Buy the other asset on exactly the same triggers. Compare with cash and passive 20 USD BTC and ETH from the parent matched account. Do not rank or tune rules on results.",
+  "costs_per_leg": {"ordinary": [0.0025, 0.02], "double": [0.005, 0.04], "heavy": [0.005, 0.05]},
+  "account": "USD 100 illustrative start. Single long, at most 20 USD all-in, 20% of cash, 10 USD reserve, minimum gross 5 USD. Both legs charged. Permanent 8% soft lock, 10% hard rejection. No resets. Without intrabar prices only the settlement path can be calculated. Its risk and timings may differ from full replay. No marked daily Sharpe or verified DD from missing marks.",
+  "ceiling": "Separate clairvoyant upper bound for these exact disjoint fixed exits. Take the best of cash and either asset at maximum 20 USD per interval, ignoring stops and other frictions. Report free, ordinary, double and heavy, including compounded per-calendar-day equivalents. Infeasible as a signal.",
+  "diagnostics": "Retain every trigger, skip and cost. Report per-event results before lock separately from settlement paths. Carry through the 2018-20, 2021-23 and 2024-26 eras and trailing 365-day windows stepped 365 days from the end. No partial annual bins. No independence claim.",
+  "inference": "Circular bootstrap, 20000 draws, seed 20261228, 7 and 30 calendar days. Apply to changes in log settled equity and paired log difference on actual settlement dates, zero cash flow between exits. One-sided 5% Bonferroni over previous 240 plus 12 settlement and 6 reserved full-replay bounds. Descriptive only.",
+  "reject": "Reject screen if any cost fails positive net, strict excess over cash and both holds and paired control, 100 closes, finite PF >=1.5, settlement DD <=10% or all corrected lower bounds strictly positive. A pass still requires full marked replay, actual costs and independent future evidence.",
+  "future": "Before any future review, preregister a separately identified experiment, lock implementation, venue, cost evidence and first unseen interval. Require complete same-venue candles, timely executable quotes and all attempt outcomes, verified rolling account and prospective gates. Hold out future time, count all related tests, never overwrite the existing journal. No activation."
+}
