@@ -1,0 +1,43 @@
+{
+  "experiment": "ARZ-BASE-FIXED-UNITS-COST-REMOVAL-V1",
+  "base": "39ff216eace4c6c40ccef2d9e638c7fa5c1fb60b",
+  "status": "EXPLORATORY_PREVIOUSLY_INSPECTED_HISTORY",
+  "question": "Would removing every modeled commission, gas charge and adverse slippage on the saved units and timestamps suffice for positive total return and positive simultaneous lower daily growth?",
+  "market": "Base Uniswap V3 WETH/USDC 500 ppm, 4h, 2026-09-09 16:00 through 2026-10-13 00:00 UTC exclusive",
+  "scenarios": [
+    "final_holdout",
+    "holdout_double_cost",
+    "holdout_gas_010"
+  ],
+  "strategies": [
+    "mean_reversion",
+    "momentum",
+    "trend"
+  ],
+  "design": "Nine previously seen paths. For each archived fill use its reference price on unchanged units at the recorded next open. From that bar onward add back the commission, gas and signed adverse execution difference exactly once. Cross-check quantity and both cash paths at every mark. Refuse nonempty event files or unreconciled components. Do not model changes to decisions, size, stops, execution eligibility, rejected trades or liquidation. This is hypothetical attribution only.",
+  "controls": "Original net path, cash and original marked $20 passive allocation in each cost scenario. No selection, retuning, combination or extrapolation.",
+  "inference": "Full UTC day log returns. Circular 7-day blocks truncated to length, 20000 draws per path, seed 20261228 plus zero-based scenario-major index. Use expm1 at floor((20000-1)*0.05/18) of sorted means for each of the nine net and nine cost-removed paths. Reject cost removal as sufficient for a path if total or adjusted lower growth is nonpositive. This is descriptive and cannot qualify a candidate.",
+  "eligibility": "Unchanged. Independent data, actual costs, risk and paper gates still apply. Zero capital. Live disabled.",
+  "original_diagnostic_sha256": "530fcb888e1b344a39ce7e537a95a0884ad0161ecea14026e81e6f642f89789c",
+  "additional_git_blobs": {
+    "reports/backtests/final_holdout_mean_reversion_fills.csv": "9be420ddaa35689f5669e4b00e63be85e2e24e66",
+    "reports/backtests/final_holdout_mean_reversion_events.csv": "8e9b6a783c6601ea546758bdb12e37e4cb5574b4",
+    "reports/backtests/final_holdout_momentum_fills.csv": "72b5223d28eb8024f750b63cb2a6717a52defc44",
+    "reports/backtests/final_holdout_momentum_events.csv": "8e9b6a783c6601ea546758bdb12e37e4cb5574b4",
+    "reports/backtests/final_holdout_trend_fills.csv": "aa7e9623dbd1410f9a544c3f8e4101480df0e984",
+    "reports/backtests/final_holdout_trend_events.csv": "8e9b6a783c6601ea546758bdb12e37e4cb5574b4",
+    "reports/backtests/holdout_double_cost_mean_reversion_fills.csv": "b6ceec4fc5157036301dc4c3dba1f100591a5213",
+    "reports/backtests/holdout_double_cost_mean_reversion_events.csv": "8e9b6a783c6601ea546758bdb12e37e4cb5574b4",
+    "reports/backtests/holdout_double_cost_momentum_fills.csv": "bc1c8f692a8f7dc27957be82b8fe2fcac787800c",
+    "reports/backtests/holdout_double_cost_momentum_events.csv": "8e9b6a783c6601ea546758bdb12e37e4cb5574b4",
+    "reports/backtests/holdout_double_cost_trend_fills.csv": "b678f43a8dd929798d4f44ed0ca4ce5ed6b6bd29",
+    "reports/backtests/holdout_double_cost_trend_events.csv": "8e9b6a783c6601ea546758bdb12e37e4cb5574b4",
+    "reports/backtests/holdout_gas_010_mean_reversion_fills.csv": "73723a7bec98084a4693213cd830a9a87311a2f7",
+    "reports/backtests/holdout_gas_010_mean_reversion_events.csv": "8e9b6a783c6601ea546758bdb12e37e4cb5574b4",
+    "reports/backtests/holdout_gas_010_momentum_fills.csv": "152665ffaf1448871ecabc55bfece70867ff73d8",
+    "reports/backtests/holdout_gas_010_momentum_events.csv": "8e9b6a783c6601ea546758bdb12e37e4cb5574b4",
+    "reports/backtests/holdout_gas_010_trend_fills.csv": "4ec7e0c320ea804f76f06f8b5d5367697a766c95",
+    "reports/backtests/holdout_gas_010_trend_events.csv": "8e9b6a783c6601ea546758bdb12e37e4cb5574b4",
+    "reports/backtests/benchmarks.csv": "78136d28cd7d6a6e8a1adf5a82e90df833825519"
+  }
+}
