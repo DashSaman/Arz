@@ -1,6 +1,6 @@
 # ARZ RESEARCH NOW — single restart checkpoint
 
-**Latest supplemental research 2026-12-28 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
+**Latest supplemental research 2026-12-30 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
 
 > **Start here before doing anything in Arz.** This is the entry point on `main` even when newer research work lives in unmerged draft branches. `PROJECT_STATUS.md` begins with the older 2026-10-13 MVP checkpoint and must not be mistaken for the latest research status.
 
@@ -8,6 +8,12 @@
 **Detailed Persian:** [docs/fa/research_current_checkpoint.md](docs/fa/research_current_checkpoint.md)  
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
+
+## 30 December 2026 UTC | Offline execution and account review
+
+Reviewed main `39ff216eace4c6c40ccef2d9e638c7fa5c1fb60b`, code `929b6585014a486961f250920ed9852925d535bb`. [English](docs/en/offline_execution_review_20261230.md) · [فارسی](docs/fa/offline_execution_review_20261230.md). The last retained capture at 06:51:49 UTC left 125/385 paired Base slots and a longest run of 5/194. The two source-only observations supply zero qualified days. The 24 original and 18 stateful accounts were checked from saved evidence. Raw input for recreating the 999-bar backtest is absent. The positive final-window case turned negative at double cost. Toobit costs remain unverified. **NO-GO · $0 · DISABLED.**
+
+Run `PYTHONPATH=src:. python3 scripts/verify_strat01_saved_quant.py --output "$(mktemp -d)/accounts.json"` after the control check. Preserve all old journals. The changed engine and paper runtime require technical review and a new experiment identifier before activation. Keep the existing source-only protocol separate. Next evidence needed is an authorized same-market archive, verifiable complete settlement and execution records, and a frozen independent future test. PRs #112–115 were separate open proposals at review.
 
 ## 29 December 2026 Tehran | Verified registration publication, actual archive replay, settlement intake, 471-trade signal falsification; NO-GO
 
