@@ -1,6 +1,8 @@
 """Normalize the completed calendar-year accounts for a readable index. Never pool them."""
 import csv
 import gzip
+import json
+import math
 from collections import defaultdict
 from pathlib import Path
 import argparse
@@ -9,6 +11,59 @@ import argparse
 def rows(path):
     with (gzip.open(path, "rt") if path.suffix == ".gz" else path.open()) as stream:
         return list(csv.DictReader(stream))
+
+
+def persistence(records):
+    """Compare separately started accounts without chaining their returns."""
+    windows = {
+        "2025-01-01": "2026-01-01",
+        "2026-01-01": "2026-04-01",
+        "2026-04-01": "2026-06-01",
+        "2026-07-01": "2026-10-01",
+        "2026-10-01": "2026-10-27",
+    }
+    costs = {"mid": (0.0015, 0.01), "double_mid": (0.003, 0.02), "stress": (0.003, 0.05)}
+    accounts = defaultdict(dict)
+    for r in records:
+        start, cost = r["start"], r["cost"]
+        if windows.get(start) != r["end"] or cost not in costs:
+            continue
+        key = r["market"], r["minutes"], r["variant"]
+        cases = accounts[key, start]
+        if cost in cases:
+            raise ValueError("Duplicate window and cost")
+        cases[cost] = r
+
+    def evaluate(cases):
+        if any(c not in cases or cases[c]["status"] != "RUN_VERIFIED" for c in costs):
+            return None
+        if len({r["source_sha256"] for r in cases.values()}) != 1 or not cases["mid"]["source_sha256"]:
+            raise ValueError("Inconsistent source across cost cases")
+        values = {}
+        for cost, r in cases.items():
+            if (float(r["relative"]), float(r["fixed_usd"])) != costs[cost]:
+                raise ValueError("Unexpected cost assumptions")
+            net, residual = float(r["net_usd"]), float(r["net_excl_top3"])
+            if not all(map(math.isfinite, (net, residual))):
+                raise ValueError("Invalid account result")
+            values[cost] = {"net_usd": net, "excluding_top3_usd": residual}
+        return {"positive": all(v["net_usd"] > 0 for v in values.values()),
+                "positive_without_top3": all(v["excluding_top3_usd"] > 0 for v in values.values()),
+                "cases": values}
+
+    panel = []
+    for key, start in sorted(accounts):
+        if start != "2025-01-01":
+            continue
+        annual = evaluate(accounts[key, start])
+        if annual is None:
+            continue
+        market, minutes, variant = key
+        result = dict(market=market, minutes=minutes, variant=variant, **annual)
+        for follow in list(windows)[1:]:
+            result[follow] = evaluate(accounts.get((key, follow), {}))
+        panel.append(result)
+    return panel
 
 
 def write(root):
@@ -57,4 +112,10 @@ def write(root):
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("root",type=Path)
-    write(parser.parse_args().root)
+    parser.add_argument("--clock-persistence", action="store_true",
+                        help="Print retrospective clock comparisons without rewriting the index")
+    args = parser.parse_args()
+    if args.clock_persistence:
+        print(json.dumps(persistence(rows(args.root / "other/clock_common.csv.gz")), sort_keys=True))
+    else:
+        write(args.root)
