@@ -1,6 +1,6 @@
 # ARZ RESEARCH NOW — single restart checkpoint
 
-**Latest supplemental research 2026-12-28 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
+**Latest supplemental research 2026-12-30 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
 
 > **Start here before doing anything in Arz.** This is the entry point on `main` even when newer research work lives in unmerged draft branches. `PROJECT_STATUS.md` begins with the older 2026-10-13 MVP checkpoint and must not be mistaken for the latest research status.
 
@@ -8,6 +8,18 @@
 **Detailed Persian:** [docs/fa/research_current_checkpoint.md](docs/fa/research_current_checkpoint.md)  
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
+
+## 30 December 2026 | Offline reconciliation · NO-GO · $0 · DISABLED
+
+[English evidence](docs/en/offline_account_20261230.md) · [شواهد فارسی](docs/fa/offline_account_20261230.md)
+
+Main `ed7086ae3cf4318ed1e71c4807b368806d09da31` after #111. Code `4e3de5ace5406ddaac891438713295cd40cf877a`. The 276 retained files yield 125 complete slots and a longest run of 5/194. Both last bodies were empty. One source-only event, zero qualified days and unknown PnL. The account audit rejects absent dates. All nine pinned equity diagnostics failed qualification. Keep the 471-event study rejected. Next verify permitted continuous inputs and same-venue attempt costs. Preserve the journal and protocol. Require technical review and a distinct ID before any changed experiment.
+
+در ۲۷۶ فایل، ۱۲۵ بازهٔ کامل و تنها ۵ کندل پیوسته از ۱۹۴ مورد لازم ثبت شد. آخرین دو پاسخ خالی بودند. یک رخداد تشخیصی، صفر روز معتبر و سود نامعلوم است. حساب روز مفقود را رد می‌کند. هیچ‌یک از ۹ آزمون مالی قبول نشد. مطالعهٔ ۴۷۱ رخداد رد می‌ماند. گام بعدی بررسی دادهٔ مجاز پیوسته و هزینهٔ تلاش‌های همان بازار است. دفتر و پروتکل حفظ شوند. تغییر آزمایش به بازبینی فنی و شناسهٔ مستقل نیاز دارد.
+
+Offline follow-up `e6ae7eed65e54b83f2a6435fe49db393922380a9` · 253 of 378 four-hour slots lack an original pair. The historical comparison spans 247 gaps and ends before the last six. No raw CSV, trading statement or additional paper time recovered. Use `python scripts/strat01_retained_archive_coverage.py --gap-inventory` for the precise UTC ranges. The diagnostic rejects repeated positive cost receipts. Actual venue costs remain unknown.
+
+پیگیری آفلاین نشان داد از ۳۷۸ بازه، ۲۵۳ مورد جفت کامل اولیه ندارند. گزارش تاریخی ۲۴۷ شکاف را پوشش می‌دهد و شش مورد بیرون آن‌اند. فایل خام، صورت‌حساب واقعی و روز کاغذی تازه پیدا نشد. فرمان بالا فهرست دقیق بازه‌ها را می‌دهد. محاسبهٔ تسویه هزینهٔ مثبت با رسید تکراری را رد می‌کند. هزینهٔ واقعی بازار نامعلوم است.
 
 ## 29 December 2026 Tehran | Verified registration publication, actual archive replay, settlement intake, 471-trade signal falsification; NO-GO
 

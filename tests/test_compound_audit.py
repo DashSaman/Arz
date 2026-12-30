@@ -26,14 +26,18 @@ class CompoundAuditTests(unittest.TestCase):
         self.assertAlmostEqual(result["final_usd"], 88.0)
         self.assertAlmostEqual(result["max_drawdown_pct"], 20.0)
 
-    def test_missing_days_count_as_flat(self):
+    def test_missing_day_requires_an_explicit_account_mark(self):
         rows = [
             {"date": "2026-10-13", "gross_return_pct": "10", "cost_pct": "0"},
             {"date": "2026-10-15", "gross_return_pct": "0", "cost_pct": "0"},
         ]
+        with self.assertRaisesRegex(ValueError, "missing daily valuation"):
+            audit_daily_returns(rows)
+        rows.insert(1, {"date": "2026-10-14", "gross_return_pct": "0", "cost_pct": "0"})
         result = audit_daily_returns(rows)
         self.assertEqual(result["calendar_days"], 3)
-        self.assertEqual(result["observed_days"], 2)
+        self.assertEqual(result["observed_days"], 3)
+        self.assertAlmostEqual(result["net_geometric_daily_pct"], 100 * (1.1 ** (1 / 3) - 1))
 
     def test_rejects_duplicates_and_negative_costs(self):
         row = {"date": "2026-10-13", "gross_return_pct": "1", "cost_pct": "0"}

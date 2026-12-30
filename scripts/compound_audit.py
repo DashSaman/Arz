@@ -18,7 +18,7 @@ from pathlib import Path
 def audit_daily_returns(records: list[dict], initial_usd: float = 100.0) -> dict:
     """Compute net compounded equity, calendar-day geometric return and drawdown.
 
-    Dates must be sorted and unique. Unlisted calendar dates imply zero return.
+    Supply consecutive calendar dates, including explicit marks on idle days.
     Inputs are whole-account daily returns, not individual trade returns.
     Deposits/withdrawals are NOT supported: do not use for portfolios with flows.
     """
@@ -46,6 +46,8 @@ def audit_daily_returns(records: list[dict], initial_usd: float = 100.0) -> dict
             raise ValueError("gross return must be >= -100%; cost must be >= 0%")
         if previous_day is not None and observation_day <= previous_day:
             raise ValueError("dates must be strictly increasing with no duplicates")
+        if previous_day is not None and (observation_day - previous_day).days != 1:
+            raise ValueError("missing daily valuation; provide every calendar day")
         if first_day is None:
             first_day = observation_day
 

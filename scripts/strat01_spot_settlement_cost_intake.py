@@ -123,7 +123,7 @@ def leg(x, side, base, quote, start, end, seen_orders, seen_fills, seen_referenc
             "fee_valued_at_reference_mid":fee_ref,"signed_cost_vs_reference_mid":cost,
             "first_signal":signal,"last_fill":prev,"fills":len(rows)}
 
-def ancillary(x):
+def ancillary(x, charged_receipts):
     obj(x,ANCILLARY,"MISSING_ANCILLARY_COMPONENT")
     total=ZERO;unknown=[]
     for name in ANCILLARY:
@@ -133,8 +133,13 @@ def ancillary(x):
             req(row["amount_quote"] is None and row["receipt_sha256"] is None,"UNKNOWN_MUST_NOT_BE_ZERO")
             unknown.append(name)
         elif v in ("MEASURED","NOT_APPLICABLE_CLAIMED"):
-            val=decimal(row["amount_quote"]);hex_digest(row["receipt_sha256"])
+            val=decimal(row["amount_quote"])
+            digest=hex_digest(row["receipt_sha256"])
             req(v!="NOT_APPLICABLE_CLAIMED" or val==0,"NONZERO_NOT_APPLICABLE")
+            # The export has no receipt line IDs for allocating a shared charge.
+            if val > ZERO:
+                req(digest not in charged_receipts, "DUPLICATE_CHARGE_RECEIPT")
+                charged_receipts.add(digest)
             total+=val
         else: raise Invalid("INVALID_ANCILLARY_STATUS")
     return total,unknown
@@ -164,6 +169,7 @@ def analyze(bundle, statement_raw):
         req(decimal(bundle["opening_base"])==0 and decimal(bundle["closing_base"])==0,"ISOLATED_CLOSED_ACCOUNT_REQUIRED")
         cycles=bundle["cycles"];req(type(cycles) is list and 1<=len(cycles)<=MAX_CYCLES,"MISSING_OR_EXCESS_CYCLES")
         cash=opening;prev=start; ids=set();orders=set();fills=set();refs=set(); rows=[]
+        charged_receipts = set()
         total_trade_pnl=total_exec_cost=total_commission=total_other=ZERO
         for c in cycles:
             obj(c,("cycle_id_sha256","buy","sell","ancillary"),"INVALID_CYCLE")
@@ -174,7 +180,7 @@ def analyze(bundle, statement_raw):
             prev=sell["last_fill"]
             req(buy["economic_base"]==sell["economic_base"],"BASE_INVENTORY_NOT_CLOSED_OR_DUST")
             req(cash>=buy["cash"],"INSUFFICIENT_RECONCILED_CASH")
-            other,unknown=ancillary(c["ancillary"])
+            other,unknown=ancillary(c["ancillary"], charged_receipts)
             pnl=sell["cash"]-buy["cash"]; costs=buy["signed_cost_vs_reference_mid"]+sell["signed_cost_vs_reference_mid"]
             reference_pnl=buy["economic_base"]*(sell["mid"]-buy["mid"])
             req(pnl==reference_pnl-costs,"CYCLE_PNL_IDENTITY_FAILED")
@@ -187,6 +193,8 @@ def analyze(bundle, statement_raw):
                 "quote_trade_pnl":fmt(pnl),"reference_mid_pnl":fmt(reference_pnl),
                 "reference_spread_cost":fmt(buy["reference_spread_cost"]+sell["reference_spread_cost"]),
                 "signed_price_and_delay_deviation":fmt(buy["signed_deviation_vs_reference_touch"]+sell["signed_deviation_vs_reference_touch"]),
+                "commission_paid_in_base":fmt(buy["base_fee"] + sell["base_fee"]),
+                "commission_paid_in_quote":fmt(buy["quote_fee"] + sell["quote_fee"]),
                 "commission_quote_equivalent_at_reference_mid":fmt(buy["fee_valued_at_reference_mid"]+sell["fee_valued_at_reference_mid"]),
                 "signed_execution_cost_vs_reference_mid":fmt(costs),"known_ancillary_quote":fmt(other),
                 "unknown_ancillary_components":unknown,"net_after_declared_known_ancillary":fmt(pnl-other)})
