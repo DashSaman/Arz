@@ -4,6 +4,55 @@
 
 Base `ed7086ae3cf4318ed1e71c4807b368806d09da31` follows merged PR #111. Code `4e3de5ace5406ddaac891438713295cd40cf877a`. The October status, test and security snapshots predate the December evidence. The October control JSON verifies internal consistency. GitHub showed #100 and #15/#17/#18 still open in draft. Scheduled run [52627112975](https://github.com/DashSaman/Arz/actions/runs/52627112975) succeeded with capture and append skipped.
 
+## 30 December follow-up • gap map and receipt reconciliation
+
+**253 unresolved observation slots.** The 276 Base captures target 182 distinct four-hour opens. The remaining 94 requests revisit previous slots. Between 27 October 00:00 and 29 December 00:00 UTC exclusive, the grid has 378 slots. The 125 paired opens include 43 within an hour. Of the 253 gaps, 196 have no retained capture and 57 have a request without a complete pair. Of those 57, 51 show only ambiguous absences, five only HTTP 500 and one a single asset with a timeout on the other side. The HTTP classification is per slot. The 16 individual HTTP 500 messages include retries and both assets.
+
+The initial 371-slot comparison counted 246 gaps. The pinned historical report covers the next slot too, so **247** gaps now fall inside its window. Its historical series stops at 28 December 00:00 UTC exclusive. The six remaining slots span that UTC day, five without a retained file and the last with empty bodies. The coverage command emits 161 half-open ranges split whenever the reason or reporting window changes. It never writes candles, changes the five-bar run or credits a prospective day. Prices can differ by over 5% on some extrema across providers. Even exact historical recovery would leave original arrival times missing.
+
+**Scope of the search.** Both local clones, all 1,168 commits reachable from local refs in the research checkout, 2,664 unique blobs, 42 ZIP members and 20 gzip streams were examined. The file inventory found 276 distinct forward filenames. Of eleven exact pins (two CSVs, one replay manifest, four page payloads and four metadata files), only the manifest matched. The pinned audit and comparison were checked separately. Neither the old archive CSV nor the native OHLC series was present. A scoped check of project data areas and local export locations yielded no matching data. A broader Windows directory walk was stopped before completion. The previous stored CI replay covered 1,100 source/audit occurrences across two artifacts. The five scheduled jobs inspected at the base SHA skipped capture. No assumption of continuous monitoring or exhaustive remote artifact coverage.
+
+**Toobit spot.** The local documentation review records zero account and market exports. The settlement evidence is synthetic. The fill statement and per-attempt receipts needed to verify actual fees, declines, partial cancellations, delay, transfers and withdrawals were absent. The local calculation now refuses a positive ancillary receipt charged twice, including in separate cycles. Whole-receipt hashes cannot identify separate charge lines. Previously a duplicate 0.02 and an adjusted closing balance could reconcile. Two regression tests reproduced the error. A distinct second receipt reconciles. Mixed fees now report original base and quote amounts separately. The split-fill fixture pays 0.001 BTC plus 0.13 USDT, with the same 0.39 USDT execution shortfall including fees. Missing costs and actual all-in PnL stay unknown.
+
+All five archived synthetic ETHUSDT book scenarios reproduced exactly. Starting with 20 USDT, the modeled quote-fee cash deltas are −0.07 at the archived taker assumption and −0.11 at twice that fee. Under the buy-base-fee assumption, the −2.05 cash delta leaves 0.000991 ETH unsold. Counting that cash difference as an execution loss would discard inventory. These scenarios cannot establish actual Toobit costs, growth or paper performance.
+
+Use the commands below from an LF checkout. Raw files, if available locally, must match the pinned cross-check inputs before any historical reassembly. Preserve the existing registration and protocol. Require separate technical review and a distinct ID before any new experiment. Ubuntu offline verification returned 0 for controls, replay, the 123 targeted tests and the full suite (2,252 passed, 0 failed, 4 skipped, same optional pinned-engine dependencies). Settlement classification stays NO-GO, capital 0, live disabled.
+
+### 2026-12-30 · e6ae7eed65e54b83f2a6435fe49db393922380a9
+
+[Coverage](../../scripts/strat01_retained_archive_coverage.py) · [Pinned comparison](../../reports/strat01/2026-12-28-native-dex-recovery/native_provider_crosscheck.json) · [Spot diagnostic](../../scripts/strat01_spot_settlement_cost_intake.py)
+
+| SHA-256 | Input |
+| --- | --- |
+| `4b94cdd3dad8aa562d470def667d9c85240a6ff1962187b21a5ceaada6d418a2` | forward manifest |
+| `cc4b4c9c37f166e4fc03820f8083aad53bd833144845d580179c67e3938c1060` | native provider comparison |
+| `b68d87a301962a58574bfe771fd21099419d33a45879d3fc22d1b1444c2d7058` | native 4h audit |
+| `72e5d09e405d396f5da1b87fdb61c99362efe09f5df8713c0a5794fcf3480dc9` | native replay manifest |
+| `ec45f27bd76f4d9f0ed24f420bcbbf1f5810e46ee16173d23be3876e8bbbf88e` | ETHUSDT synthetic book |
+| `825ab1991883e21910eff5f2dbfa94cc37c914ee59fb5cdb8e143d7fc463af39` | gaps.json (LF) |
+
+```bash
+python3 scripts/strat01_retained_archive_coverage.py --gap-inventory > gaps.json
+python3 -m unittest tests.test_strat01_retained_archive_coverage tests.test_strat01_spot_settlement_cost_intake tests.test_toobit_spot_evidence -q
+```
+
+```python
+from pathlib import Path
+import json
+import sys
+sys.path.insert(0,'src')
+from arz import toobit_spot_evidence as v
+d=Path('reports/toobit-spot/2026-12-28')
+r=v.assess(v.strict_json((d/'synthetic-book-evidence.json').read_text(encoding='utf8')))
+a=json.loads((d/'synthetic-book-result.json').read_bytes())
+assert a == r and r['actual_total_cost_quote'] is None and r['actual_net_pnl_quote'] is None
+
+for scenario in r['scenarios']:
+    print(scenario['name'], scenario['hypothetical_quote_cash_delta_after_modeled_commissions_not_all_costs']['fraction'],
+          scenario['remaining_base_dust_unvalued']['fraction'])
+```
+
+
 ## Why S0 stops
 
 The Base collector selects the previous closed UTC 4h slot in seconds and requests through close minus one second. On Base, WETH/USDC and cbBTC/USDC use provisional lookup IDs 4564367 and 4705508. Identity requires chain, fee, pool and token direction. A pair ID alone is insufficient. The last request covered 2026-12-28 20:00 to midnight UTC. The collector recorded empty digests 11017 and 11018 seconds after close. Neither trading inactivity nor an outage is established.

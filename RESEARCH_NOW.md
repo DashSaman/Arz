@@ -17,6 +17,10 @@ Main `ed7086ae3cf4318ed1e71c4807b368806d09da31` after #111. Code `4e3de5ace5406d
 
 در ۲۷۶ فایل، ۱۲۵ بازهٔ کامل و تنها ۵ کندل پیوسته از ۱۹۴ مورد لازم ثبت شد. آخرین دو پاسخ خالی بودند. یک رخداد تشخیصی، صفر روز معتبر و سود نامعلوم است. حساب روز مفقود را رد می‌کند. هیچ‌یک از ۹ آزمون مالی قبول نشد. مطالعهٔ ۴۷۱ رخداد رد می‌ماند. گام بعدی بررسی دادهٔ مجاز پیوسته و هزینهٔ تلاش‌های همان بازار است. دفتر و پروتکل حفظ شوند. تغییر آزمایش به بازبینی فنی و شناسهٔ مستقل نیاز دارد.
 
+Offline follow-up `e6ae7eed65e54b83f2a6435fe49db393922380a9` · 253 of 378 four-hour slots lack an original pair. The historical comparison spans 247 gaps and ends before the last six. No raw CSV, trading statement or additional paper time recovered. Use `python scripts/strat01_retained_archive_coverage.py --gap-inventory` for the precise UTC ranges. The diagnostic rejects repeated positive cost receipts. Actual venue costs remain unknown.
+
+پیگیری آفلاین نشان داد از ۳۷۸ بازه، ۲۵۳ مورد جفت کامل اولیه ندارند. گزارش تاریخی ۲۴۷ شکاف را پوشش می‌دهد و شش مورد بیرون آن‌اند. فایل خام، صورت‌حساب واقعی و روز کاغذی تازه پیدا نشد. فرمان بالا فهرست دقیق بازه‌ها را می‌دهد. محاسبهٔ تسویه هزینهٔ مثبت با رسید تکراری را رد می‌کند. هزینهٔ واقعی بازار نامعلوم است.
+
 ## 29 December 2026 Tehran | Verified registration publication, actual archive replay, settlement intake, 471-trade signal falsification; NO-GO
 
 Exact starting main `568ec15c61d77c38a5850591876e6036bd9a869e` (PR110), tree `978ee2e2044b6359590faec9c4f92adb593d1267`. GitHub PR107 created Dec28 01:27:34 UTC, merged 01:28:41 UTC; register first eligible close04:00 UTC, publication margin 9,079s. Pre-base registration absent; exact registration blob on eight PR107–110 commits, 40 protected blob readback checks, actual CI checkout 01:28:52.5030034 UTC. New 18-test offline verifier independently retained publication chronology only, not market clock/source/first-seen authentication or paper credit.
