@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'">
+<title>Arz · Spot rotation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1018;color:#f1f6fb;font:14px/1.75 Tahoma,Segoe UI,sans-serif}
+main{margin:auto;width:min(1190px,94%);padding:22px 0}header,nav,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.line{justify-content:space-between}h1,h2,p{margin:0}h1{font:650 24px Segoe UI,sans-serif;letter-spacing:-.5px}
+h2{font-size:15px}bdi,.num,svg{direction:ltr;font-family:Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
+small,p,th{color:#afc0d1;font-size:12px;font-weight:400}strong,.teal{color:#5ce2c4}.gold{color:#ffca87}.neg{color:#ff9fa7}
+button,select{border:1px solid #38506a;background:#162434;color:#f1f6fb;padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;max-width:100%}
+button:hover,select:focus,button:focus-visible{outline:2px solid #71d9c9}nav{margin:18px 0}
+nav label{display:flex;gap:8px;align-items:center;max-width:100%}.grid{display:grid;gap:12px;margin-bottom:12px}
+.stats{grid-template-columns:repeat(4,1fr)}.wide{grid-template-columns:1.8fr 1fr}
+article,section{min-width:0;background:#111c29;padding:17px;border-radius:13px;border:1px solid #263547}
+article>bdi{display:block;font-size:25px;font-weight:600}article small{display:block}
+svg{display:block;width:100%;margin:10px 0 4px;font-size:12px}.scroll{overflow:auto}
+table{white-space:nowrap;border-collapse:collapse;width:100%}td,th{text-align:start;border-bottom:1px solid #293748;padding:8px}
+tr.focus{background:#1e3941}.row{display:grid;grid-template-columns:64px 1fr 30px;gap:10px;align-items:center;margin:10px 0}
+.track{height:8px;background:#23364c;border-radius:4px}.bar{height:100%;border-radius:4px;background:#5ce2c4}
+.note{border-inline-start:3px solid #edbf85;background:#27251f;color:#ffe2b5;padding:10px 14px;margin-bottom:12px}
+section+section,footer{margin-top:12px}.wide section{margin:0}footer{padding:12px 2px}
+@media(max-width:800px){.wide{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+article,section{padding:11px}article>bdi{font-size:20px}h1{font-size:20px}body{font-size:13px}select{padding:5px}nav{gap:8px}}
+</style></head><body><main id="app"></main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const d=JSON.parse($('data').textContent);
+let fa=true,period='continuous',model='fast',scenario=0;
+const t=(e,f)=>fa?f:e;
+const n=(v,k=3)=>v==null?'—':Number(v).toFixed(k);
+const percent=(v,k=2)=>n(v*100,k)+'%';
+const date=ts=>new Date(ts).toISOString().slice(0,10);
+const iso=ts=>new Date(ts*1000).toISOString().slice(0,16).replace('T',' ');
+const badge=(title,value,desc,cls='')=>`<article><small>${title}</small><bdi class="${cls}">${value}</bdi><small>${desc}</small></article>`;
+const select=(id,names,choice)=>`<select id="${id}">${Object.entries(names).map(([k,v])=>`<option value="${k}" ${choice==k?'selected':''}>${v}</option>`).join('')}</select>`;
+function chart(a,b){
+  const values=[100,...a.daily_equity],other=b?[100,...b.daily_equity]:[];
+  const lo=Math.floor(Math.min(99,...values,...other)),hi=Math.ceil(Math.max(101,...values,...other));
+  const y=v=>192-168*(v-lo)/(hi-lo);
+  const line=(v,color)=>`<polyline fill="none" stroke="${color}" stroke-width="1.9" points="${v.map((x,i)=>`${10+582*i/a.days},${y(x)}`).join(' ')}"/>`;
+  return `<svg role="img" aria-label="Daily account equity in USDT" viewBox="0 0 660 228">
+    ${[lo,100,hi].map(x=>`<path d="M10 ${y(x)} H592" stroke="#43566b" stroke-dasharray="4 4"/><text x="603" y="${y(x)+4}" fill="#cad5e4">${n(x,2)}</text>`).join('')}
+    ${line(other,'#f7bf7f')}${line(values,'#5ce2c4')}
+    <text x="10" y="218" fill="#b6c8da">${a.start.slice(0,10)}</text>
+    <text x="592" text-anchor="end" y="218" fill="#b6c8da">${date(Date.parse(a.end_exclusive)-86400000)}</text>
+    </svg>`;
+}
+function table(head,rows){
+  return `<div class="scroll"><table><thead><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+function exitTable(a){
+  if(!a.exits)return '';
+  const hours=(x,q)=>Number(q.remaining)>0?'—':(q.sales.at(-1).ts-x.entry)/3600;
+  const net=(x,q)=>Number(q.remaining)>0?'—':n(Number(q.proceeds)-Number(x.debit),5);
+  return `<section><h2>${t('Isolated sales · original entries held fixed','فروش مرحله‌ای با خریدهای ثابت')}</h2>
+    <p>${t('Each purchase is replayed separately. An open sale has no realized round-trip result. These are not returns for a new strategy.','هر خرید جداگانه بازپخش می‌شود. برای خروج ناقص سود بسته گزارش نمی‌شود. این جدول بازده راهبرد تازه‌ای را نشان نمی‌دهد.')}</p>
+    ${table([t('Buy · UTC','خرید · UTC'),t('Asset','ارز'),t('Whole · h','یک‌جا · ساعت'),t('Split · h','مرحله‌ای · ساعت'),t('Whole net','خالص یک‌جا'),t('Split net','خالص مرحله‌ای'),t('Units left','ماندهٔ واحد مرحله‌ای')],
+    a.exits.map(x=>`<tr>${[iso(x.entry),x.symbol,hours(x,x.original),hours(x,x.split),net(x,x.original),net(x,x.split),n(x.split.remaining,6)].map(v=>`<td><bdi>${v}</bdi></td>`).join('')}</tr>`).join(''))}</section>`;
+}
+function render(){
+  const focus=document.activeElement?.id;
+  document.documentElement.dir=fa?'rtl':'ltr';
+  document.documentElement.lang=fa?'fa':'en';
+  const models={fast:t('Largest expansion','بیشترین افزایش نوسان'),slow:t('Smallest expansion','کمترین افزایش نوسان')};
+  const periods={continuous:t('Continuous · 1279 days','پیوسته · ۱۲۷۹ روز'),earlier:t('Earlier · 214 days','قدیمی‌تر · ۲۱۴ روز'),known:t('Reused · 1065 days','قبلی · ۱۰۶۵ روز')};
+  const group=d.paths[model+'/'+period];
+  if(!group[scenario])scenario=0;
+  const cases=[t('USDT fee · 1×','کارمزد تتر · عادی'),t('USDT fee · 2×','کارمزد تتر · دوبرابر'),t('Token fee · 1×','کارمزد ارز خرید · عادی'),t('Token fee · 2×','کارمزد ارز خرید · دوبرابر'),t('Delay 2h','تأخیر ۲ ساعت'),t('Thin · 1h','نقدشوندگی کم · ۱ ساعت'),t('Thin · 2h','نقدشوندگی کم · ۲ ساعت')].slice(0,group.length);
+  const a=group[scenario],alt=model==='fast'?'slow':'fast',b=d.paths[alt+'/'+period][scenario];
+  const max=Math.max(1,...Object.values(a.buys)),best=Math.max(...Object.values(a.hold_end));
+  $('app').innerHTML=`<header dir="ltr"><h1><strong>Arz</strong> / Spot rotation</h1><bdi class="gold">BINANCE · OFFLINE · NO-GO</bdi><button id="lang">${fa?'English':'فارسی'}</button></header>
+  <nav>${[[t('Window','دوره'),'period',periods,period],[t('Selection','انتخاب'),'model',models,model],[t('Execution','اجرا'),'scenario',cases,scenario]].map(([title,id,names,x])=>`<label>${title}${select(id,names,x)}</label>`).join('')}</nav>
+  <div class="note">${t('No path passed. One 1,602-hour position supplied 77% of the continuous thin-case gain at 1h delay.','هیچ مسیر حسابی تأیید نشد. در دورهٔ پیوسته با نقدشوندگی کم و تأخیر یک ساعت، ۷۷٪ سود از یک معاملهٔ ۱٬۶۰۲ ساعته بود.')}
+  <button id="thin">${t('Inspect delayed sales','بررسی تأخیر فروش')}</button></div>
+  <div class="grid stats">${badge(t('End · USDT','مانده · تتر'),n(a.end,5),t('Initial equity 100','موجودی آغازین ۱۰۰'),a.end<100?'neg':'teal')}
+    ${badge(t('Account return','بازده حساب'),percent(a.end/100-1,4),t('Daily','روزانه')+' <bdi>'+percent(a.daily_geometric,5)+'</bdi>',a.end<100?'neg':'teal')}
+    ${badge(t('Closed trades','معاملات بسته'),a.closed,t('Signals','سیگنال')+' '+a.signals)}
+    ${badge(t('Best capped hold','بهترین نگهداری محدود'),n(best,4),Object.keys(a.hold_end).find(s=>a.hold_end[s]===best)+' · USDT')}</div>
+  <div class="grid wide"><section><div class="line"><h2>${t('Whole-account equity','ارزش کل حساب')}</h2>
+  <small><span class="teal">● ${models[model]}</span> ${b?`<span class="gold">● ${models[alt]}</span>`:''}</small></div>
+  ${chart(a,b)}<p>${t('Permanent lock','توقف دائمی')} <bdi>${a.halt_utc??'—'}</bdi> · ${t('Ending position','موقعیت پایان دوره')} <bdi>${a.held??'—'}</bdi> · ${t('Rejected sells','فروش ردشده')} ${a.blocked_sales}</p></section>
+  <section><h2>${t('Filled purchases by asset','تعداد خرید اجراشده به تفکیک ارز')}</h2>
+  ${d.symbols.map(s=>`<div class="row" dir="ltr"><bdi>${s.slice(0,-4)}</bdi><div class="track"><div class="bar" style="width:${(a.buys[s]||0)/max*100}%"></div></div><bdi>${a.buys[s]||0}</bdi></div>`).join('')}
+  <p>${t('Commission','کارمزد')} <bdi>${n(a.fees,4)}</bdi> · ${t('Price cost','هزینهٔ قیمت')} <bdi>${n(a.adverse,4)}</bdi> USDT</p>
+  <p>${t('Excluded residuals at gross mark','ارزش ناخالص مانده‌های مستثنا')} <bdi>${n(a.residual_gross_mark,4)}</bdi> USDT</p></section></div>
+  <section><h2>${t('Execution sensitivity','حساسیت به شرایط اجرا')}</h2>
+  ${table([t('Case','حالت'),t('End','مانده'),t('Closed','بسته'),'PF','Sharpe',t('Drawdown','افت بیشینه'),'LB 7d','LB 30d'],group.map((x,i)=>`<tr class="${i===scenario?'focus':''}"><td><button data-case="${i}">${cases[i]}</button></td>${[n(x.end,4),x.closed,n(x.profit_factor),n(x.sharpe),percent(x.drawdown),percent(x.corrected_lower['7'],5),percent(x.corrected_lower['30'],5)].map(k=>`<td><bdi>${k}</bdi></td>`).join('')}</tr>`).join(''))}</section>
+  ${exitTable(a)}
+  <footer><p>${t('Historical prices and assumed costs. A 20 USDT cap applies to each passive comparison. Thin simulations cap orders at one millionth of prior hourly turnover. Passive is a price reference without that constraint. LB denotes an adjusted lower bound on daily growth.','قیمت تاریخی و هزینهٔ فرضی. سقف خرید هر مقایسهٔ نگهداری ۲۰ تتر است. در نقدشوندگی کم، سقف سفارش یک میلیونیم گردش ساعت قبل است. نگهداری مرجع قیمت بدون این قید است. LB کران پایین اصلاح‌شدهٔ رشد روزانه است.')}</p></footer>`;
+  $(focus)?.focus({preventScroll:true});
+}
+$('app').addEventListener('change',e=>{
+  if(e.target.id==='period')period=e.target.value;
+  if(e.target.id==='model')model=e.target.value;
+  if(e.target.id==='scenario')scenario=Number(e.target.value);
+  render();
+});
+$('app').addEventListener('click',e=>{
+  if(e.target.id==='lang')fa=!fa;
+  else if(e.target.id==='thin'){period='continuous';model='fast';scenario=5}
+  else if(e.target.dataset.case!==undefined)scenario=Number(e.target.dataset.case);
+  else return;
+  render();
+});
+render();
+</script></body></html>
