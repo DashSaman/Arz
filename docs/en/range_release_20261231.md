@@ -94,6 +94,10 @@ python3 "$p/review.py"
 
 Exit 0 for control (38 evidence records), 58 focused tests, both replays, comparisons and private checks. The original missing-module test failed before implementation. The full offline suite ran 2,368 tests with 2,364 passed, zero failures and four skipped. Three skips passed separately on Windows. The remaining historical test requires its locked dependencies. The private `Arz-range-review-fa.html` passed 24 headless browser cases across four widths, including the first-week view and fill ledger. `Arz-range-fills.csv` and `Arz-range-daily.csv` retain all paths.
 
+### Windows replay
+
+From the checkout with the retained private files run `python ../Arz-Spot-Range-20261231/replay.py`. It creates a fresh temporary directory. On Python 3.12.10 for Windows this exited 0. Development matched Linux byte for byte. The final Windows SHA-256 was `8663fbb39a7a2a0672d51215d8439e082fcac0fef45ea0666ba6fbb058d04c1c`. Exactly four corrected daily lower bounds differed by one adjacent floating-point value from Linux 3.12.3 (continuous 7-day at both costs, reserved 7-day at 1× and 30-day at 2×). All other fields matched, including fills, balances and decisions. The local check requires a known digest and rejects additional differences. No evidence was overwritten.
+
 ## Next evidence
 
 Retire V1. Preserve the lock, journal and spent samples. Require a distinct hypothesis, technical review and new ID before any separately authorized experiment. Reserve previously unused same-venue data and independently verify executable quotes, settlement, fees and balances. At both cost levels on both required paths demand positive growth, outperformance of cash and every hold, at least 100 closes, PF ≥1.5, drawdown ≤10%, no lock or unresolved position and positive corrected bounds for both blocks. At least 90 qualified prospective days remain necessary. No new paper or live experiment is active. A Binance result cannot be attributed to Toobit or Base.
