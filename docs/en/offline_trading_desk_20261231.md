@@ -69,3 +69,46 @@ git diff --check
 ```sh
 node tests/desk_smoke.cjs "$out/desk.html" "$out"
 ```
+
+## Four-hour claim, settlement and journal review · 31 December 2026
+
+[Plan 4f8ea0f](https://github.com/DashSaman/Arz/commit/4f8ea0ff366e130e850105af275faae5fb48f8de) · [desk 7e31ecc](https://github.com/DashSaman/Arz/commit/7e31eccd1e1f1a41cb9666bf143c104c2b471ea4) · [settlement f156b08](https://github.com/DashSaman/Arz/commit/f156b084c2b4ec19d0f966f3a119fa388512da41). The earlier HTML hash above belongs to 6f00f56. Configuration, archive and confirmation output are unchanged. Select **Live disabled** or **NO-GO** to inspect coverage and calculate the return a hypothetical target requires. Inputs change no trading settings.
+
+The [public reel](https://www.instagram.com/raywebsys/reel/DhlIOyeKE7n/) supplies a performance claim without an independently verifiable trade ledger or a matching public source repository. [Qodora](https://github.com/shiboshreeroydev/qodora-astra-trading-desk) describes a reconstruction. The [EvalCases example](https://www.evalcases.com/cases/astra-trading-desk-dashboard) has different charts. Neither establishes the origin. No external trading code was imported. [Freqtrade's lookahead analysis](https://www.freqtrade.io/en/stable/lookahead-analysis/) motivated truncating the replay at a completed sale. Prior decisions, trades and every equity mark matched under both costs. This checks one prefix, without validating the unavailable original signals. [Hummingbot](https://hummingbot.org/client/global-configs/paper-trade/) illustrates separate simulated balances. [NautilusTrader](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-prices-and-matching/) documents execution timing and depth. Here the desk rejects any promoted shadow record, and book snapshots older than the observed rules are rejected.
+
+* $10 to $1,000 requires 100×. $10 to $18,642 requires 1,864.2×. For 360 sequential round trips in four hours this means 40 seconds per trip and 1.2874% or 2.1139% compounded net on the entire account per trip. Formula `(end/start) ** (1/n) - 1`. The pinned $10 reserve rules out a $10 starting account. Entry is blocked after four daily fills. Risk-reducing exits have separate checks.
+* 277 capture files address 183 distinct UTC slots. Of 385 slots, 202 lack a saved request, 58 lack a complete pair despite a request, 82 are complete outside one hour and 43 are complete within it. Empty responses do not establish inactivity or an outage. The original gaps stay open. The two-event source journal contains no complete pair or fills and 11 unobserved slots through its last event. Zero qualified days or trades. Actual P&L remains unknown.
+* Over 125 complete pairs, the largest WETH/USDC high/low was 1.150956× on 5 December at 12:00 UTC. Assuming perfect execution in the favorable order gives +15.0956% on full capital at zero cost. For $20 of $100 the Portfolio ledger gives +2.93164% / +2.84430% at modeled 1× / 2×, checked independently with Decimal. This deliberately optimistic one-trip bound says nothing about unobserved intervals, other markets or repeated trades. No evidence that this sequence was executable. A changed archive is labeled descriptive.
+* Offline intake now checks every settlement in time order, constant idle cash, and a distinct receipt for each held midnight mark (`inventory_mark` with `observed_utc`, `price_quote_per_base` and `source_sha256`). Both costs must reconcile cash plus units times that price. A midnight sale belongs to the new day. Historical review must follow receipt of the final OOS mark. Self-attestation still earns no credit. Preserve existing journals. Require independent source, clocks, registration, execution and review evidence, an audited authentication adapter and a new experiment ID before any new run.
+* Selected settlement checks and tests came from open [#112](https://github.com/DashSaman/Arz/pull/112) at `7661e2e`. Intraday drawdown tests from open [#113](https://github.com/DashSaman/Arz/pull/113) at `c733e02` were adapted to the stricter midnight rule. Reconcile overlapping changes before integrating branches. A positive charge receipt cannot be reused. A later partial fill cannot finance an earlier fee. Unfilled or incomplete sales cannot close cycles. Keep rejected/cancelled attempts and their charges in the separate attempt evidence. The closed-cycle schema cannot prove that population complete.
+* Nine synthetic spot cases cover 10/20 bps with base or quote fees on either leg, plus a separate zero-fee sensitivity. Sell sizing reserves rounded base fees before walking bids. Remaining dust stays unvalued. Displayed depth and spread enter once. Doubling a fee alone is not full stress. No DEX gas is transferred to Spot. Actual Toobit eligibility, fee currency, total cost and net result are unknown. Require authorized same-venue rules, clocks, reference books, attempt records, fills, fees and reconciled statements kept outside Git.
+
+Verification at f156b08 in an isolated Linux export returned exit 0 for control (38 entries), 21 control tests, 136 focused tests, the full suite (2,277 passed, 0 failed, 4 skipped), synthetic example, repository verifier and all three exports. The new paper and book regressions previously produced nine failures and one error in 72 tests. The additional settlement tests reproduced duplicate charges, missing commission breakdowns and impossible intermediate balances. Three skipped matrix tests passed separately on Windows. The remaining period test requires locked dependencies. All ten pinned Git files for PR 17 at db79545 matched, but the complete dependency set was unavailable offline. Browser tests passed on both languages and six viewport sizes with zero network requests. No experiment was started.
+
+| SHA-256 | File / فایل |
+|---|---|
+| `0aa32aab542e5044db7c92544901323f44d464e5f532e20993bdd026ab783186` | [ARZ-BASE-FOUR-HOUR-ENVELOPE-20261231-V1](../../research/strat01/2026-12-31-four-hour-feasibility.json) |
+| `ec45f27bd76f4d9f0ed24f420bcbbf1f5810e46ee16173d23be3876e8bbbf88e` | reports/toobit-spot/2026-12-28/synthetic-book-evidence.json |
+| `deeddd174a83554712c042c57deeff7f45654ad015f95b58be0b04a62681bbb7` | scenarios.json |
+| `078056891bb52384ab0654cfc75b7f8fbfe17da426e173ed53d14246c9a3d170` | desk-v2.html · fa |
+
+```sh
+set -e
+export PYTHONPATH=src:.
+out=$(mktemp -d)
+echo "$out"
+python3 scripts/verify_research_control.py
+python3 -m unittest tests.test_strat01_candidate_evidence_intake tests.test_toobit_spot_evidence tests.test_trend_confirmation tests.test_plot_reports_desk tests.test_strat01_paper_runtime tests.test_strat01_multi_paper tests.test_strat01_spot_settlement_cost_intake -q
+python3 scripts/plot_reports.py --desk "$out/desk-v2.html" --lang fa
+python3 scripts/strat01_toobit_spot_cost.py --evidence reports/toobit-spot/2026-12-28/synthetic-book-evidence.json --output "$out/scenarios.json"
+python3 scripts/strat01_trend_confirmation.py --out "$out/confirmation.json"
+sha256sum "$out"/*
+PYTHONPATH=src python3 -m unittest discover -s tests -v
+python3 scripts/compound_audit.py --csv data/SYNTHETIC_example_daily_returns.csv --initial 100
+python3 scripts/verify_repository.py --output-dir "$out/receipt"
+git diff --check
+```
+
+```sh
+node tests/desk_smoke.cjs "$out/desk-v2.html" "$out"
+```

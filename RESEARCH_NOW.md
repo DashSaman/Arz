@@ -9,6 +9,12 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 31 December 2026 Tehran | Four-hour range, paper reconciliation and Spot fee reserves
+
+[English](docs/en/offline_trading_desk_20261231.md) · [فارسی](docs/fa/offline_trading_desk_20261231.md). Main `39ff216`, freeze `4f8ea0f`, desk `7e31ecc`, settlement `f156b08`. POSIX export to a fresh private path with `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/plot_reports.py --desk "$out/desk-v2.html" --lang fa && echo "$out/desk-v2.html"`. Select **Live disabled** to review coverage and target arithmetic.
+
+385 Base slots comprise 202 without saved requests, 58 without complete pairs despite requests, 82 late pairs and 43 timely pairs. Longest run 5/194. The optimistic single-trip range gives +2.93164% / +2.84430% on $20 of $100 at modeled 1× / 2×. Execution at extrema is unproved. No new candidate, real fee evidence, fills or qualifying days. Live DISABLED, $0, NO-GO. Require new independent same-venue observations and authenticated settlement evidence before a fresh reviewed experiment. Keep old journals sealed. Review selected overlaps with open PRs 112 and 113 before integration. No activation.
+
 ## 31 December 2026 Tehran | Offline trading desk and rejected trend confirmation
 
 [English](docs/en/offline_trading_desk_20261231.md) · [فارسی](docs/fa/offline_trading_desk_20261231.md). Reviewed main `39ff216`, frozen rule `dc8286f`, code `6f00f56`. Run `PYTHONPATH=src:. python3 scripts/plot_reports.py --desk ../desk.html --lang fa` on POSIX with a fresh private output path. Never publish the embedded archive.
