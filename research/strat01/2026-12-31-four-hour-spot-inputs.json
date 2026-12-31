@@ -1,0 +1,44 @@
+{
+  "BTCUSDT-1m-2026-11.zip.CHECKSUM": {
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11.zip.CHECKSUM",
+    "start_utc": "2026-12-31T00:36:11.871653+00:00",
+    "received_utc": "2026-12-31T00:36:12.903593+00:00",
+    "sha256": "70c15e39b523fd253c3f327be1763c3badbb2b0449679fff69719e0da48aa755",
+    "size": 88
+  },
+  "BTCUSDT-1m-2026-11.zip": {
+    "url": "https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/1m/BTCUSDT-1m-2026-11.zip",
+    "start_utc": "2026-12-31T00:36:08.246895+00:00",
+    "received_utc": "2026-12-31T00:36:11.616920+00:00",
+    "sha256": "3df0dc85c91e2bbfa94ffeeb2ad8892361cd53321858765585f4dac472cf20ab",
+    "size": 2108275
+  },
+  "BTCUSDT-recent.json": {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1m&limit=1000",
+    "start_utc": "2026-12-31T00:36:00.319473+00:00",
+    "received_utc": "2026-12-31T00:36:02.426857+00:00",
+    "sha256": "5f3aee3850ada32c0978636e01f2e9a2c806ecf3e761e65f3ce794c06f56373b",
+    "size": 169636
+  },
+  "ETHUSDT-1m-2026-11.zip.CHECKSUM": {
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-11.zip.CHECKSUM",
+    "start_utc": "2026-12-31T00:36:16.055769+00:00",
+    "received_utc": "2026-12-31T00:36:16.761930+00:00",
+    "sha256": "ad0d49b36577934ccc5ea491684047d5e6dc9ee2ed8abcd4f1b5c448841235c4",
+    "size": 88
+  },
+  "ETHUSDT-1m-2026-11.zip": {
+    "url": "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1m/ETHUSDT-1m-2026-11.zip",
+    "start_utc": "2026-12-31T00:36:13.156148+00:00",
+    "received_utc": "2026-12-31T00:36:15.801701+00:00",
+    "sha256": "3289e7714d09646ee1e7febc5c2c68fe72e16aa1d2cd9a1e17771978ac31d427",
+    "size": 1988239
+  },
+  "ETHUSDT-recent.json": {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1m&limit=1000",
+    "start_utc": "2026-12-31T00:36:02.679680+00:00",
+    "received_utc": "2026-12-31T00:36:04.946862+00:00",
+    "sha256": "6a495906b3a0a9a81ab870bef9cc7bf447d591e2fac9d21f564868bf78c65116",
+    "size": 166847
+  }
+}

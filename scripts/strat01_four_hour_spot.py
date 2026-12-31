@@ -1,0 +1,241 @@
+"""Private, read-only replay of one pinned Binance Spot minute sample. No order or network path."""
+from __future__ import annotations
+
+import argparse
+import csv
+from datetime import datetime
+import hashlib
+import io
+import json
+import math
+from pathlib import Path
+import re
+import statistics
+from typing import NamedTuple
+import zipfile
+
+from scripts.strat01_coinbase_hourly_aggregate import iso, serialize
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAN = ROOT / "research/strat01/2026-12-31-four-hour-spot.json"
+PLAN_SHA = "b7f1789208015bed5488093e3355dfdcec38821f2665531ed81a5ffe3126efc3"
+INPUTS = PLAN.with_name(PLAN.stem + "-inputs.json")
+INPUTS_SHA = "11fecf2b7467a00398366dba931cfdf4419504e590ae156076900415523804a6"
+START, TARGET, MINUTES, MAX_CYCLES = 10, 18000, 240, 360
+STEP = 60
+SCALE = 10**8
+NUM = re.compile(r"(?:0|[1-9][0-9]{0,11})(?:\.[0-9]{1,8})?")
+
+
+class Bar(NamedTuple):
+    t: int
+    open: int
+    high: int
+    low: int
+    close: int
+
+
+def pinned(path, expected):
+    if path.is_symlink() or not path.is_file() or path.stat().st_size > 8_000_000:
+        raise ValueError(f"Invalid source {path.name}")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != expected:
+        raise ValueError(f"Source digest mismatch {path.name}")
+    return raw
+
+
+def ticks(value):
+    if type(value) is not str or NUM.fullmatch(value) is None:
+        raise ValueError("Invalid spot decimal")
+    whole, _, part = value.partition(".")
+    return int(whole)*SCALE + int(part.ljust(8, "0"))
+
+
+def integer(value):
+    if type(value) is int or (type(value) is str and re.fullmatch(r"[0-9]{1,18}", value)):
+        return int(value)
+    raise ValueError("Invalid time or count")
+
+
+def normalize(rows, scale, as_of):
+    """Use exchange close inclusive in source units. Drop only the still-open tail."""
+    result = []
+    for i, row in enumerate(rows):
+        if type(row) is not list or len(row) != 12 or scale not in (1000, 1000000):
+            raise ValueError("Invalid kline layout")
+        opened, closed = integer(row[0]), integer(row[6])
+        t = opened // scale
+        if (opened < 0 or opened % (STEP*scale) or closed != opened+STEP*scale-1
+                or (result and t != result[-1].t+STEP) or t > as_of):
+            raise ValueError("Misaligned, missing, duplicate or future minute")
+        if t+STEP > as_of:
+            if i != len(rows)-1:
+                raise ValueError("Multiple unclosed rows")
+            continue
+        o, h, low, c, volume = map(ticks, row[1:6])
+        if not (0 < low <= min(o,c) <= max(o,c) <= h and volume > 0 and integer(row[8]) > 0):
+            raise ValueError("Unusable price or untraded minute")
+        result.append(Bar(t, o, h, low, c))
+    return result
+
+
+def read_sample(root, pins, symbol, recent):
+    name = symbol + ("-recent.json" if recent else "-1m-2026-11.zip")
+    ref = pins[name]
+    raw = pinned(root/name, ref["sha256"])
+    if recent:
+        rows, scale = json.loads(raw), 1000
+    else:
+        checksum = name+".CHECKSUM"
+        reference = pinned(root/checksum, pins[checksum]["sha256"]).decode("ascii").split()
+        if reference != [ref["sha256"], name]:
+            raise ValueError("Published archive checksum mismatch")
+        with zipfile.ZipFile(io.BytesIO(raw)) as z:
+            csv_name = name[:-4]+".csv"
+            if z.namelist() != [csv_name] or z.getinfo(csv_name).file_size > 16_000_000:
+                raise ValueError("Unexpected archive member")
+            rows = list(csv.reader(io.StringIO(z.read(csv_name).decode("ascii"))))
+        scale = 1000000
+    # Anchor availability before sending the request, never to the replay machine clock.
+    as_of = int(datetime.fromisoformat(ref["start_utc"]).timestamp())
+    if not isinstance(rows, list) or len(rows) != (1000 if recent else 43200):
+        raise ValueError("Unexpected source size")
+    series = normalize(rows, scale, as_of)
+    if not series or (not recent and (series[0].t != 1793491200 or series[-1].t+STEP != 1796083200)):
+        raise ValueError("Unexpected sample boundaries")
+    return series, {"file":name,"input_sha256":ref["sha256"],"received_utc":ref["received_utc"],
+                    "omitted_open_rows":len(rows)-len(series),
+                    "age_seconds_at_receipt":round(datetime.fromisoformat(ref["received_utc"]).timestamp()
+                                                   - series[-1].t - STEP, 3)}
+
+
+def decisions(seq):
+    # First 20 closes end at index 19. One entire extra minute passes before index 21.
+    total = sum(row.close for row in seq[:19])
+    rules = []
+    for i in range(19, len(seq)):
+        total += seq[i].close
+        rules.append((i+2, seq[i].close*20 > total))
+        total -= seq[i-19].close
+    return rules
+
+
+def replay(seq, rules, start, end):
+    """Reset only for an independent challenge. Each trade uses the entire simulated balance."""
+    gross, cycles, entry = 1., 0, None
+    # rules[j] observes j..j+19 and acts at j+21, excluding the terminal open.
+    for i, want in rules[start:end-22]:
+        if want and entry is None:
+            entry = seq[i].open
+        elif not want and entry is not None:
+            gross *= seq[i].open / entry
+            cycles += 1
+            entry = None
+    if entry is not None:
+        gross *= seq[end-1].close / entry
+        cycles += 1
+    return gross, cycles
+
+
+def net(gross, cycles, factor):
+    fee, slip = factor/1000, factor/2000
+    # On a buy reserve the fee inside the cash budget. Slippage is in the price.
+    cost = (1-slip)*(1-fee)/((1+slip)*(1+fee))
+    return START * gross * cost**cycles
+
+
+def ceiling(seq, k=MAX_CYCLES):
+    """Relax all intraminute paths, including repeated use of the same low/high.
+
+    Raise every buy by R=max(high/low). No trade inside one adjusted minute
+    can profit. Therefore holding cash or units, with at most one switch per
+    minute, suffices for the adjusted optimum. A real path of n<=k round trips
+    gains at most R**n over that optimum. Round outward on every upper operation.
+    """
+    r = math.nextafter(max(row.high/row.low for row in seq), math.inf)
+    cash, units, low, best = 1., 0., seq[0].low, 1.
+    for row in seq:
+        low = min(low, row.low)
+        best = max(best, row.high / low)
+        old = cash
+        cash = max(cash, math.nextafter(units*row.high, math.inf))
+        adjusted = math.nextafter(row.low*r, 0)
+        units = max(units, math.nextafter(old/adjusted, math.inf))
+    power = 1.
+    while k:
+        if k & 1:
+            power = math.nextafter(power*r, math.inf)
+        r = math.nextafter(r*r, math.inf)
+        k //= 2
+    return best, math.nextafter(cash*power, math.inf)
+
+def summary(seq, values):
+    best = max(values)
+    return {"best_end":best, "best_start_utc":iso(seq[values.index(best)].t),
+            "worst_end":min(values), "median_end":statistics.median(values), "last_end":values[-1],
+            "above_start":sum(v>START for v in values), "above_target":sum(v>TARGET for v in values),
+            "disjoint_above_target":sum(v>TARGET for v in values[::MINUTES])}
+
+
+def measure(seq):
+    if len(seq) < MINUTES or any(b.t-a.t != STEP for a,b in zip(seq,seq[1:])):
+        raise ValueError("A complete continuous sample is required")
+    rules = decisions(seq)
+    count = len(seq)-MINUTES+1
+    outcomes = {k:[] for k in ("cash","sma_1x","sma_2x","hold_1x","hold_2x")}
+    single, upper, closed = [], [], []
+    for i in range(count):
+        j = i+MINUTES
+        gross, cycles = replay(seq, rules, i, j)
+        hold = seq[j-1].close/seq[i].open
+        closed.append(cycles)
+        outcomes["cash"].append(START)
+        for k in (1,2):
+            outcomes[f"sma_{k}x"].append(net(gross,cycles,k))
+            outcomes[f"hold_{k}x"].append(net(hold,1,k))
+        trip, bound = ceiling(seq[i:j])
+        single.append(START*trip)
+        upper.append(math.nextafter(START*bound, math.inf))
+        if max(x[-1] for x in outcomes.values()) > upper[-1]:
+            raise ArithmeticError("Strategy exceeded the hindsight bound")
+    gross, n = replay(seq, rules, 0, len(seq))
+    continuous = {"sma_closed":n,"cash":START}
+    for k in (1,2):
+        continuous[f"sma_{k}x"] = net(gross,n,k)
+        continuous[f"hold_{k}x"] = net(seq[-1].close/seq[0].open,1,k)
+    return {"start_utc":iso(seq[0].t), "end_exclusive_utc":iso(seq[-1].t+STEP),
+            "minutes":len(seq), "rolling_windows":count, "disjoint_windows":len(seq)//MINUTES,
+            "last_window_utc":iso(seq[-MINUTES].t), "last_sma_cycles":closed[-1],
+            "max_sma_cycles":max(closed), "continuous":continuous,
+            "outcomes":{k:summary(seq,v) for k,v in outcomes.items()},
+            "single_trip_gross_hindsight":summary(seq,single),
+            "upper_360_inconclusive_if_above_target":summary(seq,upper)}
+
+
+def run(root):
+    plan = json.loads(pinned(PLAN, PLAN_SHA))
+    pins = json.loads(pinned(INPUTS, INPUTS_SHA))
+    samples = {}
+    for symbol in plan["symbols"]:
+        for recent in (False, True):
+            series, info = read_sample(root, pins, symbol, recent)
+            samples[info["file"]] = {**info, **measure(series)}
+    return {"protocol":plan["id"], "protocol_sha256":PLAN_SHA, "manifest_sha256":INPUTS_SHA,
+            "venue":"BINANCE_SPOT", "currency":"USDT", "start":START, "target_exclusive":TARGET,
+            "scope":"OVERLAPPING_HISTORICAL_CHALLENGES_AND_HINDSIGHT_BOUNDS_ONLY",
+            "samples":samples, "paper_days":0, "actual_net_pnl":None, "actual_cost_verified":False,
+            "financial_decision":"NO-GO", "live_trading":"DISABLED", "authorized_capital":0}
+
+
+def write(output, result):
+    data = serialize(result).encode("utf-8")
+    with output.open("xb") as f:
+        f.write(data)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--private-inputs", required=True, type=Path)
+    parser.add_argument("--out", required=True, type=Path)
+    args = parser.parse_args()
+    write(args.out, run(args.private_inputs))
