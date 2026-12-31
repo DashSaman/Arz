@@ -9,6 +9,12 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 31 December 2026 Tehran | Fixed seller-flow test rejected
+
+[English](docs/en/spot_flow_20261231.md) · [فارسی](docs/fa/spot_flow_20261231.md). Main `39ff216`, prior research `1fb4073`, plan `912ec64`, offline code `ed72913`. Reproduce with `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/strat01_spot_flow.py --private-inputs ../Arz-Spot-4h-20261231 --out "$out/flow.json" && sha256sum "$out/flow.json"`. Both reports record the pins and future validation protocol.
+
+The shared Binance Spot simulation closed 41 November cycles. Net loss 4.875% at assumed costs and 7.172% at doubled costs. Even removing costs at fixed debits and times left both paths below cash. The separate 999-minute sample was also negative. Reject the rule and do not retune on these data. No independent holdout, authenticated settlement or qualified prospective days. Require a distinct preregistration, independently sourced same-venue evidence and review. Financial NO-GO, live DISABLED, authorized capital zero.
+
 ## 31 December 2026 Tehran | Arz learning path and cost attribution
 
 [English](docs/en/arz_learning_path_20261231.md) · [فارسی](docs/fa/arz_learning_path_20261231.md). Start with exercises 1–5. Main `39ff216`, prior result `7a09d92`, lesson plan `0d8dd92`, fixed-path diagnostic `6faf3cf`. Reproduce privately with `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/strat01_four_hour_spot.py --attribute --private-inputs ../Arz-Spot-4h-20261231 --out "$out/spot-attribution.json" && sha256sum "$out/spot-attribution.json"`. Both guides contain the source pins and expected output hash.
