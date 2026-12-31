@@ -21,6 +21,10 @@ PLAN = ROOT / "research/strat01/2026-12-31-four-hour-spot.json"
 PLAN_SHA = "b7f1789208015bed5488093e3355dfdcec38821f2665531ed81a5ffe3126efc3"
 INPUTS = PLAN.with_name(PLAN.stem + "-inputs.json")
 INPUTS_SHA = "11fecf2b7467a00398366dba931cfdf4419504e590ae156076900415523804a6"
+FINE_PLAN = PLAN.with_name("2026-12-31-four-hour-refinement.json")
+FINE_PLAN_SHA = "c775c29138a74052bfef1be339c17942f20190354947f5e1c9f0811ae01ac237"
+FINE_INPUTS = FINE_PLAN.with_name(FINE_PLAN.stem + "-inputs.json")
+FINE_INPUTS_SHA = "2adc62a3636b1d3e49ff083c2286909cee8b19a714af7f7e9338966e21a32c2b"
 START, TARGET, MINUTES, MAX_CYCLES = 10, 18000, 240, 360
 STEP = 60
 SCALE = 10**8
@@ -33,6 +37,8 @@ class Bar(NamedTuple):
     high: int
     low: int
     close: int
+    volume: int = 0
+    trades: int = 0
 
 
 def pinned(path, expected):
@@ -57,7 +63,7 @@ def integer(value):
     raise ValueError("Invalid time or count")
 
 
-def normalize(rows, scale, as_of):
+def normalize(rows, scale, as_of, step=STEP):
     """Use exchange close inclusive in source units. Drop only the still-open tail."""
     result = []
     for i, row in enumerate(rows):
@@ -65,17 +71,17 @@ def normalize(rows, scale, as_of):
             raise ValueError("Invalid kline layout")
         opened, closed = integer(row[0]), integer(row[6])
         t = opened // scale
-        if (opened < 0 or opened % (STEP*scale) or closed != opened+STEP*scale-1
-                or (result and t != result[-1].t+STEP) or t > as_of):
+        if (opened < 0 or opened % (step*scale) or closed != opened+step*scale-1
+                or (result and t != result[-1].t+step) or t > as_of):
             raise ValueError("Misaligned, missing, duplicate or future minute")
-        if t+STEP > as_of:
+        if t+step > as_of:
             if i != len(rows)-1:
                 raise ValueError("Multiple unclosed rows")
             continue
         o, h, low, c, volume = map(ticks, row[1:6])
         if not (0 < low <= min(o,c) <= max(o,c) <= h and volume > 0 and integer(row[8]) > 0):
             raise ValueError("Unusable price or untraded minute")
-        result.append(Bar(t, o, h, low, c))
+        result.append(Bar(t, o, h, low, c, volume, integer(row[8])))
     return result
 
 
@@ -152,6 +158,8 @@ def ceiling(seq, k=MAX_CYCLES):
     minute, suffices for the adjusted optimum. A real path of n<=k round trips
     gains at most R**n over that optimum. Round outward on every upper operation.
     """
+    if type(k) is not int or not 1 <= k <= MAX_CYCLES:
+        raise ValueError("Invalid trade bound")
     r = math.nextafter(max(row.high/row.low for row in seq), math.inf)
     cash, units, low, best = 1., 0., seq[0].low, 1.
     for row in seq:
@@ -177,13 +185,81 @@ def summary(seq, values):
             "disjoint_above_target":sum(v>TARGET for v in values[::MINUTES])}
 
 
-def measure(seq):
+def reconcile(parent, children):
+    if (not children or parent.open != children[0].open or parent.close != children[-1].close
+            or parent.high != max(x.high for x in children) or parent.low != min(x.low for x in children)
+            or parent.volume != sum(x.volume for x in children) or parent.trades != sum(x.trades for x in children)):
+        raise ValueError("Subperiods do not reconcile to parent OHLC, volume and trades")
+
+
+def trade_sequence(parent, records):
+    """For ties within a millisecond, require contiguous underlying exchange trade IDs."""
+    begin = parent.t*1000
+    events = []
+    last = None
+    for row in records:
+        ts, group, first, final = (integer(row[k]) for k in ("T","a","f","l"))
+        if ts >= begin+1000:
+            break
+        if ts < begin or final < first or (last and (group != last[0]+1 or first != last[1]+1 or ts < last[2])):
+            raise ValueError("Reordered or missing aggregate trades")
+        price, quantity = ticks(row["p"]), ticks(row["q"])
+        if price <= 0 or quantity <= 0:
+            raise ValueError("Empty aggregate trade")
+        events.append(Bar(parent.t,price,price,price,price,quantity,final-first+1))
+        last = group, final, ts
+    reconcile(parent, events)
+    return events
+
+
+def refinements(root, seq):
+    """Refine the fixed ETH sample only. Never change strategy signals or challenge boundaries."""
+    pins = json.loads(pinned(FINE_INPUTS, FINE_INPUTS_SHA))
+    plan = json.loads(pinned(FINE_PLAN, FINE_PLAN_SHA))
+    if plan["parent_protocol_sha256"] != PLAN_SHA:
+        raise ValueError("Incompatible refinement")
+    result = {}
+    groups = sorted(k for k in pins if k.startswith("ETHUSDT-agg-"))
+    records = [row for key in groups for row in json.loads(pinned(root/key, pins[key]["sha256"]))]
+    used = False
+    for parent in seq:
+        if parent.high*1000 < parent.low*1017:
+            continue
+        name = f"ETHUSDT-1s-{parent.t*1000}.json"
+        seconds = normalize(json.loads(pinned(root/name,pins[name]["sha256"])),1000,parent.t+STEP,1)
+        if len(seconds) != 60 or seconds[0].t != parent.t:
+            raise ValueError("Incomplete seconds")
+        reconcile(parent, seconds)
+        expanded = []
+        for second in seconds:
+            if second.high*1000 >= second.low*1017:
+                if used:
+                    raise ValueError("Unexpected second outside fixed refinement")
+                expanded.extend(trade_sequence(second, records))
+                used = True
+            else:
+                expanded.append(second)
+        reconcile(parent, expanded)
+        result[parent.t] = expanded
+    if not used or len(result) != 6:
+        raise ValueError("Unexpected refinement coverage")
+    return result
+
+
+def tighten(window, parts, initial):
+    if not any(row.t in parts for row in window):
+        return initial
+    expanded = [piece for row in window for piece in parts.get(row.t, (row,))]
+    return min(initial, math.nextafter(START*ceiling(expanded)[1], math.inf))
+
+
+def measure(seq, parts=None):
     if len(seq) < MINUTES or any(b.t-a.t != STEP for a,b in zip(seq,seq[1:])):
         raise ValueError("A complete continuous sample is required")
     rules = decisions(seq)
     count = len(seq)-MINUTES+1
     outcomes = {k:[] for k in ("cash","sma_1x","sma_2x","hold_1x","hold_2x")}
-    single, upper, closed = [], [], []
+    single, upper, closed, tightened = [], [], [], []
     for i in range(count):
         j = i+MINUTES
         gross, cycles = replay(seq, rules, i, j)
@@ -196,6 +272,8 @@ def measure(seq):
         trip, bound = ceiling(seq[i:j])
         single.append(START*trip)
         upper.append(math.nextafter(START*bound, math.inf))
+        if parts:
+            tightened.append(tighten(seq[i:j], parts, upper[-1]))
         if max(x[-1] for x in outcomes.values()) > upper[-1]:
             raise ArithmeticError("Strategy exceeded the hindsight bound")
     gross, n = replay(seq, rules, 0, len(seq))
@@ -209,19 +287,22 @@ def measure(seq):
             "max_sma_cycles":max(closed), "continuous":continuous,
             "outcomes":{k:summary(seq,v) for k,v in outcomes.items()},
             "single_trip_gross_hindsight":summary(seq,single),
-            "upper_360_inconclusive_if_above_target":summary(seq,upper)}
+            "upper_360_inconclusive_if_above_target":summary(seq,upper),
+            **({"refined_upper_360":summary(seq,tightened)} if parts else {})}
 
 
-def run(root):
+def run(root, refine=False):
     plan = json.loads(pinned(PLAN, PLAN_SHA))
     pins = json.loads(pinned(INPUTS, INPUTS_SHA))
     samples = {}
     for symbol in plan["symbols"]:
         for recent in (False, True):
             series, info = read_sample(root, pins, symbol, recent)
-            samples[info["file"]] = {**info, **measure(series)}
+            parts = refinements(root, series) if refine and symbol == "ETHUSDT" and not recent else None
+            samples[info["file"]] = {**info, **measure(series, parts)}
     return {"protocol":plan["id"], "protocol_sha256":PLAN_SHA, "manifest_sha256":INPUTS_SHA,
             "venue":"BINANCE_SPOT", "currency":"USDT", "start":START, "target_exclusive":TARGET,
+            **({"refinement_sha256":FINE_PLAN_SHA, "refinement_inputs_sha256":FINE_INPUTS_SHA} if refine else {}),
             "scope":"OVERLAPPING_HISTORICAL_CHALLENGES_AND_HINDSIGHT_BOUNDS_ONLY",
             "samples":samples, "paper_days":0, "actual_net_pnl":None, "actual_cost_verified":False,
             "financial_decision":"NO-GO", "live_trading":"DISABLED", "authorized_capital":0}
@@ -237,5 +318,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--private-inputs", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--refine", action="store_true", help="Check finer pinned ETH timestamps")
     args = parser.parse_args()
-    write(args.out, run(args.private_inputs))
+    write(args.out, run(args.private_inputs, args.refine))

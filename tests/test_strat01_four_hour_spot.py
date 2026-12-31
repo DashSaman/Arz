@@ -13,6 +13,11 @@ def bars(prices):
 
 
 class MinuteTests(unittest.TestCase):
+    def test_pins_available_offline(self):
+        for path, digest in ((s.PLAN, s.PLAN_SHA), (s.INPUTS, s.INPUTS_SHA),
+                             (s.FINE_PLAN, s.FINE_PLAN_SHA), (s.FINE_INPUTS, s.FINE_INPUTS_SHA)):
+            self.assertTrue(s.pinned(path, digest))
+
     def row(self, i, scale=1000):
         return [i*60*scale,"10","12","9","11","1",(i+1)*60*scale-1,"11",2,"0","0","0"]
 
@@ -49,6 +54,33 @@ class MinuteTests(unittest.TestCase):
 
 
 class ChallengeTests(unittest.TestCase):
+    def test_tied_aggregate_trade_times_use_consecutive_trade_ids(self):
+        x=s.SCALE
+        parent=s.Bar(10,10*x,10*x,9*x,9*x,5*x,3)
+        first={"T":10091,"a":17,"f":10,"l":11,"p":"10","q":"3"}
+        last={"T":10091,"a":18,"f":12,"l":12,"p":"9","q":"2"}
+        rows=s.trade_sequence(parent,[first,last,dict(last,T=11000)])
+        self.assertEqual(len(rows),2)
+        self.assertEqual([r.trades for r in rows],[2,1])
+        for change in ({"q":"1"},{"a":19},{"f":13,"l":13},{"p":"8"},{"T":10090},{"T":11000}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                s.trade_sequence(parent,[first,dict(last,**change)])
+        with self.assertRaises(ValueError):
+            s.trade_sequence(parent,[first,last,last])
+
+    def test_refinement_never_creates_additional_gains(self):
+        parent=s.Bar(0,100,102,100,102,2,2)
+        parts={0:[s.Bar(0,100,100,100,100,1,1),s.Bar(1,102,102,102,102,1,1)]}
+        s.reconcile(parent,parts[0])
+        original=10*s.ceiling([parent])[1]
+        self.assertGreater(original,1000)
+        self.assertAlmostEqual(s.tighten([parent],parts,original),10.2,places=9)
+        with self.assertRaises(ValueError):
+            s.reconcile(parent,parts[0][::-1])
+        self.assertEqual(s.tighten([parent],{},original),original)
+        with self.assertRaises(ValueError):
+            s.ceiling([parent],-1)
+
     def test_hindsight_including_repeated_extremes_cannot_beat_bound(self):
         seq=bars([20,13,22,17])
         for k in (1,2,3):

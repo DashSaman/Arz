@@ -1,0 +1,72 @@
+{
+  "ETHUSDT-1s-1793804880000.json": {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1s&startTime=1793804880000&endTime=1793804939999&limit=60",
+    "received_utc": "2026-12-31T00:40:29.591392+00:00",
+    "sha256": "f583dc8869ba81ba30fdfac43a0beac32dc05d4231271a6c044ec649870870a8"
+  },
+  "ETHUSDT-1s-1794174900000.json": {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1s&startTime=1794174900000&endTime=1794174959999&limit=60",
+    "received_utc": "2026-12-31T00:40:31.101192+00:00",
+    "sha256": "4c9982da67373533ba340adbf5609c36002b2532bde6f74b950b8b49b4634d50"
+  },
+  "ETHUSDT-1s-1794317400000.json": {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1s&startTime=1794317400000&endTime=1794317459999&limit=60",
+    "received_utc": "2026-12-31T00:40:32.659757+00:00",
+    "sha256": "72616a9e62cc5fe32e9083d476185ee0faef241d30a18b4e89b038dc695ca414"
+  },
+  "ETHUSDT-1s-1794689640000.json": {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1s&startTime=1794689640000&endTime=1794689699999&limit=60",
+    "received_utc": "2026-12-31T00:40:34.171023+00:00",
+    "sha256": "da652d54d158ff51d6b50bd2f990f8f4309c6ae925a5e294dd19c7870e1a2eba"
+  },
+  "ETHUSDT-1s-1795442160000.json": {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1s&startTime=1795442160000&endTime=1795442219999&limit=60",
+    "received_utc": "2026-12-31T00:40:35.669262+00:00",
+    "sha256": "65ba59d5b2adc04ba1fc9224bee988f2ebe47afc899ee5baa333a8a6ed21087b"
+  },
+  "ETHUSDT-1s-1795940520000.json": {
+    "url": "https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=1s&startTime=1795940520000&endTime=1795940579999&limit=60",
+    "received_utc": "2026-12-31T00:40:37.175696+00:00",
+    "sha256": "0fd983d5f8013a9d279ec450e681293e03630d754b9a7ee69dce8fffb257eb4e"
+  },
+  "ETHUSDT-agg-0.json": {
+    "url": "https://data-api.binance.vision/api/v3/aggTrades?symbol=ETHUSDT&startTime=1793804919000&endTime=1793804919999&limit=1000",
+    "received_utc": "2026-12-31T00:40:59.231776+00:00",
+    "sha256": "3bea2ec7ff80c2e25e6a931e371db688fd9e9a27da3941127c0745c6e906300e"
+  },
+  "ETHUSDT-agg-1.json": {
+    "url": "https://data-api.binance.vision/api/v3/aggTrades?symbol=ETHUSDT&fromId=2113239029&limit=1000",
+    "received_utc": "2026-12-31T00:41:17.199830+00:00",
+    "sha256": "3880d1bdcc7edfdff56244b4dd1c1c5fc7d67083542d5e818603dbb55343c0f0"
+  },
+  "ETHUSDT-agg-2.json": {
+    "url": "https://data-api.binance.vision/api/v3/aggTrades?symbol=ETHUSDT&fromId=2113240029&limit=1000",
+    "received_utc": "2026-12-31T00:41:19.528903+00:00",
+    "sha256": "6dc90cfe7aa36dd32cb6e02d6bc7cf78f909e64e6a7eec824563962ad93e388b"
+  },
+  "ETHUSDT-agg-3.json": {
+    "url": "https://data-api.binance.vision/api/v3/aggTrades?symbol=ETHUSDT&fromId=2113241029&limit=1000",
+    "received_utc": "2026-12-31T00:41:21.826537+00:00",
+    "sha256": "02486cf5a6a075a86d344377ebcc0355183317e30422937f58530fa4c0a3b8f9"
+  },
+  "ETHUSDT-agg-4.json": {
+    "url": "https://data-api.binance.vision/api/v3/aggTrades?symbol=ETHUSDT&fromId=2113242029&limit=1000",
+    "received_utc": "2026-12-31T00:41:24.259192+00:00",
+    "sha256": "8b4a71377bd41819e640cc5b90cfee70e0001a8dab73a76150bd9129f26294d3"
+  },
+  "ETHUSDT-agg-5.json": {
+    "url": "https://data-api.binance.vision/api/v3/aggTrades?symbol=ETHUSDT&fromId=2113243029&limit=1000",
+    "received_utc": "2026-12-31T00:41:26.682684+00:00",
+    "sha256": "79f009317558fd4ed6c01dcf48497ca6802f7bf8f8d533fda2032c54bd653729"
+  },
+  "ETHUSDT-agg-6.json": {
+    "url": "https://data-api.binance.vision/api/v3/aggTrades?symbol=ETHUSDT&fromId=2113244029&limit=1000",
+    "received_utc": "2026-12-31T00:41:29.010578+00:00",
+    "sha256": "1a0476c6226f98ee036f1e653a22df9ea1fce17be4c58cd227664754fdeb803f"
+  },
+  "ETHUSDT-agg-7.json": {
+    "url": "https://data-api.binance.vision/api/v3/aggTrades?symbol=ETHUSDT&fromId=2113245029&limit=1000",
+    "received_utc": "2026-12-31T00:41:31.376743+00:00",
+    "sha256": "7567bef0a48a87766ccfa111997b08e4da09f884c4ff99d0a4cf0ee3a7c153dd"
+  }
+}
