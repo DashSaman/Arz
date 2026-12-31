@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>Arz · BTC/USDT · Ten models</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1019;color:#eef5fc;margin:0;font:14px/1.7 Tahoma,"Segoe UI",sans-serif}
+main{width:min(1220px,95%);margin:auto;padding-block:18px 36px}
+header,nav,.flex,.row,.keys{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}header{border-bottom:1px solid #293445;padding-bottom:15px}
+h1,h2,p{margin:0}h1{font:700 24px "Segoe UI",sans-serif;letter-spacing:-.8px}
+h2{font-size:15px}.mint,.up{color:#64ebc2}.down{color:#ff94a5}
+bdi,code,option{font-family:"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+small,.sub,p,th{color:#aebed0;font-size:12px}p{margin-top:8px}
+button,select{font:inherit;color:inherit;background:#172639;cursor:pointer;padding:7px 12px;border:1px solid #31465e;border-radius:8px;max-width:100%}
+button:hover,select:hover,button:focus-visible,select:focus-visible{outline:2px solid #52ccb0}
+button.on{color:#09251d;background:#65e4c0;border-color:#65e4c0}
+nav{padding-block:14px}label{display:flex;gap:8px;align-items:center}
+section,article{border-radius:14px;background:#111c2a;border:1px solid #233244;padding:16px;min-width:0}
+.kpi,.two,.mini{display:grid;gap:10px;margin-bottom:12px}
+.kpi{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1.6fr 1fr}.mini{grid-template-columns:repeat(3,1fr);margin:10px 0 0}
+.kpi bdi{display:block;font-size:25px;font-weight:650}.mini bdi{font-weight:600;font-size:17px;display:block}
+svg{display:block;width:100%;direction:ltr;font:12px "Segoe UI";margin-top:8px}
+table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:start;padding:7px 9px;border-bottom:1px solid #293445}
+th{font-weight:400}tr.selected{background:#1b3840}td button{padding:3px 7px;font-size:12px}
+.scroll{overflow:auto;margin-top:7px}.status{font:600 12px "Segoe UI";color:#ffbd86}
+.info{color:#ffeece;border-inline-start:3px solid #eebf77;padding:8px 12px;background:#292723;margin:0 0 12px}
+footer{padding:16px 0;font-size:12px;color:#abbfd5}
+@media(max-width:850px){.two{grid-template-columns:1fr}.kpi{grid-template-columns:1fr 1fr}.kpi bdi{font-size:21px}
+nav{gap:7px}label{font-size:12px;max-width:100%}section,article{padding:11px}.mini bdi{font-size:14px}
+h1{font-size:20px}button,select{font-size:12px}header{gap:7px}td{font-size:12px}}
+</style></head><body><main id="app"></main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+'use strict';
+const d=JSON.parse(document.getElementById('data').textContent);
+const app=document.getElementById('app');
+const labels=['قانون توانی','همسایه‌های مشابه','بیز','فوریه','گرادیان','کالمن','میانگین نمایی','بازگشت به میانگین','مارکوف','جریان خرید'];
+let fa=true,span='reserved',chosen='all',choice=0;
+const t=(en,f)=>fa?f:en;
+function name(x) {
+  if(x==='all')return t('All ten','ترکیب ده مدل');
+  if(x.startsWith('drop_'))return t('Without ','بدون ')+name(x.slice(5));
+  return fa?labels[d.names.indexOf(x)]:x[0].toUpperCase()+x.slice(1);
+}
+const num=(n,k=3)=>n==null?'—':Number(n).toFixed(k);
+const pc=(n,k=2)=>n==null?'—':num(n*100,k)+'%';
+const fmt=(n,v)=>`<bdi class="${n>0?'up':n<0?'down':''}">${v}</bdi>`;
+const metric=(label,v)=>`<article><small>${label}</small>${v}</article>`;
+const entry=(key,id=choice)=>d.accounts.find(a=>a.period===span&&a.model===key&&a.case===id);
+const options=(keys,text,v)=>keys.map((k,j)=>`<option value="${k}" ${k===v?'selected':''}>${text[j]}</option>`).join('');
+const btn=(model,caption)=>`<button data-model="${model}" class="${chosen===model?'on':''}">${caption}</button>`;
+function curve(a){
+  const seq=[100,...a.daily],hi=Math.max(100.1,...seq),lo=Math.min(99.9,...seq);
+  const y=v=>140-124*(v-lo)/(hi-lo);
+  const dots=seq.map((v,i)=>`${12+476*i/a.days},${y(v)}`).join(' ');
+  return `<svg viewBox="0 0 558 174" role="img" aria-label="Daily equity USDT">
+    ${[lo,100,hi].map(v=>`<line x1="12" y1="${y(v)}" x2="488" y2="${y(v)}" stroke="#445467" stroke-dasharray="4 4"/><text x="498" y="${y(v)+4}" fill="#b7cadc">${num(v,2)}</text>`).join('')}
+    <polyline points="${dots}" fill="none" stroke="${a.end<100?'#ff91a0':'#5ce3c2'}" stroke-width="2.2"/>
+    <text x="12" y="166" fill="#afc1d3">${a.start.slice(0,10)}</text>
+    <text x="488" y="166" text-anchor="end" fill="#afc1d3">${new Date(Date.parse(a.end_exclusive)-86400000).toISOString().slice(0,10)}</text></svg>`;
+}
+function histogram(){
+  const counts=Array(11).fill(0);
+  const values=span==='development'?d.votes.slice(0,123):span==='reserved'?d.votes.slice(123):d.votes;
+  values.forEach(v=>counts[v]++);
+  return `<svg viewBox="0 0 374 165" role="img" aria-label="Days per positive vote count">
+    <rect x="237" y="2" width="136" height="158" rx="6" fill="#0e332f"/>
+    ${counts.map((v,i)=>{
+      const h=v/Math.max(...counts)*100,x=17+i*34;
+      return `<rect x="${x-10}" y="${132-h}" width="20" height="${h}" rx="3" fill="#72acfd"/>
+        <text x="${x}" y="${123-h}" text-anchor="middle" fill="#c0d8ed">${v}</text>
+        <text x="${x}" y="152" text-anchor="middle" fill="${i>=7?'#55e4be':'#afbed2'}">${i}</text>`;
+    }).join('')}</svg>`;
+}
+function render(){
+  document.documentElement.dir=fa?'rtl':'ltr';
+  document.documentElement.lang=fa?'fa':'en';
+  const active=document.activeElement?.id;
+  const a=entry(chosen);
+  const cases=['USDT 1×','USDT 2×','BTC 1×','BTC 2×',t('2h delay','۲ ساعت تأخیر'),t('Thin liquidity','نقدشوندگی کم'),t('2h + thin','۲ ساعت و نقدشوندگی کم')];
+  const available=cases.map((_,i)=>i).filter(i=>entry(chosen,i));
+  const baseCase=choice<4?choice:0;
+  app.innerHTML=`<header dir="ltr"><h1><span class="mint">Arz</span> / BTC Lab</h1><div class="status">BINANCE SPOT · OFFLINE · NO-GO</div>
+    <button id="language">${fa?'English':'فارسی'}</button></header>
+    <nav><label>${t('Period','دوره')}<select id="span">${options(['development','reserved','continuous'],
+    [t('Development · 123d','توسعه · ۱۲۳ روز'),t('Reserved · 730d','کنارگذاشته‌شده · ۷۳۰ روز'),t('Continuous · 853d','پیوسته · ۸۵۳ روز')],span)}</select></label>
+    <select id="model" aria-label="Model">${options(['all',...d.names,...d.names.map(x=>'drop_'+x)],['all',...d.names,...d.names.map(x=>'drop_'+x)].map(name),chosen)}</select>
+    <label>${t('Execution','اجرا')}<select id="cost">${options(available,available.map(i=>cases[i]),choice)}</select></label>
+    ${btn('all',t('Full ensemble','ترکیب کامل'))}</nav>
+    <div class="info">${a.posthoc?t('Post hoc sensitivity on consumed data. No qualification.','حساسیت‌سنجی پس از دیدن نتیجه روی دادهٔ مصرف‌شده. برای تأیید سود معتبر نیست.'):
+      t('No day reached seven votes. Removing one model cannot create a new entry.','هیچ روزی به هفت رأی نرسید. با حد ثابت، حذف یک مدل هم ورود جدیدی ایجاد نمی‌کند.')}</div>
+    <div class="kpi">
+    ${metric(t('End · start 100 USDT','مانده از ۱۰۰ تتر'),fmt(a.end-100,num(a.end,5)))}
+    ${metric(t('Net return','بازده خالص'),fmt(a.total_return,pc(a.total_return,4)))}
+    ${metric(t('Passive · up to 20 invested','نگهداری · حداکثر ۲۰ تتر خرید'),`<bdi>${num(a.hold,5)}</bdi>`)}
+    ${metric(t('Wins / closes','برد از معاملات بسته'),`<bdi>${a.wins} / ${a.closed}</bdi>`)}</div>
+    <div class="two"><section><div class="row"><h2>${name(chosen)} · ${t('Daily equity','ارزش روزانهٔ حساب')}</h2><small>${a.halt?t('Risk lock','توقف ریسک'):t('No lock','بدون توقف')} · USDT</small></div>
+    ${curve(a)}
+    <div class="mini">${[[t('Daily growth','رشد روزانه'),pc(a.daily_geometric,5)],['PF',num(a.profit_factor)],['Sharpe',num(a.sharpe)],
+      [t('Max drawdown','افت بیشینه'),pc(a.drawdown)],['LB 7d',pc(a.corrected_lower['7'],5)],['LB 30d',pc(a.corrected_lower['30'],5)]].map(([k,v])=>`<div><small>${k}</small><bdi>${v}</bdi></div>`).join('')}</div></section>
+    <section><h2>${t('Daily vote counts · all ten','تعداد روزها بر اساس رأی مثبت هر ده مدل')}</h2>${histogram()}
+    <p>${t('Green is the 7–10 vote entry region. Days below the threshold remain in cash.','ناحیهٔ سبز محدودهٔ ورود با ۷ تا ۱۰ رأی است. ترکیب زیر این حد نقد می‌ماند.')}</p>
+    <div class="mini">${['up','down','sideways'].map((k,i)=>`<div><small>${[t('Rising','صعودی'),t('Falling','نزولی'),t('Range','خنثی')][i]} · ${a.regimes[k].days}</small>${fmt(a.regimes[k].return,pc(a.regimes[k].return,3))}</div>`).join('')}</div></section></div>
+    <section><div class="row"><h2>${t('Individual models and exclusions','مدل‌های مستقل و اثر حذف از ترکیب')}</h2><bdi>${cases[baseCase]} · USDT</bdi></div>
+    <p>${t('Choose a row to inspect its account. The comparisons below use the stated base case.','برای بررسی حساب، نام مدل یا حذف آن را انتخاب کنید. جدول با هزینهٔ درج‌شده در بالای آن محاسبه شده است.')}</p>
+    <div class="scroll"><table><thead><tr>${[t('Model','مدل'),t('End','مانده'),t('Closed','بسته'),t('Fees','کارمزد'),t('Execution penalty','هزینهٔ قیمت'),t('Max DD','افت'),t('Remove','حذف'),t('End without','مانده بدون مدل')].map(k=>`<th>${k}</th>`).join('')}</tr></thead>
+    <tbody>${d.names.map(k=>{
+      const x=entry(k,baseCase),omit='drop_'+k;
+      return `<tr class="${[k,omit].includes(chosen)?'selected':''}"><td>${btn(k,name(k))}</td><td>${fmt(x.end-100,num(x.end,4))}</td>
+        <td>${x.closed}</td><td>${num(x.fees)}</td><td>${num(x.adverse)}</td><td>${pc(x.drawdown)}</td><td>${btn(omit,t('Exclude','حذف'))}</td><td>${num(entry(omit,baseCase).end,4)}</td></tr>`;
+    }).join('')}</tbody></table></div></section>
+    <footer>${t('Selected path','مسیر انتخابی')} · ${t('Rejected attempts','تلاش ردشده')} <bdi>${a.rejected}</bdi> · ${t('Gross value of excluded remnants','ارزش ناخالص مانده‌های کنارگذاشته‌شده')} <bdi>${num(a.residual,5)} USDT</bdi>
+    <p>${t('Historical simulation. Costs assumed. Baseline entry at 01 UTC, exit 12 hours later unless risk or execution checks intervene. 2× doubles all cost components. Thin = one part per million of prior hourly turnover.','شبیه‌سازی تاریخی با هزینهٔ فرضی. ورود عادی ساعت ۰۱ به وقت UTC و خروج ۱۲ ساعت بعد، مشروط به کنترل ریسک و اجرا. حالت دوبرابر همهٔ هزینه‌ها را دوبرابر می‌کند. در نقدشوندگی کم، ظرفیت یک میلیونیم گردش ساعت قبل است.')}</p>
+    <p>${t('LB is a corrected daily lower bound. Regimes use the trailing 30-day change and ±5% cutoffs. Overlapping periods must not be combined. No verified profit or prospective days.','LB کران پایین اصلاح‌شدهٔ رشد روزانه است. وضعیت بازار از تغییر ۳۰ روز قبل و مرزهای مثبت و منفی ۵٪ به دست می‌آید. دوره‌ها هم‌پوشانی دارند. سود تأییدشده و روز آینده‌نگر معتبر نداریم.')}</p></footer>`;
+  document.getElementById(active)?.focus({preventScroll:true});
+}
+app.addEventListener('change',e=>{
+  if(e.target.id==='model')chosen=e.target.value;
+  if(e.target.id==='cost')choice=Number(e.target.value);
+  if(e.target.id==='span')span=e.target.value;
+  if(!entry(chosen))choice=0;
+  render();
+});
+app.addEventListener('click',e=>{
+  if(e.target.id==='language')fa=!fa;
+  else if(e.target.dataset.model){chosen=e.target.dataset.model;if(choice>3)choice=0}
+  else return;
+  render();
+});
+render();
+</script></body></html>
