@@ -9,6 +9,12 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 31 December 2026 Tehran | Paired residual volatility and blocked sales
+
+Main `66d9c51`, unmerged PR #118. [English](docs/en/residual_rotation_20261231.md) · [فارسی](docs/fa/residual_rotation_20261231.md). Protocol `47114eb`, engine and early data seal `cf179f4`, results `b9f759c`, review `2f0f34a`. With retained inputs and result run `PYTHONPATH=src:. python scripts/strat01_rotation_review.py --known ../Arz-Spot-Participation-20261231 --early ../Arz-Spot-Rotation-20261231 --output-dir ../Arz-rotation-review-new` with a fresh output path. Windows commands and hashes are in the reports.
+
+Reject all 30 historical paths. Fast ended at 96.6469 from 100 USDT across 1,279 continuous days at ordinary quote costs. One 1,602-hour AAVE position accounted for 77% of the apparent thin-case gain. Partial reductions can strand inventory. Keep the diagnostic separate from account returns. Require independent execution evidence and a reviewed new identifier before another experiment. No prospective credit, financial NO-GO, live DISABLED, authorized capital zero.
+
 ## 31 December 2026 Tehran | Ten Bitcoin signals and fixed-quorum exclusions
 
 Main `66d9c51`, unmerged PR #118. [English](docs/en/btc_ten_20261231.md) · [فارسی](docs/fa/btc_ten_20261231.md). Plan `ccbda59`, code `1181609`, development seal `ede3a21`, diagnostics `a39f04a`, reader `9e7dac0`. With the two sealed local receipts, run `PYTHONPATH=src:. python scripts/strat01_btc_ten_review.py --private-inputs ../Arz-Spot-Models-20261231 --output-dir ../Arz-BTC-review-new` once per new directory. Both reports include Windows commands and hashes. A second offline run reproduced all three JSON results, CSV and HTML byte for byte.
