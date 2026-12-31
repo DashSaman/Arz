@@ -195,17 +195,21 @@ def rotation(root, final_sha, *, through=None, frames=None):
             "grid_only_clairvoyant_upper":str(bound),"target_excluded_on_grid":bound<=18000}
 
 
-if __name__ == "__main__":
+def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--private-inputs", required=True, type=Path)
     cli.add_argument("--mode",required=True,choices=["endpoint","rotation"])
     cli.add_argument("--terminal-sha256",required=True)
     cli.add_argument("--out",required=True,type=Path)
-    args = cli.parse_args()
-    if args.out.resolve().is_relative_to(ROOT):
+    args = cli.parse_args(argv)
+    if args.out.resolve().is_relative_to(spot.ROOT):
         cli.error("Use a new private file outside Git")
     result = (rotation if args.mode=="rotation" else endpoint)(args.private_inputs,args.terminal_sha256)
-    write(args.out,{**result,"scope":"BINANCE_SPOT_VIRTUAL_SINGLE_TRIAL",
-                    "initial_usdt":10,"cash_control":10,"actual_cost_verified":False,
-                    "actual_pnl":None,"paper_days":0,"live_trading":"DISABLED",
-                    "authorized_capital":0,"financial_decision":"NO-GO"})
+    spot.write(args.out, {**result, "scope":"BINANCE_SPOT_VIRTUAL_SINGLE_TRIAL",
+                         "initial_usdt":10, "cash_control":10, "actual_cost_verified":False,
+                         "actual_pnl":None, "paper_days":0, "live_trading":"DISABLED",
+                         "authorized_capital":0, "financial_decision":"NO-GO"})
+
+
+if __name__ == "__main__":
+    main()

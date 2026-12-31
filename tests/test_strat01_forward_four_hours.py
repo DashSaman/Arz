@@ -2,7 +2,10 @@
 from decimal import Decimal as D
 from pathlib import Path
 import tempfile
+import subprocess
+import sys
 import unittest
+from unittest.mock import patch
 import json
 
 from scripts import strat01_forward_four_hours as f
@@ -10,6 +13,32 @@ from scripts import strat01_spot_scalp as s
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_terminal_writer_preserves_the_original_and_never_promotes_results(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for mode in ("rotation", "endpoint"):
+                target = Path(tmp) / (mode + ".json")
+                args = ["--mode", mode, "--private-inputs", tmp, "--terminal-sha256", "a"*64,
+                        "--out", str(target)]
+                with patch.object(f, mode, return_value={"id":mode, "actual_pnl":12}):
+                    f.main(args)
+                    result = json.loads(target.read_bytes())
+                    self.assertIsNone(result["actual_pnl"])
+                    self.assertEqual(result["live_trading"], "DISABLED")
+                    self.assertEqual(result["id"], mode)
+                    with self.assertRaises(FileExistsError):
+                        f.main(args)
+
+    def test_command_refuses_outputs_in_git_before_reading_private_data(self):
+        for mode in ("endpoint", "rotation"):
+            result = subprocess.run(
+                [sys.executable, "-m", "scripts.strat01_forward_four_hours", "--mode", mode,
+                 "--private-inputs", "unused", "--terminal-sha256", "0"*64,
+                 "--out", str(f.spot.ROOT / "refused-private-result.json")],
+                capture_output=True, text=True, cwd=f.spot.ROOT,
+            )
+            self.assertEqual(result.returncode, 2, result.stderr)
+            self.assertIn("outside Git", result.stderr)
+
     def test_partial_desk_never_resolves_a_terminal_outcome(self):
         root = Path("unused")
         for last, end in ((240, None), (-1, None), (True, None), (8, "0"*64), (None, None)):
