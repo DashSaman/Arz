@@ -9,6 +9,12 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 31 December 2026 Tehran | Offline Arena and one short Spot trade
+
+Main `66d9c51`, unmerged PR #118, code `ab91e2d`. [English](docs/en/arena_20261231.md) · [فارسی](docs/fa/arena_20261231.md). With retained local inputs run `python scripts/plot_reports.py --arena-inputs ../Arz-Spot-Horizons-20261231 --desk ../Arz-Arena-review.html` using a new output path. The two optional pinned Go outputs add the 40-second check. See the reports for their commands and hashes.
+
+One long Spot round trip on the four archived pairs, 50 virtual USDT, generous gross ceiling 59.440770 in 2023 and 51.914740 in 2026. No 3.3× result. Existing horizon replays match. Windows and simulated closes are separate. No paper credit or cost verification. Keep real capital zero, live DISABLED, financial NO-GO. Next evidence requires a reviewed distinct hypothesis and independent venue-specific observations.
+
 ## 31 December 2026 Tehran | Four-hour and 24-hour cash target ruled out
 
 Main `66d9c51`, PR #118 research only. [English](docs/en/scalp_horizons_20261231.md) · [فارسی](docs/fa/scalp_horizons_20261231.md). Plan `ea7c54a`, inputs and implementation `a68f201`. Replay with `python ../Arz-Spot-Horizons-20261231/replay.py` in the Windows checkout with retained archives. Both reports have the direct commands and hashes.
