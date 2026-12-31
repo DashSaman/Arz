@@ -1,0 +1,27 @@
+{
+  "id": "ARZ-SPOT-PARTICIPATION-20261231-V1",
+  "reference": "Supplementary research only on PR #118 after 88bd349. Main at 66d9c51. No changes to the retired range study, paper journals, control plane or live status.",
+  "symbols": [
+    "AAVEUSDT",
+    "ALGOUSDT",
+    "FILUSDT",
+    "GRTUSDT",
+    "ICPUSDT",
+    "VETUSDT"
+  ],
+  "models": [
+    "breadth_flip",
+    "small_prints",
+    "utc_persistence"
+  ],
+  "data": "Binance public Spot monthly 1h ZIPs plus published SHA256 and a current public symbol-filter snapshot. 2024-01 through 2026-11 UTC. No previous use of these exact symbols found in the checked research tree or sibling Spot archive filenames. New to this test, with calendar overlap, asset correlation and survivor selection. Reject missing, duplicated, incomplete, untraded or inconsistent hours. No replacements. Keep receipts private.",
+  "split": "First month warmup, development 2024-02 through 2024-11, reserved 2024-12 through 2026-11, continuous 2024-02 through 2026-11 without resetting positions, cash or locks. Freeze rules before acquiring development inputs and implementation before scoring. Record development result before requesting reserved archives, bind inputs before scoring. Run all three regardless of development outcome, report all paths. Read two five-month then four six-month panels from shared marks. No retuning, pooling, selection or automatic activation.",
+  "entry": "Decide every 6 hours UTC strictly from completed bars. One winner per model, ties by ascending symbol. Ignore new signals while invested or locked. Buy one full hour later at the next open proxy, sell 12 hours after entry, or one full hour after a completed risk breach if earlier. Constrained sales retry hourly. No forced end sale.",
+  "breadth_flip": "Coordinated rebound. Count symbols whose six-hour close exceeds that block's open. Require at most one in the preceding disjoint block and at least five in the latest block. Select the smallest strictly positive latest proportional gain, to test catch-up among participants. This is a breadth transition, distinct from ranking weeks of momentum.",
+  "small_prints": "Dispersed buyer participation. Require both three-hour halves of the last six hours to have strictly more taker-buy than taker-sell quote turnover. Versus the prior 14 disjoint same UTC six-hour slots require at least 1.5 times median trade count and at most 0.8 times median quote turnover per trade. Select highest count relative to median. Trade size is a proxy only. No price breakout, direction or seller-absorption condition.",
+  "utc_persistence": "Rolling time-of-day persistence. For each pair use the previous 28 days' same UTC decision slot, entry open after 1h and exit open 12h later. Require at least 19 positive gross returns and median gross return strictly above 0.41 percent. Rank by median. Recompute from known past only, no reverse selection of hours or pairs.",
+  "execution": "100 simulated USDT per path, no cash flows, one long. Reuse the original volatility budget, 20 USDT and 20 percent cash maximum debit, 10 USDT reserve, prior hour 0.1 percent turnover cap, min 5 or symbol minimum, max 25 per fill, 4 daily fills and 2 daily fee entry caps. Preserve high-low-close net liquidation risk ordering, permanent 3 percent daily and 8 percent peak locks and split exits. Require sale feasibility after 10 percent lower reference before buying. Round quantities down, fees up. Reject or retry unfillable orders. Reject unresolved open positions. Mark open positions net of modeled exit and track every calendar day.",
+  "cost": "Four cases per path. Assume per side 2 bp half spread, 3 bp impact and 5 bp slippage in price once plus 10 bp commission. Stress doubles every component. Commission in quote both sides or base on purchase and quote on sale. Quantize base fees using baseCommissionPrecision, carry unsellable buy remnants separately by asset at zero liquidation credit and report the amounts. Include the same conventions for each passive control. Delay is in timestamps. No DEX gas, leverage, external flows or unsupported discounts. Actual depth, order failure, settlement and costs remain unverified. A base fee is not also debited in quote.",
+  "statistics": "Net geometric daily growth on whole-account equity including idle days. Simple daily zero-rate annualized Sharpe with sample SD and sqrt(365), net profit factor, intrabar maximum drawdown, wins, closes, cash and six individual 20 USDT capped holds from second open to terminal net liquidation. One-sided 95 percent circular block lower daily bounds with 7 and 30 day blocks using 20000 repetitions, seed 20261228 and comparison count 352 (280 previous plus 3 models x 3 paths x 4 costs x 2 blocks). Missing metrics cannot pass.",
+  "gate": "Each model must pass independently on reserved and continuous paths in all four cases. Require positive geometric growth above cash, beat all six holds, PF >= 1.5, at least 100 closed cycles, max DD <= 10 percent, no lock or open trade, and both adjusted bounds strictly positive. Dust is disclosed and never credited. Historical success cannot establish durable profit. Require independent review, actual same-venue settlement with all residuals reconciled and at least 90 qualified prospective days. Financial NO-GO, real execution DISABLED and authorized capital zero. No Toobit inference."
+}
