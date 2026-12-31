@@ -1,0 +1,12 @@
+{
+  "id": "ARZ-BTC-TEN-20261231-V1",
+  "plan": "ccbda59",
+  "implementation": "1181609",
+  "plan_sha256": "1d576940eb9254a909a1062ba683fa07ac13c7f87e15ab0ee140acc52b0843f9",
+  "engine_sha256": "4ba7345345a6b1c334cc0cdbb17ae277a91d25eadc50e26d1a46729708b9b715",
+  "implementation_sha256": "99d7d08ae96b29142fa31af791b1e38eae48bcf611997ea454b9dca68a8dd7fa",
+  "source": "Binance public Spot monthly 1h BTCUSDT archives and published checksums. Preserve archives outside Git with UTC manifests.",
+  "development_index_sha256": "c1d6c09f1836ae46551202002da0694aaf646b77123eb0a4b14e7c64161f61c9",
+  "development_report_sha256": "0dcda7d4c5ec4dccbc4fee5f4136480989766463f813743ef34c587f93666078",
+  "development_result": "123 days, 87 paths, 0 passes. No ensemble entry. Keep all ten signals and seven-vote threshold fixed. No refit or new variant."
+}
