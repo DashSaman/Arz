@@ -1,0 +1,23 @@
+{
+  "id": "ARZ-SPOT-RESIDUAL-ROTATION-20261231-V1",
+  "parent": "bbe1517c79b8120f2fac59017055af9bfc2eff01",
+  "engine_sha256": "4ba7345345a6b1c334cc0cdbb17ae277a91d25eadc50e26d1a46729708b9b715",
+  "known_index_sha256": "f074608a6ddff30834762bd6769a26d32c8e126932b4e21888a6678c372bcaec",
+  "symbols": [
+    "AAVEUSDT",
+    "ALGOUSDT",
+    "FILUSDT",
+    "GRTUSDT",
+    "ICPUSDT",
+    "VETUSDT"
+  ],
+  "models": [
+    "fast",
+    "slow"
+  ],
+  "hypothesis": "Asset-specific volatility may expand on the upside before price discovery is complete. Does buying the strongest expansion after subtracting the common hourly move outperform buying the weakest expansion among the same eligible assets? This contrasts residual variance shifts, not momentum divided by volatility. Slow is a matched negative control only.",
+  "scope": "Binance Spot 1h. Acquire public monthly archives with SHA-256 for May through December 2023 only after registration. May warm-up, June through December 2023 sealed earlier test, January 2024 through November 2026 previously consumed context, plus an uninterrupted June 2023 through November 2026 replay. Freeze code before scoring any results. The earlier sample is unseen for these files, backward in calendar time and subject to survival and regime overlap. No independent or prospective claim. No replacements, no tuning. Missing or untraded hours invalidate affected paths. Keep the known context runnable on its own with January 2024 warm-up if earlier history fails.",
+  "signal": "At 00/06/12/18 UTC use 193 completed hourly closes and compute 192 simple hourly returns by symbol. Subtract the cross-sectional median at each hour. Sum squared residuals over the latest 24 hours (R) and disjoint preceding 168 hours (B). Require B > 0, 7R > B, sum of positive squared residuals strictly more than twice the negative sum in the 24h block, and positive own 24h close change. With at least two qualifiers, fast selects maximum 7R/B and slow minimum. Alphabetical ties, abstain if all scores equal. No future bars, no symbol substitutions.",
+  "execution": "Reuse the pinned participation engine and retained filters. Buy at the open one full hour later, hold 12 hours unless an earlier risk exit is due, retry restricted sales. 100 virtual USDT, reserve 10, volatility-sized purchase up to 20 and 20% of cash, no leverage or outside cash. Hourly high-low-close liquidation marks, 3% daily and 8% peak permanent locks. No forced close. Base purchase fee remnants segregated at no liquidation credit, disclose terminal gross sensitivity. Assumptions per leg in basis points: 10 commission, 2 half spread, 3 impact, 5 slippage. Quote or base on buy, quote on sell, normal and doubled. Prior hourly turnover cap 1000 ppm. Fast only also tests 2h delay, 1 ppm liquidity, both on early and continuous Q1. Passive controls at matching delay have no capacity restriction. No verified book, settlement or actual charges.",
+  "inference": "Two choices x three spans x four cases plus six fast stress paths, two block lengths and 934 earlier comparisons = 994. Circular bootstrap 20000 draws, one-sided 0.05/994, 7 and 30 day blocks, disclose coarse order statistic. Compare both accounts with identical initial cash and scheduled opportunity set. Shared-mark panels, no resets. Require fast to strictly beat slow and pass each screen in all spans and all four cases. Extra diagnostic failures veto. Require growth above zero, cash and each of six 20-USDT capped passive accounts, >=100 closes, PF >=1.5, drawdown <=10%, flat, no lock, both adjusted lower bounds positive. All attempts disclosed. No promotion from historical evidence. Separate review, new ID and >=90 qualified days remain necessary. No live or paper activation, Toobit inference or capital."
+}
