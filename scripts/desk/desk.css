@@ -170,6 +170,11 @@ dialog iframe{height:65vh;width:100%;border:0;border-radius:8px}
 dialog details{margin:12px 0;cursor:pointer}
 dialog code{font:11px var(--mono);display:block;overflow-wrap:anywhere;direction:ltr;text-align:left;padding:6px;color:#c9b993}
 dialog dl{display:grid;gap:5px}
+.coverage-strip{display:block;width:100%;height:10px;margin:12px 0;border-radius:4px;direction:ltr}
+.goal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.goal label{font-size:12px;color:#ccc9c3}
+.goal input{display:block;width:100%;min-width:0;background:#111114;border:1px solid #625847;color:var(--gold);padding:7px 4px;margin-top:5px;border-radius:5px;font:13px var(--mono);direction:ltr}
+dialog dl dd{flex-shrink:0;max-width:52%;white-space:normal}
 dialog dl>div{display:flex;justify-content:space-between;gap:8px;padding:7px;background:#202023;border-radius:5px}
 dialog dl dt,dialog dl dd{font-size:13px}
 dialog .graph svg.chart{height:48vh}

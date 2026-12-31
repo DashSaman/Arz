@@ -144,7 +144,7 @@ function headline() {
   return `<div class="id">${logo}<div><h1><strong>Arz</strong><span>${tr('Trading Desk','میز معاملات')}</span></h1>
    <div class="meta"><b><span class="light"></span>${tr('OFFLINE REPLAY','بازپخش آفلاین')}</b><i></i>BASE · SPOT<i></i>
     <span class="net">${iso(selected.start+cursor*14400)} UTC</span></div></div></div>
-   <div class="tools"><span class="tag">${icon('lock')}${tr('Live disabled','اجرای واقعی غیرفعال')}</span>
+   <div class="tools"><button class="tag" data-action="readiness">${icon('lock')}${tr('Live disabled','اجرای واقعی غیرفعال')}</button>
     <button data-action="sources">${icon('info')}${tr('Sources','منابع')}</button>
     <button data-action="lang">${fa?'English':'فارسی'}</button></div>
    <div class="balance"><small>${tr('SIMULATED NET P&L · USD','سود خالص شبیه‌سازی‌ شده · دلار')}</small>
@@ -185,7 +185,7 @@ function flow(){
     }),slots.length,40,'preserveAspectRatio="none"')}
     <div class="dates"><small>${date(from)}</small><small>${tr('Observation lag · gaps visible','تأخیر دریافت و شکاف‌ها')}</small><small>${date(last(slots)+14400)}</small></div></div>
     <dl>${pairs([[tr('Source events','رخداد منبع'),j.observed_diagnostic_slots],[tr('Paper days','روز معتبر'),j.paper_qualified_days+'/90'],
-    [tr('Actual P&L','سود واقعی'),tr('Unknown','نامعلوم')],[tr('Decision','تصمیم'),'<span class="bad">NO-GO</span>']])}</dl>`;
+    [tr('Actual P&L','سود واقعی'),tr('Unknown','نامعلوم')],[tr('Decision','تصمیم'),'<button data-action="readiness" class="bad">NO-GO ↗</button>']])}</dl>`;
 }
 const pairs = rows => rows.map(([l,v])=>`<div><dt>${l}</dt><dd><bdi>${v}</bdi></dd></div>`).join('');
 function graph(n) {
@@ -415,11 +415,75 @@ function study(){
     <bdi>${r.multiplier}×</bdi><bdi class="${color(r.net_account_return_pct)}">${pct(r.net_account_return_pct,3)}</bdi><bdi>${r.closed_cycles} ${tr('closed','بسته')}</bdi></button>`).join('')+
    '<p>'+tr('Rejected. The full trend account was stuck below the minimum order in the final 200 marks. The independently started filter lost money. No untouched period or actual cost confirmation.','رد شد. موجودی باز حساب روند پیوسته در ۲۰۰ مشاهدهٔ آخر زیر حداقل سفارش ماند. فیلتر با شروع جداگانه زیان داد. دورهٔ دست‌نخورده یا سند هزینهٔ واقعی نداریم.')+'</p>');
 }
+function readiness(){
+  const e=d.fourHour;
+  const stats=[
+    [tr('No saved request','بدون درخواست ثبت‌شده'),e.no_capture,'#837b75'],
+    [tr('Request without a complete pair','درخواست بدون جفت کامل'),e.unpaired,red],
+    [tr('Complete, outside one hour','کامل، پس از مهلت یک ساعت'),e.late,'#bc9358'],
+    [tr('Both received within one hour','هر دو در مهلت یک ساعت'),c.both_assets_operationally_timely_1h_bars,gold]
+  ];
+  let x=0;
+  const strip=stats.map(([,n,col])=>{
+    const piece=`<rect x="${x}" y="0" height="9" width="${n}" fill="${col}"/>`;
+    x+=n;
+    return piece;
+  }).join('');
+  const controls=[
+    [tr('Longest sequence / S0 warm-up','بلندترین زنجیره / نیاز S0'),c.longest_complete_consecutive_bars+' / '+c.required_contiguous_warmup_bars],
+    [tr('Qualified days · general minimum','روز معتبر · حداقل عمومی'),j.paper_qualified_days+' / 90'],
+    [tr('Qualified closed trades · general minimum','معاملات بستهٔ معتبر · حداقل عمومی'),'0 / 100'],
+    [tr('Toobit Spot · verified all-in cost','هزینهٔ کامل و مستند توبیت اسپات'),tr('Unknown','نامعلوم')],
+    [tr('Authorized capital','سرمایهٔ مجاز'),'$'+num(j.real_capital_authorized_usd)]
+  ];
+  popup(tr('Why execution is disabled','چرا اجرا غیرفعال است؟'),`
+    <h3>Base · ${c.expected_4h_slots} × 4H</h3>
+    <svg class="coverage-strip" aria-hidden="true" viewBox="0 0 ${x} 9" preserveAspectRatio="none">${strip}</svg>
+    <dl>${pairs(stats.map(([k,n,col])=>[`<span style="color:${col}">●</span> ${k}`,n]))}</dl>
+    <p>${tr('A missing capture gives no price. An empty response cannot establish inactivity or an outage. Only source diagnostics were logged.','از شکاف نمی‌توان قیمت استخراج کرد. پاسخ خالی علت را مشخص نمی‌کند. دفتر فقط مشاهدات منبع را ثبت کرده است.')}</p>
+    <dl>${pairs(controls)}</dl>
+    <p>${tr('H3 requires 200 closes and H4 requires 180 days. Independent same-venue history, settlements, technical review and a new prospective journal are missing. Replays earn no paper days.','حداقل H3 برابر ۲۰۰ معاملهٔ بسته و حداقل H4 برابر ۱۸۰ روز است. تاریخچهٔ مستقل و تسویه‌های همان بازار، بازبینی فنی و دفتر آینده‌نگر تازه لازم است. بازپخش روز معتبر تولید نمی‌کند.')}</p>
+    <h3>${tr('Four-hour range · WETH/USDC','دامنهٔ چهارساعته · WETH/USDC')}</h3>
+    <p>${tr('Most optimistic single trip in this sample. Buying the low and selling the high assumes an unknown sequence and perfect fills.','خوش‌بینانه‌ترین رفت‌وبرگشت در نمونه. ترتیب کف و سقف معلوم نیست و فرض اجرای کامل در این دو قیمت قابل اتکا نیست.')}</p>
+    <dl>${pairs([
+      [tr('Start UTC','شروع UTC'),iso(e.best_start)],
+      [tr('Full balance · zero cost','کل موجودی · بدون هزینه'),pct(100*(e.gross_multiple-1),3)],
+      [tr('$20 of $100 · modeled 1× / 2×','۲۰ دلار از ۱۰۰ دلار · هزینهٔ ۱ و ۲ برابر'),e.oracle_account_pct.map(v=>pct(v,3)).join(' / ')],
+      [tr('Cash reserve','ذخیرهٔ نقدی'),'$'+num(e.reserve)],
+      [tr('Daily fills before entry lock','تعداد اجرا تا توقف ورود روزانه'),e.fills_before_entry_lock]
+    ])}</dl>
+    <p>${tr('A $10 balance leaves nothing to trade. This range says nothing about missing intervals, repeated trades or other venues.','از ۱۰ دلار موجودی چیزی برای معامله نمی‌ماند. این دامنه دربارهٔ بازه‌های مفقود، معاملات متوالی یا بازارهای دیگر نتیجه‌ای نمی‌دهد.')}</p>
+    ${e.matches_frozen_sample?'':'<p>'+tr('Archive changed. Descriptive only.','آرشیو تغییر کرده است. فقط توصیفی.')+'</p>'}
+    <h3>${tr('Four-hour target · arithmetic only','هدف چهارساعته · فقط محاسبه')}</h3>
+    <div class="goal">
+      <label>${tr('Start ($)','شروع ($)')}<input id="principal" type="number" min="0.01" max="1000000000" step="0.01" value="10"></label>
+      <label>${tr('End ($)','پایان ($)')}<input id="target" type="number" min="0.01" max="1000000000" step="0.01" value="1000"></label>
+      <label>${tr('Round trips','رفت‌وبرگشت')}<input id="cycles" type="number" min="1" max="1000000" step="1" value="360"></label>
+    </div>
+    <dl id="required" aria-live="polite"></dl>
+    <p>${tr('Assumes sequential trips and reinvestment of the entire balance after costs. Changing these inputs cannot change the strategy or authorize orders.','این حساب فرض می‌کند همهٔ معاملات پشت سر هم انجام شوند و کل مانده پس از هزینه‌ها دوباره سرمایه‌گذاری شود. تغییر اعداد بر استراتژی یا مجوز سفارش اثری ندارد.')}</p>
+    <button class="pill" data-action="sources">${tr('Evidence & limits','شواهد و محدودیت‌ها')}</button>`);
+  const fields=Array.from(modal.querySelectorAll('.goal input'));
+  function calculate(){
+    const [start,end,n]=fields.map(x=>x.valueAsNumber);
+    if(fields.some(x=>!x.validity.valid || !Number.isFinite(x.valueAsNumber))){
+      $('#required').textContent=tr('Enter positive amounts and a whole number of trips.','مبلغ‌های مثبت و تعداد صحیح رفت‌وبرگشت لازم است.');
+      return;
+    }
+    $('#required').innerHTML=pairs([
+      [tr('Required multiple','ضریب لازم'),num(end/start,2)+'×'],
+      [tr('Net per trip · whole account','خالص هر بار · کل حساب'),pct(100*Math.expm1(Math.log(end/start)/n),4)],
+      [tr('Mean seconds per trip','میانگین ثانیه برای هر بار'),num(14400/n,2)]
+    ]);
+  }
+  fields.forEach(x=>x.addEventListener('input',calculate));
+  calculate();
+}
 function sources(){
   popup(tr('Evidence & limits','شواهد و محدودیت‌ها'),`<p>${tr('Research only. Retained 4h Uniswap V3 observations on Base are distinct from the earlier WETH/USDC simulations. No executable quotes, live orders, wallet or verified Toobit fees.','فقط پژوهش. کندل‌های ذخیره‌شدهٔ چهارساعتهٔ یونی‌سواپ روی بیس متعلق به دوره‌ای پس از شبیه‌سازی WETH/USDC هستند. قیمت قابل اجرا، سفارش واقعی، کیف پول و کارمزد تأییدشدهٔ توبیت نداریم.')}</p>
    <p>${tr('1× models 5 bps commission, 10 bps slippage and $0.01 gas per leg. 2× doubles all three. Gas scenarios vary gas only. Actual equity and P&L are unknown.','فرض پایه در هر اجرا ۰٫۰۵٪ کارمزد، ۰٫۱٪ لغزش و ۰٫۰۱ دلار شبکه است. در حالت دوبرابر هر سه هزینه دو برابر می‌شوند. سناریوی شبکه فقط هزینهٔ شبکه را تغییر می‌دهد. ارزش و سود حساب واقعی نامعلوم‌اند.')}</p>
    <p>${tr('Rankings cover the entire selected period. DD is measured on closing marks, with available fill references also checked for the filter. Account playback shows completed closes only. Circles mark simulated entries and dots mark exits.','رتبه‌بندی برای کل بازه است. افت روی ارزش پایان کندل محاسبه شده و برای فیلتر قیمت‌های اجرای در دسترس هم بررسی می‌شوند. پخش حساب تا پایان هر کندل پیش می‌رود. حلقه‌ها ورود و نقطه‌ها خروج شبیه‌سازی‌شده‌اند.')}</p>
-   <details><summary>SHA-256</summary>${[['Base archive',c.source_manifest_canonical_filename_and_sha256_list_sha256],['Ledger',d.ledgerHash],['Protocol',d.screen.protocol_sha256],['Journal',j.chain_tip_sha256]].map(([k,v])=>'<p>'+k+'</p><code>'+v+'</code>').join('')}</details>
+   <details><summary>SHA-256</summary>${[['Base archive',c.source_manifest_canonical_filename_and_sha256_list_sha256],['Ledger',d.ledgerHash],['Protocol',d.screen.protocol_sha256],['4H',d.fourHour.protocol_sha256],['Journal',j.chain_tip_sha256]].map(([k,v])=>'<p>'+k+'</p><code>'+v+'</code>').join('')}</details>
    <button class="pill" data-action="study">${tr('Review filter','نتیجهٔ فیلتر')}</button> <button class="pill" data-action="legacy">V5</button>`);
 }
 
@@ -473,6 +537,7 @@ document.addEventListener('click',e=>{
   }
   if(action==='lang'){fa=!fa;render()}
   if(action==='sources')sources();
+  if(action==='readiness')readiness();
   if(action==='study')study();
   if(action==='metrics')details(selected);
   if(action==='legacy'){

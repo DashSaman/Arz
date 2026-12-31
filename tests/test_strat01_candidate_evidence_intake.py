@@ -59,7 +59,7 @@ class SyntheticNegative:
             self.p[label]={"phase":phase,"start_utc":utc(s),"end_utc":utc(e),"cycles":[
                 {"id":cycle,"buy_quote_id":refs[0],"sell_quote_id":refs[1]}],"days":days}
         self.p["paper_journal"]["paper_registration"]={"registered_utc":utc(end+m.DAY),
-            "historical_reviewed_utc":utc(end),"oos_ledger_sha256":None,
+            "historical_reviewed_utc":utc(end+timedelta(seconds=30)),"oos_ledger_sha256":None,
             "historical_review_receipt_sha256":self.proof("synthetic_oos_review"),
             "paper_registration_receipt_sha256":self.proof("synthetic_paper_registration")}
         self.p["independent_review"]={"reviewer_id":"SYNTHETIC_SELF_ATTESTATION","reviewed_utc":utc(pe+m.DAY),
@@ -224,6 +224,79 @@ class TestIntake(unittest.TestCase):
     def test_fake_review_pass_extra_field_rejected(self):
         self.fixture.p["independent_review"]["approved"]=True
         self.rejected("INVALID_REVIEW_SCHEMA")
+
+    def test_idle_cash_day_cannot_have_a_fictitious_range(self):
+        self.fixture.p["paper_journal"]["days"][1]["base"]["high"]="1000"
+        self.rejected("UNEXPLAINED_FLAT_DAY_RANGE")
+
+    def test_review_cannot_precede_the_last_observed_oos_close(self):
+        p=self.fixture.p
+        p["paper_journal"]["paper_registration"]["historical_reviewed_utc"]=p["protocol"]["oos_end"]
+        self.rejected("PAPER_PREREQUISITE_REVIEW_CHRONOLOGY")
+
+    def test_second_exit_cannot_hide_intraday_cash_trough(self):
+        p=self.fixture.p
+        quotes=p["native_source"]["records"]
+        second=deepcopy(quotes[:2])
+        for q in second:
+            q["cycle_id"]="OOS-second"
+            q["id"]+="-second"
+            q["source_sha256"]=self.fixture.proof(q["id"])
+            for key in ("signal_utc","observed_utc"):
+                q[key]=utc(m.utc(q[key])+timedelta(hours=2))
+        second[1]["notional"]="21.2"
+        quotes[2:2]=second
+        ledger=p["oos_ledger"]
+        ledger["cycles"].append({"id":"OOS-second","buy_quote_id":second[0]["id"],"sell_quote_id":second[1]["id"]})
+        for k,balance in (("base","99.8"),("stress","99.4")):
+            ledger["days"][0][k].update(low=balance,close=balance)
+        self.rejected("INTRADAY_SETTLEMENT_OUTSIDE_RANGE")
+
+    def overnight(self):
+        p=self.fixture.p
+        days=p["paper_journal"]["days"]
+        end=m.utc(days[1]["day_utc"])
+        sell=p["native_source"]["records"][3]
+        sell.update(signal_utc=utc(end+timedelta(seconds=30)),
+                    observed_utc=utc(end+timedelta(seconds=90)))
+        for key,value in (("base","99.9"),("stress","99.8")):
+            days[0][key].update(close=value,low=value)
+            days[1][key]["high"]=value
+        return days[0]
+
+    def test_open_inventory_needs_native_price(self):
+        self.overnight()
+        self.rejected("MISSING_OR_UNEXPECTED_INVENTORY_MARK")
+
+    def add_mark(self):
+        day=self.overnight()
+        day["inventory_mark"]={"observed_utc":self.fixture.p["paper_journal"]["days"][1]["day_utc"],
+                               "price_quote_per_base":"20","source_sha256":self.fixture.proof("mark")}
+        return day
+
+    def test_overnight_reconciles_both_costs_without_day_credit(self):
+        self.add_mark()
+        self.fixture.write()
+        output=m.intake(self.fixture.root)
+        self.assertEqual(output["qualified_prospective_days"],0)
+        for key in ("base","stress"):
+            diag=output["paper_diagnostics"][key]
+            self.assertEqual(diag["marked_inventory_days"],1)
+            self.assertEqual(diag["flat_inactive_days"],118)
+
+    def test_unreconciled_held_stress_mark_rejected(self):
+        self.add_mark()["stress"]["close"]="99.9"
+        self.rejected("INVENTORY_MARK_RECONCILIATION")
+
+    def test_repeated_mark_source_rejected(self):
+        day=self.add_mark()
+        day["inventory_mark"]["source_sha256"]=day["source_receipt_sha256"]
+        self.rejected("REUSED_INVENTORY_RECEIPT")
+
+    def test_late_inventory_mark_rejected(self):
+        day=self.add_mark()
+        day["inventory_mark"]["observed_utc"]=day["first_seen_utc"]
+        self.rejected("INVALID_INVENTORY_MARK_CLOCK")
 
     def test_missing_proof_bytes_rejected(self):
         h=self.fixture.p["protocol"]["registration_receipt_sha256"]

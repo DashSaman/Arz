@@ -138,6 +138,7 @@ def leg(legdata,symbol,base,quote,side,mode):
     require(ise<=bs<=ise+MAX_RULE_AGE_MS and be-st<=MAX_RULE_AGE_MS,"STALE_OR_FUTURE_MARKET_RULES")
     require(type(book) is dict and (set(book)=={"t","b","a"} or set(book)=={"t","b","a","s"} and book["s"]==symbol),"DEPTH_RESPONSE_SCHEMA_OR_SYMBOL")
     bt=venue_time(book["t"]);require(0<=be-bt<=MAX_DEPTH_AGE_MS,"STALE_OR_FUTURE_BOOK")
+    require(bt>=ise,"BOOK_PREDATES_OBSERVED_RULES")
     if disabled is not None and disabled!=(0,0):require(not disabled[0]<=bt<=disabled[1],"MARKET_ORDERS_DISABLED_AT_BOOK_TIME")
     model=make_book(rules,book["b"],book["a"])
     signal=legdata["signal"]
@@ -171,10 +172,16 @@ def assess(e):
         require(a["strategy_sha256"]==z["strategy_sha256"] and a["bar_closed_ms"]<z["bar_closed_ms"] and b["book_received_ms"]<=z["first_seen_ms"]
                 and b["book_matching_time_ms"]<s["book_matching_time_ms"] and b["book_body_sha256"]!=s["book_body_sha256"],"NONCAUSAL_OR_STRATEGY_MISMATCHED_SELL")
     scenarios=[]
-    for name,rate,fee_asset in (("APPROVED_API_PUBLISHED_TAKER_QUOTE_FEE_HYPOTHESIS",Fraction(1,1000),"QUOTE"),
-                               ("APPROVED_API_PUBLISHED_TAKER_BUY_BASE_FEE_HYPOTHESIS",Fraction(1,1000),"BASE"),("DOUBLE_MODELED_API_TAKER_FEE_ONLY_QUOTE",Fraction(1,500),"QUOTE"),
-                               ("DOUBLE_MODELED_API_TAKER_FEE_ONLY_BUY_BASE",Fraction(1,500),"BASE"),("MANUAL_PROMOTIONAL_ZERO_FEE_SENSITIVITY_NOT_API",Fraction(0),"QUOTE")):
-        try:scenario=paired_taker(buy,sell,budget,rate,rate,fee_asset);scenario["status"]="CONDITIONAL_ONLY"
+    modes=[("APPROVED_API_PUBLISHED_TAKER_QUOTE_FEE_HYPOTHESIS",Fraction(1,1000),"QUOTE"),
+           ("APPROVED_API_PUBLISHED_TAKER_BUY_BASE_FEE_HYPOTHESIS",Fraction(1,1000),"BASE"),
+           ("DOUBLE_MODELED_API_TAKER_FEE_ONLY_QUOTE",Fraction(1,500),"QUOTE"),
+           ("DOUBLE_MODELED_API_TAKER_FEE_ONLY_BUY_BASE",Fraction(1,500),"BASE")]
+    combinations=[(name,rate,asset,"QUOTE") for name,rate,asset in modes]
+    combinations.extend(("HYPOTHETICAL_SELL_BASE_BUY_"+asset+"_"+str(rate*10000)+"BPS",
+                         rate,asset,"BASE") for _,rate,asset in modes)
+    combinations.append(("MANUAL_PROMOTIONAL_ZERO_FEE_SENSITIVITY_NOT_API",Fraction(0),"QUOTE","QUOTE"))
+    for name,rate,fee_asset,sell_asset in combinations:
+        try:scenario=paired_taker(buy,sell,budget,rate,rate,fee_asset,sell_asset);scenario["status"]="CONDITIONAL_ONLY"
         except ModelError as exc:scenario={"status":"UNMODELABLE_BASIC_FILTER_DEPTH_OR_BUDGET","reason":str(exc),"net_after_all_costs":None,"fill_verified":False}
         scenarios.append({"name":name,**scenario})
     return {"schema":"ARZ_TOOBIT_SPOT_BOOK_DIAGNOSTIC_RESULT_V1","classification":"OFFLINE_SCHEMA_EVIDENCE_AND_HYPOTHETICAL_BOOK_WALK_NOT_TRADING",

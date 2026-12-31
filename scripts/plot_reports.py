@@ -97,6 +97,42 @@ def _paired_series(folder, coverage):
     return [pairs[t] for t in sorted(pairs)], [r["closed_bar_start"] for r in manifest]
 
 
+def four_hour_evidence(root, bars, requested, coverage):
+    """Bound a single WETH trip, without claiming an executable OHLC path."""
+    import json
+    from arz.accounting import Portfolio
+    from arz.config import Config
+    from scripts.strat01_trend_confirmation import read_pin
+
+    pin = "0aa32aab542e5044db7c92544901323f44d464e5f532e20993bdd026ab783186"
+    protocol = json.loads(read_pin(root / "research/strat01/2026-12-31-four-hour-feasibility.json", pin))
+    cfg = Config.from_dict(json.loads(read_pin(root / "configs/research.json", protocol["research_config_sha256"])))
+    captures = set(requested)
+    if (cfg.pool != coverage["markets"]["WETH"]["pool_address"] or cfg.interval_s != coverage["bar_seconds"]
+            or not bars or not {row[0] for row in bars} <= captures
+            or len(captures) > coverage["expected_4h_slots"] or None in captures):
+        raise ValueError("Invalid WETH sample or grid")
+    t, eth, _, _ = max(bars, key=lambda row: row[1][1] / row[1][2])
+    high, low = eth[1:3]
+    returns = []
+    for k in (1, 2):
+        account = Portfolio(cfg.initial_capital)
+        slip, fee, gas = k * cfg.slippage_bps / 10000, k * cfg.fee_bps / 10000, k * cfg.gas_usd
+        account.buy(cfg.target_order, low * (1 + slip), fee, gas)
+        account.sell(account.units, high * (1 - slip), fee, gas)
+        returns.append(100 * (account.cash / cfg.initial_capital - 1))
+    return {
+        "protocol_sha256": pin,
+        "matches_frozen_sample": coverage["source_manifest_canonical_filename_and_sha256_list_sha256"]
+                                 == protocol["archive_manifest_sha256"],
+        "no_capture": coverage["expected_4h_slots"] - len(captures),
+        "unpaired": len(captures) - len(bars),
+        "late": sum(not row[3] for row in bars),
+        "best_start": t, "gross_multiple": high / low, "oracle_account_pct": returns,
+        "reserve": cfg.reserve, "fills_before_entry_lock": cfg.max_trades_day,
+    }
+
+
 def desk_snapshot(root):
     """Join views of separately dated research evidence without aligning their prices."""
     import hashlib
@@ -142,6 +178,7 @@ def desk_snapshot(root):
         })
     screen = confirmation.run(root)
     return {"accounts": accounts, "screen": screen, "bars": bars, "requested": requested, "previous": previous,
+            "fourHour": four_hour_evidence(root, bars, requested, archive),
             "coverage": archive, "journal": journal, "ledgerHash": result["source_summary_sha256"]}
 
 
@@ -157,6 +194,7 @@ def desk_html(snapshot, lang="fa"):
         raise ValueError("Invalid research classification")
     if (journal["financial_decision"] != "NO-GO" or journal["live_trading"] != "DISABLED"
             or journal["real_capital_authorized_usd"] != 0 or journal["actual_fills"] != 0
+            or journal["hypothetical_fills"] != 0 or journal["execution_costs_verified"] is not False
             or journal["pnl_usdc"] is not None or journal["paper_qualified_days"] != 0):
         raise ValueError("The offline desk cannot display a promoted record")
     assets = Path(__file__).with_name("desk")

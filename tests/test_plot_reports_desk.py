@@ -40,6 +40,25 @@ class DeskTests(unittest.TestCase):
                 self.assertTrue(volume >= 0 and lag >= 0)
         self.assertLess(max(x["end"] for x in s["accounts"]), min(starts))
 
+    def test_four_hour_envelope_is_not_a_tradable_return(self):
+        from decimal import Decimal
+        s = self.snapshot
+        e, coverage = s["fourHour"], s["coverage"]
+        gross = max(Decimal(str(eth[1])) / Decimal(str(eth[2])) for _, eth, _, _ in s["bars"])
+        self.assertAlmostEqual(e["gross_multiple"], float(gross))
+        for k, modeled in enumerate(e["oracle_account_pct"], 1):
+            slip, fee = Decimal(k)/1000, Decimal(k)/2000
+            delta = 20 * (gross*(1-slip)*(1-fee)/(1+slip) - 1-fee) - Decimal(k)/50
+            self.assertAlmostEqual(modeled, float(delta), places=11)
+        self.assertEqual(e["no_capture"] + e["unpaired"], coverage["missing_expected_slots"])
+        self.assertEqual(len(s["bars"]) - e["late"], coverage["both_assets_operationally_timely_1h_bars"])
+        self.assertEqual(e["reserve"], 10)
+        if e["matches_frozen_sample"]:
+            self.assertEqual(e["best_start"], 1796472000)
+            self.assertAlmostEqual(e["gross_multiple"], 1.150956079516922)
+        later = dict(coverage, source_manifest_canonical_filename_and_sha256_list_sha256="0"*64)
+        self.assertFalse(plots.four_hour_evidence(ROOT, s["bars"], s["requested"], later)["matches_frozen_sample"])
+
     def test_every_saved_scenario_reconciles(self):
         accounts = self.snapshot["accounts"]
         self.assertEqual(len(accounts), 24)
@@ -87,6 +106,7 @@ class DeskTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             plots.desk_html(data)
         for key, value in (("live_trading", "ENABLED"), ("pnl_usdc", 0), ("actual_fills", 1),
+                           ("hypothetical_fills", 1), ("execution_costs_verified", True),
                            ("real_capital_authorized_usd", 100), ("financial_decision", "GO")):
             data = copy.deepcopy(self.snapshot)
             data["journal"][key] = value

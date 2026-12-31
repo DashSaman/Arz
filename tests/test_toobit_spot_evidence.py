@@ -71,6 +71,47 @@ class Cases(unittest.TestCase):
         out=m.assess(evidence()); self.assertTrue(out["double_fee_only_not_double_all_in_cost"])
         self.assertEqual(out["scenarios"][2]["rate_buy_fraction"],"1/500");self.assertFalse(out["compound_profit_verified"])
 
+    def test_sell_base_fee_reserved_before_walking_bids(self):
+        result=m.assess(causal())
+        alternatives=[s for s in result["scenarios"] if s.get("sell_fee_asset_assumption")=="BASE"]
+        self.assertEqual(len(alternatives),4)
+        for s in alternatives:
+            bought=Fraction(s["buy"]["quoted_shadow_base_after_assumed_buy_fee"]["fraction"])
+            sold=Fraction(s["sell"]["filled_base_quantity_assumed"]["fraction"])
+            paid=Fraction(s["sell"]["modeled_base_commission"]["fraction"])
+            residual=Fraction(s["remaining_base_dust_unvalued"]["fraction"])
+            self.assertEqual(bought,sold+paid+residual)
+            self.assertEqual(sold,Fraction(8,1000))
+            self.assertEqual(paid,sold*Fraction(s["rate_sell_fraction"]))
+            self.assertEqual(s["sell"]["modeled_quote_commission"]["fraction"],"0")
+            self.assertIsNone(s["net_after_all_costs"])
+
+    def test_sell_fee_reserve_rejects_below_minimum(self):
+        e=causal()
+        update(e,"rules",lambda x:fs(2)(x).update(minNotional="16"),side="sell")
+        out=m.assess(e)
+        self.assertEqual(out["scenarios"][0]["status"],"CONDITIONAL_ONLY")
+        rows=[s for s in out["scenarios"] if "SELL_BASE" in s["name"]]
+        self.assertEqual(len(rows),4)
+        self.assertTrue(all(s["reason"]=="ORDER_NOTIONAL_FILTER_FAIL" for s in rows))
+
+    def test_base_commission_rounds_up_at_sell_precision(self):
+        e=causal()
+        update(e,"rules",lambda doc:doc["symbols"][0].update(baseAssetPrecision="0.0001"),side="sell")
+        scenario=next(row for row in m.assess(e)["scenarios"]
+                      if row["name"]=="HYPOTHETICAL_SELL_BASE_BUY_BASE_10BPS")
+        self.assertEqual(scenario["sell"]["modeled_base_commission"]["fraction"],"1/10000")
+        self.assertEqual(scenario["remaining_base_dust_unvalued"]["fraction"],"891/1000000")
+
+    def test_later_book_must_not_predate_its_rules(self):
+        e=causal()
+        update(e,"book",lambda x:x.update(t=T+60_000))
+        e["buy"]["book"]["request_sent_at_ms"]=T+61000
+        e["buy"]["book"]["response_received_at_ms"]=T+61100
+        e["buy"]["rules"]=art(info(T+60600),m.EXCHANGE,T+60600)
+        with self.assertRaisesRegex(g.ModelError,"BOOK_PREDATES_OBSERVED_RULES"):
+            m.assess(e)
+
     def test_basic_min_notional_filter(self):
         e=evidence();update(e,"rules",lambda x:fs(2)(x).update(minNotional="20"));o=m.assess(e)
         self.assertTrue(all(s["status"].startswith("UNMODELABLE") for s in o["scenarios"]))

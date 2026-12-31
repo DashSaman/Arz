@@ -49,6 +49,28 @@ class ConfirmationTests(unittest.TestCase):
         self.assertFalse(self.screen.confirmed({0: 4.99, 14400: 100, 28800: 100}, 28800, 5))
         self.assertTrue(self.screen.confirmed({0: 5, 14400: 0}, 28800, 5))
 
+    def test_removing_future_observations_preserves_prior_decisions(self):
+        root = Path(__file__).resolve().parents[1] / "reports/backtests"
+
+        def read(stem):
+            with (root / f"full_exploratory_{stem}.csv").open(newline="") as stream:
+                return list(csv.DictReader(stream))
+
+        rows, trend, fills = map(read, ("mean_reversion_equity", "trend_equity", "mean_reversion_fills"))
+        cutoff = next(int(f["ts"]) for f in fills if f["side"] == "sell" and int(f["ts"]) > int(rows[499]["ts"]))
+        prefix = [r for r in rows if int(r["ts"]) <= cutoff]
+        marks = self.screen.checked_marks(prefix, trend[:len(prefix)])
+        old = [f for f in fills if int(f["ts"]) <= cutoff]
+        self.assertLess(len(old), len(fills))
+        for path in self.result["paths"]:
+            if path["window"] != "full_exploratory" or not path["filtered"]:
+                continue
+            short = self.screen.replay(path["window"], prefix, marks, old, self.screen.Config(),
+                                       path["multiplier"], True, 0, False)
+            self.assertEqual(short["curve"], path["curve"][:len(prefix)])
+            for key in ("attempts", "trades"):
+                self.assertEqual(short[key], [row for row in path[key] if row[0] <= cutoff])
+
     def test_independent_growth_and_cash_reconciliation(self):
         self.assertEqual(len(self.result["paths"]), 8)
         for p in self.result["paths"]:
