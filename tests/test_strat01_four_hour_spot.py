@@ -15,6 +15,7 @@ def bars(prices):
 class MinuteTests(unittest.TestCase):
     def test_pins_available_offline(self):
         for path, digest in ((s.PLAN, s.PLAN_SHA), (s.INPUTS, s.INPUTS_SHA), (s.SWITCH_PLAN,s.SWITCH_SHA),
+                             (s.ATTRIBUTION, s.ATTRIBUTION_SHA),
                              (s.FINE_PLAN, s.FINE_PLAN_SHA), (s.FINE_INPUTS, s.FINE_INPUTS_SHA)):
             self.assertTrue(s.pinned(path, digest))
 
@@ -51,6 +52,75 @@ class MinuteTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 s.write(p,{"bad":True})
             self.assertEqual(p.read_bytes(),b"test")
+
+
+class AttributionTests(unittest.TestCase):
+    def test_equivalent_round_trip_cost_and_no_feasible_break_even(self):
+        self.assertIsNone(s.break_even_bps(1, 0))
+        self.assertIsNone(s.break_even_bps(.9999, 1))
+        self.assertEqual(s.break_even_bps(1, 8), 0)
+        # A three-cycle path built from the same 2 bps wedge per leg.
+        self.assertAlmostEqual(s.break_even_bps((10002/9998)**3, 3), 2)
+        for gross, cycles in [(1.2,0), (0,1), (float("nan"),1), (1,-1), (1,True), (True,1)]:
+            with self.subTest(gross=gross, cycles=cycles), self.assertRaises(ValueError):
+                s.break_even_bps(gross, cycles)
+
+    def test_cost_legs_match_independent_decimal_units(self):
+        result = s.balances(120/100 * 85/110, 2)
+        for key, fee, slip in [("gross",0,0), ("fee_only",10,0), ("price_only",0,5),
+                               ("both",10,5), ("double",20,10)]:
+            cash = Decimal(10)
+            for entry, exit_price in [(100,120), (110,85)]:
+                units = cash / entry / (1 + Decimal(slip)/10000) / (1 + Decimal(fee)/10000)
+                cash = units * exit_price * (1 - Decimal(slip)/10000) * (1 - Decimal(fee)/10000)
+            self.assertAlmostEqual(result[key], float(cash), places=12)
+
+    def test_disjoint_counts_do_not_chain_and_no_trade_is_not_a_win(self):
+        seq = bars([100]*481)
+        report = s.attribute_sample(seq, s.measure(seq))
+        self.assertEqual(report["rolling"]["count"], 242)
+        self.assertEqual(report["disjoint"]["count"], 2)
+        self.assertEqual(report["rolling"]["cash_wins"]["gross"], 0)
+        self.assertEqual(report["disjoint"]["cash_and_hold_wins"]["both"], 0)
+        self.assertIsNone(report["continuous"]["break_even_bps"])
+        self.assertEqual(report["last"]["cycles"], 0)
+
+    def test_gross_win_lost_to_friction_and_changed_parent_rejected(self):
+        seq = bars([10000]*19 + list(range(10001,10020)) + [10020]*202)
+        baseline = s.measure(seq)
+        report = s.attribute_sample(seq, baseline)
+        self.assertEqual(report["rolling"]["cash_wins"],
+                         {"gross":1, "price_only":1, "fee_only":0, "both":0, "double":0})
+        self.assertEqual(report["rolling"]["cash_and_hold_wins"]["gross"], 0)
+        for key in ["sma_1x", "sma_2x"]:
+            for section in (baseline["continuous"], baseline["outcomes"][key]):
+                field = key if section is baseline["continuous"] else "last_end"
+                section[field] += .001
+                with self.assertRaises(ValueError):
+                    s.attribute_sample(seq, baseline)
+                section[field] -= .001
+        with self.assertRaises(ValueError):
+            s.attribute_sample(seq[:100]+seq[101:]+seq[-1:], baseline)
+
+    def test_fail_closed_on_different_population_or_unpinned_result(self):
+        seq = bars([100]*240)
+        baseline = s.measure(seq)
+        for key in ("rolling_windows", "disjoint_windows", "last_sma_cycles"):
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                s.attribute_sample(seq, {**baseline, key: baseline[key]+1})
+        baseline["outcomes"]["sma_2x"]["above_start"] += 1
+        with self.assertRaisesRegex(ValueError, "Win count"):
+            s.attribute_sample(seq, baseline)
+        with tempfile.TemporaryDirectory() as work:
+            (Path(work)/"spot-replay.json").write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "digest mismatch"):
+                s.attribution(Path(work))
+
+    def test_all_prefix_decisions_survive_changed_future(self):
+        seq = bars([100 + (17*i) % 31 for i in range(260)])
+        for cut in range(20, len(seq)):
+            changed = seq[:cut] + [b._replace(close=99999, high=99999) for b in seq[cut:]]
+            self.assertEqual(s.decisions(changed)[:cut-19], s.decisions(seq[:cut]))
 
 
 class ChallengeTests(unittest.TestCase):

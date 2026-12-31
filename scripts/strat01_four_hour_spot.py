@@ -27,6 +27,10 @@ FINE_INPUTS = FINE_PLAN.with_name(FINE_PLAN.stem + "-inputs.json")
 FINE_INPUTS_SHA = "2adc62a3636b1d3e49ff083c2286909cee8b19a714af7f7e9338966e21a32c2b"
 SWITCH_PLAN = PLAN.with_name("2026-12-31-four-hour-switch.json")
 SWITCH_SHA = "4a54eaa51e46670cec1efb8e19810ed6dd65f4f7fa07f349aba8d54342bba91b"
+ATTRIBUTION = PLAN.with_name("2026-12-31-four-hour-attribution.json")
+ATTRIBUTION_SHA = "2c9a576e59a53e789a78a6fac0da0ab415407d0486ec5aa7067b4727d89846c5"
+COST_BPS = {"gross": (0, 0), "fee_only": (10, 0), "price_only": (0, 5),
+            "both": (10, 5), "double": (20, 10)}
 START, TARGET, MINUTES, MAX_CYCLES = 10, 18000, 240, 360
 STEP = 60
 SCALE = 10**8
@@ -146,10 +150,79 @@ def replay(seq, rules, start, end):
 
 
 def net(gross, cycles, factor):
-    fee, slip = factor/1000, factor/2000
+    return after_cost(gross, cycles, factor/1000, factor/2000)
+
+
+def after_cost(gross, cycles, fee, slip):
     # On a buy reserve the fee inside the cash budget. Slippage is in the price.
     cost = (1-slip)*(1-fee)/((1+slip)*(1+fee))
     return START * gross * cost**cycles
+
+
+def balances(gross, cycles):
+    """Same entries and exits in every scenario. Fee and price effects compound."""
+    values = {key: after_cost(gross, cycles, fee/10000, slip/10000)
+              for key, (fee, slip) in COST_BPS.items()}
+    if not (values["gross"] >= values["price_only"] >= values["fee_only"]
+            >= values["both"] >= values["double"] >= 0 and math.isfinite(values["gross"])):
+        raise ArithmeticError("Cost scenarios do not reconcile")
+    return values
+
+
+def break_even_bps(gross, cycles):
+    """Single symmetric proportional wedge per leg. No assumed real fee."""
+    if (type(cycles) is not int or cycles < 0 or type(gross) not in (int, float) or not math.isfinite(gross)
+            or gross <= 0 or (cycles == 0 and gross != 1)):
+        raise ValueError("Invalid closed path")
+    if cycles == 0 or gross < 1:
+        return None
+    return 10000 * math.tanh(math.log(gross) / (2 * cycles))
+
+
+def attribute_sample(seq, baseline):
+    """Count strict wins on overlapping starts and a fixed disjoint subset."""
+    if (len(seq) < MINUTES or len(seq) != baseline["minutes"]
+            or any(b.t - a.t != STEP for a, b in zip(seq, seq[1:]))
+            or iso(seq[0].t) != baseline["start_utc"]):
+        raise ValueError("Attribution sample does not match the baseline")
+    rules = decisions(seq)
+    result = {key: {"count": 0, "cash_wins": dict.fromkeys(COST_BPS, 0),
+                    "cash_and_hold_wins": dict.fromkeys(COST_BPS, 0)}
+              for key in ("rolling", "disjoint")}
+    last_start = len(seq) - MINUTES
+    for i in range(last_start + 1):
+        end = i + MINUTES
+        gross, cycles = replay(seq, rules, i, end)
+        sma = balances(gross, cycles)
+        hold = balances(seq[end-1].close / seq[i].open, 1)
+        groups = ("rolling", "disjoint") if i % MINUTES == 0 else ("rolling",)
+        for key in groups:
+            tally = result[key]
+            tally["count"] += 1
+            for case, value in sma.items():
+                if value > START:
+                    tally["cash_wins"][case] += 1
+                    tally["cash_and_hold_wins"][case] += int(value > hold[case])
+
+    for key, start in (("last", last_start), ("continuous", 0)):
+        growth, n = replay(seq, rules, start, len(seq))
+        result[key] = {"cycles": n, "break_even_bps": break_even_bps(growth, n),
+                       "sma": balances(growth, n), "hold": balances(seq[-1].close / seq[start].open, 1)}
+    if (any(result[k]["count"] != baseline[k+"_windows"] for k in ("rolling", "disjoint"))
+            or result["last"]["cycles"] != baseline["last_sma_cycles"]
+            or result["continuous"]["cycles"] != baseline["continuous"]["sma_closed"]):
+        raise ValueError("Window or trade counts changed")
+    for case, suffix in (("both", "_1x"), ("double", "_2x")):
+        if result["rolling"]["cash_wins"][case] != baseline["outcomes"]["sma"+suffix]["above_start"]:
+            raise ValueError("Win count changed")
+        for account in ("sma", "hold"):
+            field = account + suffix
+            if (not math.isclose(result["last"][account][case], baseline["outcomes"][field]["last_end"],
+                                 rel_tol=1e-12)
+                    or not math.isclose(result["continuous"][account][case], baseline["continuous"][field],
+                                        rel_tol=1e-12)):
+                raise ValueError("Ending balance changed")
+    return result
 
 
 def ceiling(seq, k=MAX_CYCLES):
@@ -339,6 +412,21 @@ def switching(root):
     return {**report,"switch_plan_sha256":SWITCH_SHA,"shared_budget_upper_bounds":shared}
 
 
+def attribution(root):
+    plan = json.loads(pinned(ATTRIBUTION, ATTRIBUTION_SHA))
+    parent = json.loads(pinned(root/"spot-replay.json", plan["parent_result_sha256"]))
+    pins = json.loads(pinned(INPUTS, INPUTS_SHA))
+    samples = {}
+    for symbol in json.loads(pinned(PLAN, PLAN_SHA))["symbols"]:
+        for recent in (False, True):
+            seq, meta = read_sample(root, pins, symbol, recent)
+            name = meta["file"]
+            samples[name] = attribute_sample(seq, parent["samples"][name])
+    return {**parent, "samples": samples, "scope": "POST_HOC_FIXED_PATH_COST_DIAGNOSTIC_ONLY",
+            "diagnostic": plan["id"], "diagnostic_sha256": ATTRIBUTION_SHA,
+            "parent_result_sha256": plan["parent_result_sha256"], "fee_and_price_bps_per_leg": COST_BPS}
+
+
 def run(root, refine=False):
     plan = json.loads(pinned(PLAN, PLAN_SHA))
     pins = json.loads(pinned(INPUTS, INPUTS_SHA))
@@ -369,5 +457,12 @@ if __name__ == "__main__":
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--refine", action="store_true", help="Check finer pinned ETH timestamps")
     mode.add_argument("--switch", action="store_true", help="Use spot-refined.json and both markets")
+    mode.add_argument("--attribute", action="store_true", help="Explain costs using spot-replay.json and the pinned minutes")
     args = parser.parse_args()
-    write(args.out, switching(args.private_inputs) if args.switch else run(args.private_inputs, args.refine))
+    if args.attribute:
+        result = attribution(args.private_inputs)
+    elif args.switch:
+        result = switching(args.private_inputs)
+    else:
+        result = run(args.private_inputs, args.refine)
+    write(args.out, result)
