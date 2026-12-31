@@ -388,7 +388,7 @@ def ledger(p,h,quotes,phase,start,end,minimum_cycles,comparisons,used,cycle_ids,
             else:
                 req(cl==settled[j], "FLAT_ACCOUNT_MARK_RECONCILIATION")
             req(not idle or lo==hi==cl, "UNEXPLAINED_FLAT_DAY_RANGE")
-            req(all(lo<=cash_at_exit[j]<=hi for cash_at_exit in exits), "INTRADAY_SETTLEMENT_OUTSIDE_RANGE")
+            req(all(lo<=cash_at_exit[j]<=hi for cash_at_exit in exits), "REALIZED_EQUITY_OUTSIDE_DAILY_ENVELOPE")
             logs[j].append(math.log(float(cl/prior[j])))
             prior[j]=cl
     req(prior==cash, "TERMINAL_CASH_RECONCILIATION")

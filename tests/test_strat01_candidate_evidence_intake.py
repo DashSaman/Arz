@@ -180,6 +180,69 @@ class TestIntake(unittest.TestCase):
         self.fixture.p["native_source"]["records"][0]["notional"]="24.85"
         self.rejected("ACCOUNT_CAP_RESERVE_OR_PROCEEDS")
 
+    def two_intraday_cycles(self):
+        # A loss followed by a recovery. Both ledgers end close to their opening cash.
+        p = self.fixture.p
+        quotes = p["native_source"]["records"]
+        quotes[1]["notional"] = "10"
+        book = p["oos_ledger"]
+        again = {"id": "second", "buy_quote_id": "buy2", "sell_quote_id": "sell2"}
+        book["cycles"].append(again)
+        for leg, amount in zip(quotes[:2], ("10", "20")):
+            item = deepcopy(leg)
+            item["id"] = again[item["side"].lower() + "_quote_id"]
+            item["cycle_id"] = again["id"]
+            item["notional"] = amount
+            item["source_sha256"] = self.fixture.proof(item["id"])
+            for clock in ("signal_utc", "observed_utc"):
+                item[clock] = utc(m.utc(item[clock]) + timedelta(hours=2))
+            quotes.append(item)
+        for day in book["days"]:
+            for mode, value in (("base", "99.6"), ("stress", "99.2")):
+                day[mode] = {"low": value, "high": value, "close": value}
+        first = book["days"][0]
+        for mode in ("base", "stress"):
+            first[mode]["high"] = "100"
+        return first
+
+    def test_base_cannot_hide_intraday_loss_behind_recovery(self):
+        self.two_intraday_cycles()
+        self.rejected("REALIZED_EQUITY_OUTSIDE_DAILY_ENVELOPE")
+
+    def test_stress_must_cover_its_own_settlements(self):
+        first = self.two_intraday_cycles()
+        first["base"]["low"] = "89.8"
+        first["stress"]["low"] = "89.8"
+        self.rejected("REALIZED_EQUITY_OUTSIDE_DAILY_ENVELOPE")
+
+    def test_recovered_loss_is_in_drawdown_even_with_near_flat_close(self):
+        first = self.two_intraday_cycles()
+        first["base"]["low"] = "89.8"
+        first["stress"]["low"] = "89.6"
+        self.fixture.write()
+        out = m.intake(self.fixture.root)
+        self.assertFalse(out["capital_authorization"])
+        self.assertEqual(out["qualified_prospective_days"], 0)
+        for mode, frac in (("base", ".102"), ("stress", ".104")):
+            row = out["oos_diagnostics"][mode]
+            self.assertEqual(m.Decimal(row["conservative_possible_drawdown"]), m.Decimal(frac))
+
+    def test_midnight_settlement_belongs_to_next_day(self):
+        sale = self.fixture.p["native_source"]["records"][1]
+        days = self.fixture.p["oos_ledger"]["days"]
+        midnight = days[1]["day_utc"]
+        sale["observed_utc"] = midnight
+        sale["signal_utc"] = utc(m.utc(midnight) - timedelta(seconds=60))
+        days[0]["inventory_mark"]={"observed_utc":midnight,"price_quote_per_base":"20",
+                                   "source_sha256":self.fixture.proof("oos-midnight")}
+        for mode,value in (("base","99.9"),("stress","99.8")):
+            days[0][mode].update(low=value, close=value)
+            days[1][mode]["high"] = value
+        self.fixture.write()
+        result = m.intake(self.fixture.root)
+        self.assertEqual(result["oos_diagnostics"]["base"]["ending_marked_equity"], "98.8")
+        self.assertFalse(result["capital_authorization"])
+
     def test_false_flat_mark_rejected(self):
         d=self.fixture.p["oos_ledger"]["days"][0]["base"]
         d["close"]="99"
@@ -233,24 +296,6 @@ class TestIntake(unittest.TestCase):
         p=self.fixture.p
         p["paper_journal"]["paper_registration"]["historical_reviewed_utc"]=p["protocol"]["oos_end"]
         self.rejected("PAPER_PREREQUISITE_REVIEW_CHRONOLOGY")
-
-    def test_second_exit_cannot_hide_intraday_cash_trough(self):
-        p=self.fixture.p
-        quotes=p["native_source"]["records"]
-        second=deepcopy(quotes[:2])
-        for q in second:
-            q["cycle_id"]="OOS-second"
-            q["id"]+="-second"
-            q["source_sha256"]=self.fixture.proof(q["id"])
-            for key in ("signal_utc","observed_utc"):
-                q[key]=utc(m.utc(q[key])+timedelta(hours=2))
-        second[1]["notional"]="21.2"
-        quotes[2:2]=second
-        ledger=p["oos_ledger"]
-        ledger["cycles"].append({"id":"OOS-second","buy_quote_id":second[0]["id"],"sell_quote_id":second[1]["id"]})
-        for k,balance in (("base","99.8"),("stress","99.4")):
-            ledger["days"][0][k].update(low=balance,close=balance)
-        self.rejected("INTRADAY_SETTLEMENT_OUTSIDE_RANGE")
 
     def overnight(self):
         p=self.fixture.p
