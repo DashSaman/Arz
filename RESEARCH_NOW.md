@@ -9,6 +9,12 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 31 December 2026 Tehran | Four-hour and 24-hour cash target ruled out
+
+Main `66d9c51`, PR #118 research only. [English](docs/en/scalp_horizons_20261231.md) · [فارسی](docs/fa/scalp_horizons_20261231.md). Plan `ea7c54a`, inputs and implementation `a68f201`. Replay with `python ../Arz-Spot-Horizons-20261231/replay.py` in the Windows checkout with retained archives. Both reports have the direct commands and hashes.
+
+The sandbox starts with 10 USDT and permits at most one action per minute. A 6 minimum purchase and 25 maximum full sale bound terminal cash by 2,290 at four hours and 13,690 at 24 hours. The best available ordinary-cost 2026 challenges ended at 10.129602 and 9.868531. No doubled-cost win. The continuous path was unavailable from the first block. No retuning, real return, paper credit or Toobit inference. Keep the ordinary 10 reserve, live DISABLED, capital zero and financial NO-GO.
+
 ## 31 December 2026 Tehran | Three six-hour Spot hypotheses rejected
 
 Main `66d9c51`, supplemental PR #118 only. See [English](docs/en/participation_20261231.md) · [فارسی](docs/fa/participation_20261231.md). Plan `84d9c97`, implementation `8c2b0c2`, development `a2f6f10`, final inputs `250c634`. With the retained private files on Windows, run `python ../Arz-Spot-Participation-20261231/replay.py` from the checkout. The reports include the direct commands, sample dates, cost assumptions, SHA-256 and all 36 results.
