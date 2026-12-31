@@ -1,0 +1,32 @@
+{
+  "id": "ARZ-MULTI-SCALP-20261231-01",
+  "selection": {
+    "collector": "2aeceea303ee9cffc07ad51ec55fec88e20f0bb5a4028a1244b8fee73a23b388",
+    "kernel": "20de9597ce3f833defbdb7d603f2888e9ab5c04e7238c26099b7d8d6380a3413",
+    "names": [
+      "REDUSDT",
+      "ENJUSDT",
+      "HOMEUSDT",
+      "ARKMUSDT",
+      "SUPERUSDT",
+      "YBUSDT",
+      "TAOUSDT",
+      "NEARUSDT"
+    ],
+    "protocol": "784c8b850914af467e040c1efee6cd914bbbf014bb645dc6c4379aa92cfdf019",
+    "selected_utc": "2026-12-31T02:02:07.964191+00:00"
+  },
+  "first_received": "2026-12-31T02:02:10.106573+00:00",
+  "sha256": {
+    "universe.json": "bd99a5b8d755a36e4d70e525f8fe50f0dcc79daa9b9c0a78f6432aff6156ae5a",
+    "universe.meta.json": "6349a52a752a78f2f9f913bc3c92dda694cf2df3cd33e1b250a098d1f351990f",
+    "filters.json": "dfd56e52ebba2a0f7e98c066fbf47ef33de8cba6695a8bd2d7580678d0964c5a",
+    "filters.meta.json": "f479b10432fe98e55c5ecf8f5febede4990331a07240b24f722e7af515e425fd",
+    "roster.json": "578f3f6e4bd28e8604bebd2e3569fb387fa77d07baff48e1c4e2fab52407b8c2",
+    "capture.py": "2aeceea303ee9cffc07ad51ec55fec88e20f0bb5a4028a1244b8fee73a23b388",
+    "q000.json": "3f3b8ce8ba2c1894c4fd76a87580764399d832723b7f8d12f129bd71646fdd0c",
+    "q000.meta.json": "cce91335372dcda43a2ef46610d08a90ae9dd76bb7023428d5276154656d3784",
+    "q000.decision.json": "81f315cba503017bf39d2fd972d98cbf1c332d2c0e197f572ede65bf168232db"
+  },
+  "scope": "Simulation only. Initial roster and receipt pins, no account."
+}
