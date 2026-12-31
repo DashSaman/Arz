@@ -1,0 +1,13 @@
+{
+  "id": "ARZ-SPOT-RESIDUAL-ROTATION-20261231-V1",
+  "plan": "47114eb",
+  "implementation": "cf179f4",
+  "plan_sha256": "c36383f5e3716817b3597c4105dfc9d3de7f1f733190cd2759feb18b9380aaa0",
+  "implementation_sha256": "f550f7064fecea2dcd7d9b09c2783998564cd64583ac0010ac40c4ca4cc76b5c",
+  "early_source": "Public Binance Spot monthly 1h ZIPs and checksums for the six registered assets, May through December 2023. Retrieved 2026-12-31 20:03:40 through 20:05:23 UTC. No replacement of missing bars.",
+  "early_index_sha256": "46226b145d1d3357679bb493fd726358f679c8846ed5abdb7440852d376b0a6d",
+  "known_index_sha256": "f074608a6ddff30834762bd6769a26d32c8e126932b4e21888a6678c372bcaec",
+  "result_sha256": "9f3bc3a3b7010cbbdc8eab01759e673e6b49483cacbb5a1d688b05786c7ca47c",
+  "decision": "Rejected. No path passed. The positive thin continuous result of 107.43054084 had 17 closes and 1858 liquidity-blocked sale attempts. One planned 12h position stayed open 1602 hours. No parameter changes.",
+  "posthoc_exit_diagnostic": "On all four thin paths replay each recorded purchase in isolation from the first scheduled sale attempt. Keep the actual entry, first due time, adverse price, lot, fee, minimum, hard order cap and previous-hour turnover cap. Compare original whole-size retry to the largest supported partial sale leaving a valid residual lot at that instant. Retry each next hour up to the original horizon. No new entries, compounding, promotion, policy substitution or fabricated fills. Report delays, proceeds, unsold units, and original versus split results on matched completed sales. Validate the unmodified exit against every original sale. Keep exploratory diagnostics outside the original screen."
+}
