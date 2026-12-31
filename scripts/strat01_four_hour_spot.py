@@ -45,6 +45,8 @@ class Bar(NamedTuple):
     close: int
     volume: int = 0
     trades: int = 0
+    quote: int | None = None
+    taker_quote: int | None = None
 
 
 def pinned(path, expected):
@@ -69,7 +71,7 @@ def integer(value):
     raise ValueError("Invalid time or count")
 
 
-def normalize(rows, scale, as_of, step=STEP):
+def normalize(rows, scale, as_of, step=STEP, *, with_flow=False):
     """Use exchange close inclusive in source units. Drop only the still-open tail."""
     result = []
     for i, row in enumerate(rows):
@@ -87,11 +89,22 @@ def normalize(rows, scale, as_of, step=STEP):
         o, h, low, c, volume = map(ticks, row[1:6])
         if not (0 < low <= min(o,c) <= max(o,c) <= h and volume > 0 and integer(row[8]) > 0):
             raise ValueError("Unusable price or untraded minute")
-        result.append(Bar(t, o, h, low, c, volume, integer(row[8])))
+        trades = integer(row[8])
+        quote = taker_quote = None
+        if with_flow:
+            quote, taker_base, taker_quote = map(ticks, (row[7], row[9], row[10]))
+            if not (0 < quote and taker_base <= volume and taker_quote <= quote):
+                raise ValueError("Invalid spot flow totals")
+            for base, amount in ((taker_base, taker_quote), (volume-taker_base, quote-taker_quote)):
+                # Allow up to one quote tick of rounding per reported trade.
+                if ((base == 0) != (amount == 0)
+                        or not (low*base-trades*SCALE <= amount*SCALE <= h*base+trades*SCALE)):
+                    raise ValueError("Spot flow outside candle range")
+        result.append(Bar(t, o, h, low, c, volume, trades, quote, taker_quote))
     return result
 
 
-def read_sample(root, pins, symbol, recent):
+def read_sample(root, pins, symbol, recent, *, with_flow=False):
     name = symbol + ("-recent.json" if recent else "-1m-2026-11.zip")
     ref = pins[name]
     raw = pinned(root/name, ref["sha256"])
@@ -112,7 +125,7 @@ def read_sample(root, pins, symbol, recent):
     as_of = int(datetime.fromisoformat(ref["start_utc"]).timestamp())
     if not isinstance(rows, list) or len(rows) != (1000 if recent else 43200):
         raise ValueError("Unexpected source size")
-    series = normalize(rows, scale, as_of)
+    series = normalize(rows, scale, as_of, with_flow=with_flow)
     if not series or (not recent and (series[0].t != 1793491200 or series[-1].t+STEP != 1796083200)):
         raise ValueError("Unexpected sample boundaries")
     return series, {"file":name,"input_sha256":ref["sha256"],"received_utc":ref["received_utc"],
