@@ -10,6 +10,17 @@ from scripts import strat01_spot_scalp as s
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_partial_desk_never_resolves_a_terminal_outcome(self):
+        root = Path("unused")
+        for last, end in ((240, None), (-1, None), (True, None), (8, "0"*64), (None, None)):
+            with self.subTest(last=last), self.assertRaisesRegex(ValueError, "terminal or prefix"):
+                f.rotation(root, end, through=last)
+
+    def test_gap_uses_previous_receipt_even_if_decision_was_slow(self):
+        # A previous receipt at 86 and its decision at 99 are different clocks.
+        with self.assertRaisesRegex(ValueError, "Gap"):
+            f.grid_timing(2, 167, 168, 86, 46)
+
     def test_pins_are_available_and_frozen_kernel_matches(self):
         for path,sha in ((f.ENTRY,f.ENTRY_SHA),(f.SCALP_ENTRY,f.SCALP_SHA)):
             ref = json.loads(f.spot.pinned(path,sha))

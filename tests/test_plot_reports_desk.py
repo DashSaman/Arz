@@ -5,10 +5,43 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts import plot_reports as plots
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class VirtualSessionDeskTests(unittest.TestCase):
+    def test_requires_matching_frame_count_and_partial_label(self):
+        from scripts import strat01_forward_four_hours as audit
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "private.html"
+            for count, partial in [(2, True), (1, False)]:
+                def invalid(*args, frames, **kwargs):
+                    frames.append({})
+                    return {"observations": count, "incomplete": partial}
+                with patch.object(audit, "rotation", invalid), self.assertRaises(ValueError):
+                    plots.write_session_desk(Path(tmp), path, through=0)
+                self.assertFalse(path.exists())
+
+    def test_session_is_private_inert_and_exclusive(self):
+        from scripts import strat01_forward_four_hours as audit
+        def prefix(*args, frames, **kwargs):
+            frames.append({"test": "</script><img src=x>"})
+            return {"observations": 1, "incomplete": True}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(audit, "rotation", prefix):
+            with self.assertRaises(ValueError):
+                plots.write_session_desk(Path(tmp), ROOT / "session.html", through=0)
+            path = Path(tmp) / "session.html"
+            plots.write_session_desk(Path(tmp), path, "en", through=0)
+            page = path.read_text(encoding="utf-8")
+            self.assertIn("connect-src 'none'", page)
+            self.assertNotIn("</script><img", page)
+            self.assertIn("Partial record", page)
+            self.assertNotIn("{{DATA}}", page)
+            with self.assertRaises(FileExistsError):
+                plots.write_session_desk(Path(tmp), path, through=0)
 
 
 @unittest.skipUnless(hasattr(os, "O_NOFOLLOW"), "Existing shadow journal replay requires POSIX")

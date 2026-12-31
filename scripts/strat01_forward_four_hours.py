@@ -128,7 +128,12 @@ def grid_timing(i,start,received,previous,first):
         require(start>=previous and 0<received-previous<=80, "Gap or overlapping request")
 
 
-def rotation(root, final_sha):
+def rotation(root, final_sha, *, through=None, frames=None):
+    """Audit the full run or an explicitly incomplete, privately rendered prefix."""
+    full = through is None
+    require((full and isinstance(final_sha, str) and len(final_sha) == 64)
+            or (final_sha is None and type(through) is int and 0 <= through < 240),
+            "Choose terminal or prefix evidence")
     anchor = bind(root,SCALP_ENTRY,SCALP_SHA)
     spot.pinned(scalp.PLAN,scalp.PLAN_SHA)
     roster = json.loads((root/"roster.json").read_bytes())
@@ -139,18 +144,22 @@ def rotation(root, final_sha):
     rules = scalp.shortlist(tickers,info)
     require(t0<=started<=ended<=utc(roster["selected_utc"]) and list(rules)==roster["names"],
             "Roster or ordering mismatch")
-    done = json.loads(spot.pinned(root/"complete.json",final_sha))
+    done = json.loads(spot.pinned(root/"complete.json",final_sha)) if full else None
     first = utc(anchor["first_received"])
     previous = utc(roster["selected_utc"])
+    prior_receipt = previous
     history = []
     runs = [scalp.Virtual(k) for k in (1,2)]
     passive = {s:[scalp.Virtual(k) for k in (1,2)] for s in rules}
     chain = anchor["sha256"]["roster.json"]
     path = "ticker/bookTicker"+query(rules)
-    for i in range(241):
+    for i in range(241 if full else through+1):
         label = f"q{i:03d}"
         raw,start,received = receipt(root,label,path)
-        grid_timing(i,start,received,previous,first)
+        grid_timing(i,start,received,prior_receipt,first)
+        prior_receipt = received
+        if i == 0:
+            require(received == first, "First receipt clock mismatch")
         require(previous<=start, "Non-causal quotation")
         history.append(scalp.quotes(raw,rules))
         decision_path = root/(label+".decision.json")
@@ -166,6 +175,14 @@ def rotation(root, final_sha):
         chain = chain_next
         previous = utc(decision["recorded"])
         require(received<=previous<=received+15, "Invalid decision clock")
+        if frames is not None:
+            frames.append({"utc": datetime.fromtimestamp(received,timezone.utc).isoformat(),
+                           "quotes": [[float(v) for v in vars(history[-1][s]).values()] for s in rules],
+                           "states": decision["states"]})
+    if not full:
+        return {"id":anchor["id"], "initial_pin":SCALP_SHA, "prefix_head":chain,
+                "observations":len(history), "symbols":list(rules), "incomplete":True,
+                "scenarios":[{**x.summary(),"end_if_flat":None} for x in runs]}
     require(chain==done["head"] and first==utc(done["first"]) and received==utc(done["end"])
             and abs(received-first-done["elapsed"])<.001, "Terminal binding failed")
     bound = scalp.hindsight(history)

@@ -234,6 +234,41 @@ def write_spot_desk(folder, output, lang="fa"):
         f.write(template.replace("{{LANG}}", lang).replace("{{SPOT}}", data))
 
 
+def write_session_desk(folder, output, lang="fa", *, terminal=None, through=None, studies=None):
+    """Reconstruct display data only from the audited public-quote challenge."""
+    import json
+    from scripts import strat01_forward_four_hours as audit
+    from scripts import strat01_four_hour_spot as spot
+
+    if output.resolve().is_relative_to(spot.ROOT) or lang not in ("fa", "en"):
+        raise ValueError("Use a supported language and a private path outside Git")
+    frames = []
+    data = audit.rotation(folder, terminal, through=through, frames=frames)
+    if not frames or len(frames) != data["observations"] or (
+            (len(frames) != 241) != data.get("incomplete", False)):
+        raise ValueError("Unbound session")
+    data["frames"] = frames
+    if studies:
+        grid = json.loads(spot.pinned(studies / "Arz-Spot-Grid-20261231" / "grid.json",
+            "18dd8c5ea7446870a8668d29bd64086dd34675326bb8043675adfd6f13115a50"))
+        study = json.loads(spot.pinned(studies / "Arz-Spot-Holdout-20261231" / "final.json",
+            "6be5b270533b7787d040f32e6be7eef9272f28f9ed0f445a2aba7ad5b49a06f1"))
+        data["grid"] = [{k: row[k] for k in ("available", "flat_ends", "wins", "median", "best")}
+                        for row in grid["results"]]
+        data["upper"] = grid["rolling"]
+        keys = ("end", "closed", "drawdown", "profit_factor", "daily_equity", "days", "halt")
+        data["history"] = {name: {model: [{k: account[k] for k in keys} for account in runs]
+                                 for model, runs in group.items()}
+                           for name, group in study["paths"].items()}
+    assets = Path(__file__).with_name("desk")
+    page = (assets / "desk.html").read_text(encoding="utf-8").replace("{{LANG}}", lang)
+    for token, names in (("{{CSS}}", ("desk.css", "session.css")), ("{{JS}}", ("session.js",))):
+        page = page.replace(token, "\n".join((assets / n).read_text(encoding="utf-8") for n in names))
+    blob = json.dumps(data, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
+    with output.open("x", encoding="utf-8", newline="\n") as f:
+        f.write(page.replace("{{DATA}}", blob))
+
+
 if __name__ == "__main__":
     import argparse
     import sys
@@ -241,16 +276,27 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--desk", type=Path, help="Export a new, self-contained offline dashboard")
     parser.add_argument("--lang", choices=("fa", "en"), default="fa")
-    parser.add_argument("--spot-inputs", type=Path, help="Render the private pinned 1m spot study only")
+    sources = parser.add_mutually_exclusive_group()
+    sources.add_argument("--spot-inputs", type=Path, help="Render the private pinned 1m spot study only")
+    sources.add_argument("--session-inputs", type=Path, help="Render an audited virtual rotation")
+    binding = parser.add_mutually_exclusive_group()
+    binding.add_argument("--terminal-sha256", help="Digest of the completion receipt")
+    binding.add_argument("--through", type=int, help="Last step of an incomplete prefix, 0 to 239")
+    parser.add_argument("--studies", type=Path, help="Parent of the two private historical studies")
     args = parser.parse_args()
-    if args.spot_inputs and not args.desk:
-        parser.error("--spot-inputs requires --desk")
+    if (args.spot_inputs or args.session_inputs) and not args.desk:
+        parser.error("Choose --desk for the private export")
+    if (args.studies or args.terminal_sha256 or args.through is not None) and not args.session_inputs:
+        parser.error("Session options require --session-inputs")
     if args.desk:
         if args.desk.resolve().is_relative_to(root):
             parser.error("Choose a private file outside the repository for the archived candles.")
         sys.path.insert(0, str(root))
         sys.path.insert(0, str(root / "src"))
-        if args.spot_inputs:
+        if args.session_inputs:
+            write_session_desk(args.session_inputs, args.desk, args.lang,
+                               terminal=args.terminal_sha256, through=args.through, studies=args.studies)
+        elif args.spot_inputs:
             write_spot_desk(args.spot_inputs, args.desk, args.lang)
         else:
             write_desk(desk_snapshot(root), args.desk, args.lang)
