@@ -1,0 +1,23 @@
+{
+  "id": "ARZ-4H-FORWARD-20261231-01",
+  "plan_sha256": "b854a2427c4f7f321c9d8635728201fab4c588a28c63f0b766c62a4f3f1bd67c",
+  "decision_utc": "2026-12-31T01:53:56.578294+00:00",
+  "selected": "ETHUSDT",
+  "entry_request_utc": "2026-12-31T01:54:56.578740+00:00",
+  "entry_received_utc": "2026-12-31T01:54:57.930418+00:00",
+  "exit_target_utc": "2026-12-31T05:54:57.930418+00:00",
+  "sha256": {
+    "BTCUSDT.json": "08ad4e05b411f70b3a803b1f720bfefc01e704de665ac9d5c40088bb9379bca2",
+    "BTCUSDT.meta.json": "de453fdb41c774aa76c93e2561e28aa01b97d171bdeeabd467a1e8108d08a68d",
+    "decision.json": "af2a3300b9b3e0b887c65fb8302166ddbcec188101decb41d9526240aab54878",
+    "entry.json": "97fdd77f6d704f28767c72c5c2e65a058c33af8a0596414a4a521d12c8c1a2f3",
+    "entry.meta.json": "cf018d5be8ec49c4b78b6ddec8aa5ecfe9b36ee02b558073020f306d4773483c",
+    "ETHUSDT.json": "a8ef4116dfed399cd00d3c6959ee9ae4bca65cba65eed3c178abbe1c8166bbbe",
+    "ETHUSDT.meta.json": "6f70f317b09ff0e2b508aca3a834b11fa8cea7960acf2b2c1b13af5bb4740fb1",
+    "filters.json": "fc7ec026bed6e7e72da9b7bf040f39a810585a2c30f749596c8fefe7d4940302",
+    "filters.meta.json": "e88ad32e3ab4b692554b49e432125092e09617b7aa67bfdfbc9ba351a3d650de",
+    "observe.py": "88a0d7a0c38ec069bfed92e24998cb5ca77fbdc786e3db04548b5ec155c659cb",
+    "timing.json": "3aa1f8724f84bd919076cd230b1bd60895ad742f9369a8be6409e661f68b45bc"
+  },
+  "scope": "Private virtual trial. Public aggregate metadata only. No account or production paper credit."
+}
