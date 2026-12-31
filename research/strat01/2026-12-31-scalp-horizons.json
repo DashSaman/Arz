@@ -1,0 +1,19 @@
+{
+  "id": "ARZ-SPOT-SCALP-HORIZONS-20261231-V1",
+  "parent": "9004f75",
+  "kernel": "20de9597ce3f833defbdb7d603f2888e9ab5c04e7238c26099b7d8d6380a3413",
+  "transfer": "23a9ab98d8703335922e28a254eab1bd2120485d324e9be999910294e3ac13a6",
+  "filters": "d8fa2d695d150415620d81a593fcea13a362efd0bd5c318a53821700344896d9",
+  "symbols": [
+    "ADAUSDT",
+    "BNBUSDT",
+    "DOGEUSDT",
+    "XLMUSDT"
+  ],
+  "question": "Can the fixed 10 USDT sandbox close flat with at least 18000 USDT by 4 or 24 hours? A one-step one-fill kernel needs a separate buy and full sell per cycle, min 6 gross entry, max 25 gross sale. Test the analytic cap independently of data and a more generous zero-cost, all-in perfect-foresight envelope on observed minute closes. An upper bound at or above the target is inconclusive. Do not infer results between prints, on other venues or with other rules.",
+  "sample": "Binance Spot monthly minute archives 2026-09 through 2026-11 UTC. These pair-month minute archives were not found in prior local Spot archives. The roster was tested July to December 2023. Calendar overlap with unrelated experiments and survivor selection limit independence. Reuse previously retained public filter snapshot, no current fees or depth implied. Verify SHA-256, exact symbol, monthly grid, microsecond open and inclusive end, positive activity and consistent flow. Zero-trade minutes stay unavailable. No substitutions or filling gaps. Keep raw data private.",
+  "bounds": "Extend the Go verifier to both 240 and 1440 intervals, inclusive endpoints, every rolling minute start in both the 2023 and 2026 samples separately. Report strictly above and at least target separately. Exact upward rounding, no trading on silent minutes. Also report the complete subset. No union, pooled profit, annualization or intraminute inference.",
+  "trial": "Transfer the prior fixed three-minute momentum kernel without tuning. One decision per minute after first close. 241 consecutive closes per four-hour block. A 24-hour trial chains six consecutive blocks with a shared boundary and no duplicated action. Carry cash, peak, halt and pending sale through every boundary. No resetting mid-day. Every challenge begins flat with 10. Anchor at the first September minute close, step by the challenge length. Exclude incomplete tails. Report all unavailable, open and stopped outcomes. Also run a separate unbroken path until the first incomplete four-hour block with no restart. Do not compound independent challenges or award prospective credit.",
+  "costs": "Retain entry, exit, 90 percent cap, lot, sale headroom, minimum, liquidity, one-minute delay and risk rules exactly. Assume 2 bp half-spread and 3 bp impact combined in touch, 5 bp slippage and 10 bp rounded quote fee per side, then double each. Capacity 0.1 percent of prior complete minute quote volume. Compare with cash and four matching passive alternatives per trial. Count flat wins, losses, ties, median, best, worst, target hits, closures and locks. Use only flat final cash for success. Archived trade prices do not identify books, account fees, fills, true latency or settlement.",
+  "decision": "No selection or reassessment of an unsuccessful rule on the same sample. An isolated win is not evidence of repeatability. Irrespective of outcome no activation, no Toobit or Base inference. Ordinary Arz reserve remains 10, authorized funds zero, live DISABLED, financial NO-GO."
+}
