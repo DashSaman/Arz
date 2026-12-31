@@ -1,0 +1,41 @@
+{
+  "actual_fills": 0,
+  "appended_unix": 1798699977,
+  "appended_utc": "2026-12-31T06:52:57Z",
+  "audit_sha256": "5f31d6c3dfe5d656462d69697510aeaedb4c1b5ca6a628c40626254095f6b102",
+  "bar_close": 1798689600,
+  "bar_start": 1798675200,
+  "complete_pair": false,
+  "event_sha256": "d1ea4fcc7027298ce52072341a20ad3c697fa038d21c78fb910edbb51257816e",
+  "execution_costs_verified": false,
+  "financial_decision": "NO-GO",
+  "first_seen_unix": 1798699975,
+  "first_seen_utc": "2026-12-31T06:52:55Z",
+  "hypothetical_fills": 0,
+  "kind": "ARZ_DIAGNOSTIC_SHADOW_NO_FILL_EVENT_V1",
+  "live_trading": "DISABLED",
+  "paper_qualified_days": 0,
+  "pnl_usdc": null,
+  "previous_event_sha256": "93ead4b18cb3fdef2a85762c0366aff5cb890ed6ed7543a30b42881fb0ac9c56",
+  "protocol": "ARZ-PROSPECTIVE-SOURCE-ONLY-NO-FILL-20261228-V1",
+  "real_capital_authorized_usd": 0,
+  "reason": "NO_FILL_NO_COMPLETE_PAIRED_SOURCE",
+  "registration_sha256": "be014960590a246cc6b6a21b44d8e4c39f5b2be0241018fc27dc20f66a1764a2",
+  "runner_clock_independently_attested_by_this_tool": false,
+  "runner_reported_event_name": "schedule",
+  "runner_reported_run_id": 52919060352,
+  "source_candle_status": {
+    "WETH": "MISSING_CANDLE_AMBIGUOUS",
+    "cbBTC": "MISSING_CANDLE_AMBIGUOUS"
+  },
+  "source_filename": "20261231T065255Z.json",
+  "source_only": true,
+  "source_original_publication_proven": false,
+  "source_quote_status": {
+    "WETH": "READ_ONLY_SNAPSHOT_NOT_ORDER",
+    "cbBTC": "READ_ONLY_SNAPSHOT_NOT_ORDER"
+  },
+  "source_sha256": "9a58d2d0d14602c8cbb83ea781848926291a26d1fd4e224655329625611f4bd7",
+  "timely_pair": false,
+  "unobserved_slots_since_previous": 5
+}
