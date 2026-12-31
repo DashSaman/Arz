@@ -9,6 +9,12 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 31 December 2026 Tehran | Three six-hour Spot hypotheses rejected
+
+Main `66d9c51`, supplemental PR #118 only. See [English](docs/en/participation_20261231.md) · [فارسی](docs/fa/participation_20261231.md). Plan `84d9c97`, implementation `8c2b0c2`, development `a2f6f10`, final inputs `250c634`. With the retained private files on Windows, run `python ../Arz-Spot-Participation-20261231/replay.py` from the checkout. The reports include the direct commands, sample dates, cost assumptions, SHA-256 and all 36 results.
+
+The small-trade rule closed 112 reserved cycles. At assumed quote fees 100 simulated USDT became 105.346924 or 100.235578 at doubled cost. Its 147-cycle continuous path ended at 106.410696 or 99.623721. Base-fee residuals materially affect balances. No model cleared the gates. Every corrected lower bound was negative. Preserve the locks and all consumed data. Before further validation reconcile fees and residuals against independent same-venue settlement evidence. No automatic activation, no Toobit inference, zero qualifying days, actual net P&L unknown, financial NO-GO, live DISABLED, capital zero.
+
 ## 31 December 2026 Tehran | Positive range replay fails qualification
 
 Main `66d9c51` adds a Base source-only observation with both candles ambiguous. Supplemental Binance Spot research remains on PR #118. Read the [range study](docs/en/range_release_20261231.md) · [فارسی](docs/fa/range_release_20261231.md). Plan `bf7e277`, implementation `20f79e7`, 210 archive pins and development receipt `ae65fc5`. Replay with retained private inputs from the repository using `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/strat01_range_release.py --final --private-inputs ../Arz-Spot-Range-20261231 --index-sha256 b34baa8485ee5d26d7d007b9657c7ede8546d4792c1edf2c0e3cbe9ad727349a --out "$out/final.json" && sha256sum "$out/final.json"`.
