@@ -9,6 +9,12 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 31 December 2026 Tehran | Ten Bitcoin signals and fixed-quorum exclusions
+
+Main `66d9c51`, unmerged PR #118. [English](docs/en/btc_ten_20261231.md) · [فارسی](docs/fa/btc_ten_20261231.md). Plan `ccbda59`, code `1181609`, development seal `ede3a21`, diagnostics `a39f04a`, reader `9e7dac0`. With the two sealed local receipts, run `PYTHONPATH=src:. python scripts/strat01_btc_ten_review.py --private-inputs ../Arz-Spot-Models-20261231 --output-dir ../Arz-BTC-review-new` once per new directory. Both reports include Windows commands and hashes. A second offline run reproduced all three JSON results, CSV and HTML byte for byte.
+
+All 21 variants failed the exploratory screen. Across 853 scored days the maximum was six votes, below seven. Nine standalone models lost on the 730-day reserve at ordinary quote costs and Bayes stayed in cash. Two small post hoc gains on 2–3 closes trailed passive. Do not tune the threshold on this consumed period. Preserve evidence and require a distinct reviewed hypothesis, independent inputs and a new ID before any new experiment. No prospective credit, verified venue costs or profit. Real capital zero, live DISABLED, financial NO-GO.
+
 ## 31 December 2026 Tehran | Offline Arena and one short Spot trade
 
 Main `66d9c51`, unmerged PR #118, code `ab91e2d`. [English](docs/en/arena_20261231.md) · [فارسی](docs/fa/arena_20261231.md). With retained local inputs run `python scripts/plot_reports.py --arena-inputs ../Arz-Spot-Horizons-20261231 --desk ../Arz-Arena-review.html` using a new output path. The two optional pinned Go outputs add the 40-second check. See the reports for their commands and hashes.
