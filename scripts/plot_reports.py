@@ -48,5 +48,144 @@ def create_plots(out):
     plt.close(fig)
 
 
+def desk_rows(path, expected):
+    """Read the very same ledger bytes authorized by the independent reconciliation."""
+    import io
+    from scripts.strat01_trend_confirmation import read_pin
+
+    raw = read_pin(path, expected)
+    if raw == b"no_records\n":
+        return []
+    return list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), strict=True))
+
+
+def _paired_series(folder, coverage):
+    """Select the first complete capture per audited slot, never join partial captures."""
+    import hashlib
+    import json
+    from scripts import strat01_investment_readiness as source
+
+    audit = source.audit_capture_dir(folder)
+    manifest = audit["source_manifest"]
+    identity = [{"filename": r["filename"], "sha256": r["sha256"]} for r in manifest]
+    digest = hashlib.sha256(json.dumps(identity, sort_keys=True, separators=(",", ":")).encode())
+    if (audit["errors"] or audit["conflicts"] or
+            digest.hexdigest() != coverage["source_manifest_canonical_filename_and_sha256_list_sha256"]):
+        raise ValueError("Conflicting, invalid or changed source files")
+    valid = set(audit["complete_both_asset_bar_starts"])
+    timely = set(audit["operationally_timely_both_market_bar_starts"])
+    pairs = {}
+    for item in sorted(manifest, key=lambda x: x["first_seen"]):
+        t = item["closed_bar_start"]
+        if not item["two_asset_bar_received"] or t not in valid or t in pairs:
+            continue
+        doc, file_hash = source.read_strict(folder / item["filename"], source.MAX_BYTES_PER_CAPTURE)
+        if file_hash != item["sha256"]:
+            raise ValueError("Saved candle changed during export")
+        candles = {c["asset"]: c for c in doc["data"]["provider_candles"]}
+        values = []
+        for asset in ("WETH", "cbBTC"):
+            point = candles[asset]
+            if point["internal_pair_id_unverified"] != coverage["markets"][asset]["provider_pair_id"]:
+                raise ValueError("Mismatched provider pair")
+            fields = point["bars"][0]["ohlcv"]
+            lag = point["first_observed_at"] - t - source.BAR_SECONDS
+            values.append([fields[k] for k in "ohlcv"] + [lag])
+        pairs[t] = [t, *values, t in timely]
+    if set(pairs) != valid or len(pairs) != coverage["distinct_paired_complete_4h_bars"]:
+        raise ValueError("Incomplete paired series")
+    return [pairs[t] for t in sorted(pairs)], [r["closed_bar_start"] for r in manifest]
+
+
+def desk_snapshot(root):
+    """Join views of separately dated research evidence without aligning their prices."""
+    import hashlib
+    import json
+    from scripts import mission03_quant_reaudit as ledger
+    from scripts import strat01_local_monitor as monitor
+    from scripts import strat01_prospective_shadow_ledger as shadow
+    from scripts import strat01_retained_archive_coverage as coverage
+    from scripts import strat01_trend_confirmation as confirmation
+
+    folder = root / "reports/strat01"
+    old = (folder / "2026-11-05-final-blockers/dashboard-status.json").read_bytes()
+    if hashlib.sha256(old).hexdigest() != "d3b5178f1ff45f1ebadcabcdf0b97c2e052239e5dd78d19c9671a4a2b1e35144":
+        raise ValueError("Original monitor evidence changed")
+    previous = monitor.html_report(json.loads(old))
+    archive = coverage.summarize(root)
+    bars, requested = _paired_series(folder / "forward", archive)
+    replay = shadow.replay(folder / "prospective-shadow-source-only-v1", folder / "forward", folder / "audits")
+    journal = shadow.summary(*replay, "REPLAY_VERIFIED_NO_FINANCIAL_GO")
+    result = ledger.run(root)
+    if result["financial_decision"] != "NO_GO" or result["live_trading"] != "DISABLED":
+        raise ValueError("Incompatible historical account report")
+    accounts = []
+    for case in result["cases"]:
+        stem = "reports/backtests/" + case["case"] + "_" + case["strategy"]
+
+        def pinned(suffix):
+            name = stem + suffix
+            return desk_rows(root / name, result["source_files_sha256"][name])
+
+        equity = pinned("_equity.csv")
+        trades = pinned("_closed_trades.csv")
+        accounts.append({
+            **{key: case[key] for key in ("case", "strategy", "net_account_return_pct",
+                "max_close_mark_drawdown_pct", "closed_cycles", "profit_factor",
+                "saved_commission_usd", "saved_network_fees_usd", "saved_slippage_cost_usd")},
+            "start": int(equity[0]["ts"]),
+            "end": int(equity[-1]["ts"]) + ledger.INTERVAL_SECONDS,
+            "curve": [float(x["equity"]) for x in equity],
+            "position": float(equity[-1]["position_value"]), "cash": float(equity[-1]["cash"]),
+            "trades": [[int(x["entry_ts"]), int(x["exit_ts"]), float(x["entry_cost"]),
+                        float(x["net_pnl"]), float(x["entry_price"])] for x in trades],
+        })
+    screen = confirmation.run(root)
+    return {"accounts": accounts, "screen": screen, "bars": bars, "requested": requested, "previous": previous,
+            "coverage": archive, "journal": journal, "ledgerHash": result["source_summary_sha256"]}
+
+
+def desk_html(snapshot, lang="fa"):
+    import json
+    if lang not in ("en", "fa"):
+        raise ValueError("Unknown language")
+    journal = snapshot["journal"]
+    screen = snapshot["screen"]
+    if (screen["financial_decision"] != "NO-GO" or screen["live_trading"] != "DISABLED"
+            or screen["authorized_usd"] != 0 or screen["paper_days"] != 0
+            or screen["untouched_oos"] is not False):
+        raise ValueError("Invalid research classification")
+    if (journal["financial_decision"] != "NO-GO" or journal["live_trading"] != "DISABLED"
+            or journal["real_capital_authorized_usd"] != 0 or journal["actual_fills"] != 0
+            or journal["pnl_usdc"] is not None or journal["paper_qualified_days"] != 0):
+        raise ValueError("The offline desk cannot display a promoted record")
+    assets = Path(__file__).with_name("desk")
+    template = (assets / "desk.html").read_text(encoding="utf-8")
+    page = template.replace("{{LANG}}", lang).replace("{{CSS}}", (assets / "desk.css").read_text(encoding="utf-8"))
+    page = page.replace("{{JS}}", (assets / "desk.js").read_text(encoding="utf-8"))
+    data = json.dumps(snapshot, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
+    return page.replace("{{DATA}}", data)
+
+
+def write_desk(snapshot, output, lang="fa"):
+    page = desk_html(snapshot, lang)
+    with output.open("x", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+
+
 if __name__ == "__main__":
-    create_plots(Path(__file__).resolve().parents[1]/"reports/backtests")
+    import argparse
+    import sys
+    root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--desk", type=Path, help="Export a new, self-contained offline dashboard")
+    parser.add_argument("--lang", choices=("fa", "en"), default="fa")
+    args = parser.parse_args()
+    if args.desk:
+        if args.desk.resolve().is_relative_to(root):
+            parser.error("Choose a private file outside the repository for the archived candles.")
+        sys.path.insert(0, str(root))
+        sys.path.insert(0, str(root / "src"))
+        write_desk(desk_snapshot(root), args.desk, args.lang)
+    else:
+        create_plots(root / "reports/backtests")
