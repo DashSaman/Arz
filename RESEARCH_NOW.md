@@ -9,6 +9,14 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 31 December 2026 Tehran | Four-hour rotation and three hourly rules rejected
+
+Main `39ff216`, supplemental research on PR #118 only. Start with the [observed virtual trials](docs/en/spot_session_20261231.md) · [فارسی](docs/fa/spot_session_20261231.md), [minute replication](docs/en/scalp_transfer_20261231.md) · [فارسی](docs/fa/scalp_transfer_20261231.md), and [hourly test](docs/en/binance_holdout_20261231.md) · [فارسی](docs/fa/binance_holdout_20261231.md). Each includes private replay commands and SHA-256 receipts.
+
+The eight-pair Binance Spot experiment ran from 02:02:10 to 06:02:11 UTC with 241 observations. The 10 USDT virtual account ended at 9.69357173 after six closes and 9.68144730 after four at doubled costs. Both locked. The separate ETH endpoint test ended at 10.025982959 and 9.999315968. The historical minute replication has no valid continuous path. All three hourly rules failed their reserved or uninterrupted screens. No durable profit, no confirmed actual costs, zero qualified days and no transfer to Toobit. Financial NO-GO, live DISABLED, authorized capital zero.
+
+Auditor `19776d6`, roster and kernel `2353fb6`, dashboard `0b446ba`, historical code `4fd13a7` / `03ca125`, independent Go verifier `b9482fe`. From the repository with retained private data, use `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/plot_reports.py --session-inputs ../Arz-Spot-Scalp-20261231 --terminal-sha256 d92bd337bf5a4e90ada10d7656b1d054add98c7a76410d5ac64b185b4f664d9f --studies .. --desk "$out/desk.html" && echo "$out/desk.html"`. This never collects new data. Do not select or refit on these results. Keep the existing journals and require technical review, a distinct preregistered hypothesis, unused same-venue observations and independently verified settlement before any new qualification attempt. No production change or automatic activation.
+
 ## 31 December 2026 Tehran | Fixed seller-flow test rejected
 
 [English](docs/en/spot_flow_20261231.md) · [فارسی](docs/fa/spot_flow_20261231.md). Main `39ff216`, prior research `1fb4073`, plan `912ec64`, offline code `ed72913`. Reproduce with `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/strat01_spot_flow.py --private-inputs ../Arz-Spot-4h-20261231 --out "$out/flow.json" && sha256sum "$out/flow.json"`. Both reports record the pins and future validation protocol.
