@@ -1,6 +1,6 @@
 # ARZ RESEARCH NOW — single restart checkpoint
 
-**Latest supplemental research 2026-12-28 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
+**Latest supplemental research 2026-12-31 Tehran (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
 
 > **Start here before doing anything in Arz.** This is the entry point on `main` even when newer research work lives in unmerged draft branches. `PROJECT_STATUS.md` begins with the older 2026-10-13 MVP checkpoint and must not be mistaken for the latest research status.
 
@@ -8,6 +8,12 @@
 **Detailed Persian:** [docs/fa/research_current_checkpoint.md](docs/fa/research_current_checkpoint.md)  
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
+
+## 31 December 2026 Tehran | Offline trading desk and rejected trend confirmation
+
+[English](docs/en/offline_trading_desk_20261231.md) · [فارسی](docs/fa/offline_trading_desk_20261231.md). Reviewed main `39ff216`, frozen rule `dc8286f`, code `6f00f56`. Run `PYTHONPATH=src:. python3 scripts/plot_reports.py --desk ../desk.html --lang fa` on POSIX with a fresh private output path. Never publish the embedded archive.
+
+Arz replays 24 saved accounts and separately displays 125/385 paired observations. No original 999-bar CSV. The filtered 999-mark Base replay returned +1.8418% / +1.2771% at 1× / 2×, only seven closes and negative adjusted lower bounds. A residual trend position vetoed all final-fold entries. A separate 200-mark start lost 0.6026% / 0.8412%. Reject the filter. Zero paper days, actual P&L unknown, authorized $0. Bounded signal reads change code identity. Preserve old journals, require technical review and a new ID before any new paper experiment. Next require independent same-venue observations and verified costs.
 
 ## 29 December 2026 Tehran | Verified registration publication, actual archive replay, settlement intake, 471-trade signal falsification; NO-GO
 
