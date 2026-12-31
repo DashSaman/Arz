@@ -103,20 +103,20 @@ def purchase(rule, quantum, price, budget, rate, currency):
     return qty, net, D(0), fee, qty-fee-net
 
 
-def hold(seq, rule, quantum, start, end, factor, currency):
-    price = h.price_at(seq[start+1].open, factor, 1)
+def hold(seq, rule, quantum, start, end, factor, currency, delay=1):
+    price = h.price_at(seq[start+delay].open, factor, 1)
     qty, net, fee, _, dust = purchase(rule, quantum, price, D(20), D(factor)/1000, currency)
     require(h.valid_lot(rule,qty,price) and net > 0, "Unsupported passive entry")
     value = h.START - qty*price - fee + h.liquidation(seq[end-1].close,rule,factor,net)
     return float(value), str(dust)
 
 
-def metrics(daily, cycles, dd, holds, halt, held):
+def metrics(daily, cycles, dd, holds, halt, held, comparisons=COMPARISONS):
     values = [float(h.START)] + daily
     returns = [b/a-1 for a,b in zip(values,values[1:])]
     sd = statistics.stdev(returns) if len(returns) > 1 else 0
     logs = [math.log1p(x) for x in returns]
-    bounds = {str(b):bootstrap(logs, COMPARISONS, b) for b in (7,30)}
+    bounds = {str(b):bootstrap(logs, comparisons, b) for b in (7,30)}
     losses = -sum(x for x in cycles if x < 0)
     pf = float(sum(x for x in cycles if x > 0)/losses) if losses else None
     end = daily[-1]
@@ -131,16 +131,20 @@ def metrics(daily, cycles, dd, holds, halt, held):
             "corrected_lower":bounds, "checks":checks, "passed":all(checks.values())}
 
 
-def simulate(markets, rules, precision, start, end, schedule, factor, currency):
+def simulate(markets, rules, precision, start, end, schedule, factor, currency, *,
+             symbols=SYMBOLS, comparisons=COMPARISONS, delay=1, thin=False):
     require(type(factor) is int and factor in (1,2) and currency in ("base","quote"),
             "Invalid cost case")
-    require(set(markets) == set(rules) == set(precision) == set(SYMBOLS), "Market mismatch")
-    ref = markets[SYMBOLS[0]]
+    require(type(delay) is int and delay in (1,2) and type(thin) is bool
+            and type(comparisons) is int and comparisons >= COMPARISONS, "Invalid execution case")
+    require(symbols in (SYMBOLS, ("BTCUSDT",))
+            and set(markets) == set(rules) == set(precision) == set(symbols), "Market mismatch")
+    ref = markets[symbols[0]]
     require(672 <= start < end <= len(ref) and ref[start].t % 86400 == 0
             and (end-start) % 24 == 0, "Invalid sample")
-    require(all(type(i) is int and start <= i < end and i % 6 == 0 and s in SYMBOLS
+    require(all(type(i) is int and start <= i < end and i % 6 == 0 and s in symbols
                 for i,s in schedule.items()), "Invalid schedule")
-    risk = Risk(SpotLimits(slippage_bps=10*factor))
+    risk = Risk(SpotLimits(slippage_bps=10*factor, max_volume_fraction=.000001 if thin else .001))
     port = Portfolio(float(h.START))
     rate = D(factor)/1000
     cash = equity = h.START
@@ -161,12 +165,14 @@ def simulate(markets, rules, precision, start, end, schedule, factor, currency):
     for j in range(start, end):
         t = ref[j].t
         mark(t, equity)
-        buy, pending = pending, None
+        buy = None
+        if pending and j == pending[0]:
+            buy, pending = pending[1], None
         if j in schedule:
             eligible = held is None and not risk.halt_reason
             signals.append({"ts":t, "symbol":schedule[j], "eligible":eligible})
             if eligible:
-                pending = schedule[j]
+                pending = j+delay, schedule[j]
         sell = held is not None and j >= due
         if sell or buy:
             s = held if sell else buy
@@ -179,7 +185,7 @@ def simulate(markets, rules, precision, start, end, schedule, factor, currency):
                 qfee = h.commission(rule, qty*price, rate)
                 bfee = remainder = D(0)
             else:
-                debit = h.budget(seq, j-1, cash)
+                debit = h.budget(seq, j-delay, cash)
                 qty, net, qfee, bfee, remainder = purchase(
                     rule, precision[s], price, debit, rate, currency)
             gross = qty*price
@@ -229,8 +235,8 @@ def simulate(markets, rules, precision, start, end, schedule, factor, currency):
             for ticks in (b.high,b.low,b.close):
                 equity = cash + h.liquidation(ticks, rules[held], factor, units)
                 mark(t+HOUR-1, equity)
-            if risk.halt_reason and j+2 < due:
-                due, trigger = j+2, "risk"
+            if risk.halt_reason and j+1+delay < due:
+                due, trigger = j+1+delay, "risk"
         else:
             equity = cash
             mark(t+HOUR-1,equity)
@@ -243,10 +249,10 @@ def simulate(markets, rules, precision, start, end, schedule, factor, currency):
     require(h.START+sum(cycles) == (entered_cash if held else cash), "Cycle mismatch")
     if not held:
         require(abs(port.realized_pnl-float(sum(cycles))) < 1e-7, "Net mismatch")
-    controls = {s:hold(seq,rules[s],precision[s],start,end,factor,currency)
+    controls = {s:hold(seq,rules[s],precision[s],start,end,factor,currency,delay)
                 for s,seq in markets.items()}
     holds = {s:x[0] for s,x in controls.items()}
-    return {**metrics(daily,cycles,dd,holds,risk.halt_reason,held),
+    return {**metrics(daily,cycles,dd,holds,risk.halt_reason,held,comparisons),
             "start":spot.iso(ref[start].t), "end_exclusive":spot.iso(ref[end-1].t+HOUR),
             "factor":factor, "buy_fee":currency, "cash":str(cash),"held":held,"units":str(units),
             "inventory_mark":str(equity-cash),"gross_move":str(gross_move) if not held else None,
