@@ -1,0 +1,10 @@
+{
+  "id": "ARZ-SPOT-PARTICIPATION-20261231-V1",
+  "plan": "84d9c97",
+  "implementation": "8c2b0c2",
+  "plan_sha256": "cfb06f619cb08ccbbb41e668f9357557415a9612217454cf9d2a2c58fc973a4e",
+  "implementation_sha256": "204d75019389d8d41e7ea3680a27434be0f422c31edd9064eb79e883b21b1ff9",
+  "development_index_sha256": "817d9f6d0bd3e552f5f7610172034099ecbb47277261b62507799c2069f103e7",
+  "development_report_sha256": "cd01cef36b7359b8b559b538f87c5e1588a0ce9d8596d545a0fb4d30baece3b3",
+  "source": "Binance public Spot monthly ZIP and published SHA256, public symbol filters. Local UTC receipts. No private account inputs."
+}
