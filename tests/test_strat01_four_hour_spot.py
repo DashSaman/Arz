@@ -14,7 +14,7 @@ def bars(prices):
 
 class MinuteTests(unittest.TestCase):
     def test_pins_available_offline(self):
-        for path, digest in ((s.PLAN, s.PLAN_SHA), (s.INPUTS, s.INPUTS_SHA),
+        for path, digest in ((s.PLAN, s.PLAN_SHA), (s.INPUTS, s.INPUTS_SHA), (s.SWITCH_PLAN,s.SWITCH_SHA),
                              (s.FINE_PLAN, s.FINE_PLAN_SHA), (s.FINE_INPUTS, s.FINE_INPUTS_SHA)):
             self.assertTrue(s.pinned(path, digest))
 
@@ -54,6 +54,24 @@ class MinuteTests(unittest.TestCase):
 
 
 class ChallengeTests(unittest.TestCase):
+    def test_one_shared_budget_can_rotate_but_cannot_double_spend(self):
+        fixed=lambda seq:[s.Bar(i*60,p,p,p,p) for i,p in enumerate(seq)]
+        left, right = fixed([10,20,10]), fixed([20,10,20])
+        self.assertAlmostEqual(s.switched_ceiling(list(zip(left,right)),2),40)
+        flat=fixed([10]*240)
+        self.assertAlmostEqual(s.shared_windows(flat,flat,{})["upper_360_inconclusive_if_above_target"]["best_end"],10)
+        with self.assertRaises(ValueError):
+            s.shared_windows(flat,flat[1:]+flat[:1],{})
+
+    def test_switch_bound_dominates_exhaustive_trade_orders(self):
+        a,b = bars([80,70,100]),bars([35,55,50])
+        best=10
+        for order in itertools.combinations_with_replacement(range(3),4):
+            i,j,q,r=order
+            for first,second in itertools.product((a,b),repeat=2):
+                best=max(best,10*first[j].high/first[i].low*second[r].high/second[q].low)
+        self.assertGreaterEqual(s.switched_ceiling(list(zip(a,b)),2),best)
+
     def test_tied_aggregate_trade_times_use_consecutive_trade_ids(self):
         x=s.SCALE
         parent=s.Bar(10,10*x,10*x,9*x,9*x,5*x,3)

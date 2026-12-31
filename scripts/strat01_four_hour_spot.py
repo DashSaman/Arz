@@ -25,6 +25,8 @@ FINE_PLAN = PLAN.with_name("2026-12-31-four-hour-refinement.json")
 FINE_PLAN_SHA = "c775c29138a74052bfef1be339c17942f20190354947f5e1c9f0811ae01ac237"
 FINE_INPUTS = FINE_PLAN.with_name(FINE_PLAN.stem + "-inputs.json")
 FINE_INPUTS_SHA = "2adc62a3636b1d3e49ff083c2286909cee8b19a714af7f7e9338966e21a32c2b"
+SWITCH_PLAN = PLAN.with_name("2026-12-31-four-hour-switch.json")
+SWITCH_SHA = "4a54eaa51e46670cec1efb8e19810ed6dd65f4f7fa07f349aba8d54342bba91b"
 START, TARGET, MINUTES, MAX_CYCLES = 10, 18000, 240, 360
 STEP = 60
 SCALE = 10**8
@@ -169,13 +171,20 @@ def ceiling(seq, k=MAX_CYCLES):
         cash = max(cash, math.nextafter(units*row.high, math.inf))
         adjusted = math.nextafter(row.low*r, 0)
         units = max(units, math.nextafter(old/adjusted, math.inf))
+    return best, inflate(cash,r,k)
+
+
+def inflate(cash, r, k):
+    if type(k) is not int or k < 0:
+        raise ValueError("Invalid power")
     power = 1.
     while k:
         if k & 1:
             power = math.nextafter(power*r, math.inf)
         r = math.nextafter(r*r, math.inf)
         k //= 2
-    return best, math.nextafter(cash*power, math.inf)
+    return math.nextafter(cash*power, math.inf)
+
 
 def summary(seq, values):
     best = max(values)
@@ -291,6 +300,45 @@ def measure(seq, parts=None):
             **({"refined_upper_360":summary(seq,tightened)} if parts else {})}
 
 
+def switched_ceiling(pairs, k=MAX_CYCLES):
+    """One budget. Relax within-slice ordering, with no profit on an adjusted churn."""
+    if type(k) is not int or not 1 <= k <= MAX_CYCLES:
+        raise ValueError("Invalid trade bound")
+    r = math.nextafter(max(max(a.high/a.low,b.high/b.low) for a,b in pairs), math.inf)
+    cash, btc, eth = 1., 0., 0.
+    for a,b in pairs:
+        cash = max(cash, math.nextafter(btc*a.high,math.inf), math.nextafter(eth*b.high,math.inf))
+        btc = max(btc, math.nextafter(cash/math.nextafter(a.low*r,0),math.inf))
+        eth = max(eth, math.nextafter(cash/math.nextafter(b.low*r,0),math.inf))
+    return math.nextafter(START*inflate(cash,r,k),math.inf)
+
+
+def shared_windows(left, right, parts):
+    if (len(left) < MINUTES or len(left) != len(right)
+            or any(a.t != b.t or a.t != left[0].t+i*STEP for i,(a,b) in enumerate(zip(left,right)))):
+        raise ValueError("Cross-market timing mismatch")
+    pairs = [(a, sub) for a,b in zip(left,right) for sub in parts.get(b.t,(b,))]
+    offsets = [0]
+    for b in right:
+        offsets.append(offsets[-1]+len(parts.get(b.t,(b,))))
+    values = [switched_ceiling(pairs[start:end]) for start,end in zip(offsets,offsets[MINUTES:])]
+    return {"rolling_windows":len(values),"disjoint_windows":len(left)//MINUTES,
+            "upper_360_inconclusive_if_above_target":summary(left,values)}
+
+
+def switching(root):
+    plan = json.loads(pinned(SWITCH_PLAN,SWITCH_SHA))
+    report = json.loads(pinned(root/"spot-refined.json",plan["parent_result_sha256"]))
+    pins = json.loads(pinned(INPUTS,INPUTS_SHA))
+    shared = {}
+    for recent in (False,True):
+        btc,_ = read_sample(root,pins,"BTCUSDT",recent)
+        eth,_ = read_sample(root,pins,"ETHUSDT",recent)
+        parts = {} if recent else refinements(root,eth)
+        shared["recent" if recent else "2026-11"] = shared_windows(btc,eth,parts)
+    return {**report,"switch_plan_sha256":SWITCH_SHA,"shared_budget_upper_bounds":shared}
+
+
 def run(root, refine=False):
     plan = json.loads(pinned(PLAN, PLAN_SHA))
     pins = json.loads(pinned(INPUTS, INPUTS_SHA))
@@ -318,6 +366,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--private-inputs", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
-    parser.add_argument("--refine", action="store_true", help="Check finer pinned ETH timestamps")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--refine", action="store_true", help="Check finer pinned ETH timestamps")
+    mode.add_argument("--switch", action="store_true", help="Use spot-refined.json and both markets")
     args = parser.parse_args()
-    write(args.out, run(args.private_inputs, args.refine))
+    write(args.out, switching(args.private_inputs) if args.switch else run(args.private_inputs, args.refine))

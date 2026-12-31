@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="{{LANG}}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+<title>Arz · 4H / USDT</title>
+<style>
+*{box-sizing:border-box}body{background:#0d0e11;color:#ece9e1;margin:0;font:14px/1.7 Tahoma,Arial,sans-serif}
+main{width:min(1160px,96%);margin:0 auto 36px}header,.row,.tools,.hint{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid #333338;direction:ltr}header b{font:bold 23px Arial;letter-spacing:2px;color:#edcf96}
+header span,.stamp,bdi,output{direction:ltr;font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+header span{font-size:12px;color:#a6a7af}header i{margin-left:auto;font-style:normal;color:#e7919a;font-size:12px}
+h1{font-size:clamp(20px,3vw,30px);margin:17px 0 1px}p{color:#b4b2ae;margin:4px 0 13px}
+.row{justify-content:space-between}.tools{gap:7px}button,select{background:#212228;color:#ece9e1;padding:7px 12px;border:1px solid #37383f;border-radius:7px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#eaca8c}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #edcf96}
+button.active{background:#e8c588;color:#171514;border-color:#e8c588}button,select,bdi{white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.card,section{background:#16171c;border-radius:12px;border:1px solid #2e3036;padding:14px 17px}
+.card span,small{font-size:12px;color:#aeafb5}.card bdi{display:block;color:#f2d29a;font:bold 24px/1.45 Consolas,monospace}
+section{margin-top:12px}.stamp{font-size:13px;color:#c7c7cc}.down{color:#f18a93!important}.up{color:#73d0ae!important}
+canvas{display:block;width:100%;height:315px;direction:ltr;touch-action:pan-y}.hint{justify-content:space-between;gap:8px;color:#bbbbc3;font-size:12px}
+#cursor{color:#dcdde4;direction:ltr;font:12px Consolas,monospace;overflow-wrap:anywhere}
+input{width:100%;accent-color:#e5c285;direction:ltr;margin:14px 0 5px}
+table{width:100%;border-collapse:collapse;text-align:start}th,td{text-align:start;padding:9px;border-bottom:1px solid #2c2d33}
+th{font-size:12px;color:#b3b0aa;font-weight:normal}td:first-child{color:#f1d59d}article{overflow:auto}
+summary{cursor:pointer;color:#edcf96}details p{margin:12px 0 0}.note{font-size:12px;margin:12px 0 0}
+@media(max-width:720px){.grid{grid-template-columns:1fr 1fr;gap:6px}.card,section{padding:11px}.card bdi{font-size:20px}
+header{gap:8px}header span{font-size:10px}header i{font-size:10px}button,select{font-size:12px;padding:7px 9px}
+.stamp{font-size:11px}canvas{height:260px}th,td{font-size:11px;white-space:nowrap;padding:7px}.tools{gap:5px}}
+</style></head>
+<body><main><header><b>ARZ</b><span>BINANCE SPOT / 1m</span><i>NO-GO · OFFLINE</i><button id="lang"></button></header>
+<div id="view"></div></main><script type="application/json" id="data">{{SPOT}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), d=JSON.parse($('data').textContent);
+let fa=document.documentElement.lang==='fa', asset='BTCUSDT', recent=true, stress=false, start=760-1;
+const t=(en,faText)=>fa?faText:en;
+const sample=()=>d.samples[asset+(recent?'-recent.json':'-1m-2026-11.zip')];
+const n=(x,k=2)=>x.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k});
+const date=ms=>new Date(ms).toISOString().slice(0,16).replace('T',' ');
+const key=()=>stress?'2x':'1x';
+const stamps=(s,i)=>Date.parse(s.start_utc)+i*60000;
+const metric=(label,v,cls='')=>`<div class="card"><span>${label}</span><bdi class="${cls}">${v}</bdi></div>`;
+function account(bars,k){
+  let cash=10,units=0,events=[],curve=[];
+  const fee=k/1000,slip=k/2000;
+  for(let i=0;i<bars.length;i++){
+    const p=i===239?bars[i][3]:bars[i][0];
+    const enter=i>=21 && i<239 && 20*bars[i-2][3]>bars.slice(i-21,i-1).reduce((a,b)=>a+b[3],0);
+    if(enter && cash){units=cash/(1+fee)/(p*(1+slip));cash=0;events.push([i,true])}
+    if(!enter && units){cash=units*p*(1-slip)*(1-fee);units=0;events.push([i,false])}
+    curve.push(cash+units*bars[i][3]);
+  }
+  return {curve,events,cash,hold:10*bars[239][3]/bars[0][0]*(1-slip)*(1-fee)/(1+slip)/(1+fee)};
+}
+function render(){
+  document.documentElement.lang=fa?'fa':'en';
+  document.body.dir=fa?'rtl':'ltr';$('lang').textContent=fa?'EN':'فارسی';
+  const s=sample(), a=d.shared_budget_upper_bounds[recent?'recent':'2026-11'];
+  const cases=Object.values(d.samples);
+  $('view').innerHTML=`<h1>${t('Four hours with 10 USDT','چهار ساعت با ۱۰ تتر')}</h1>
+   <p>${t('No tested window reached 18,000 USDT. This is a private historical replay.','هیچ پنجرهٔ آزموده‌شده‌ای به ۱۸٬۰۰۰ تتر نرسید. این بازپخش تاریخی برای استفادهٔ خصوصی است.')}</p>
+   <div class="row"><div class="tools" dir="ltr"><button id="btc" class="${asset==='BTCUSDT'?'active':''}">BTC/USDT</button><button id="eth" class="${asset==='ETHUSDT'?'active':''}">ETH/USDT</button></div>
+   <div class="tools"><select id="period" aria-label="Period"><option value="recent">${t('30–31 Dec 2026','۳۰ و ۳۱ دسامبر ۲۰۲۶')}</option><option value="month">${t('November 2026','نوامبر ۲۰۲۶')}</option></select>
+   <button id="cost">${t('Costs','هزینه')} <bdi>${stress?'2×':'1×'}</bdi></button></div></div>
+   <div class="grid" id="metrics"></div>
+   <section><div class="row"><strong><bdi>${asset.slice(0,3)}/USDT · 1m</bdi></strong><span class="stamp" id="dates"></span>
+   <div class="tools"><button id="best">${t('Best SMA window','بهترین بازهٔ این قاعده')}</button><button id="last">${t('Latest','آخرین بازه')}</button></div></div>
+   <canvas id="chart" aria-label="OHLC and simulated equity" role="img"></canvas>
+   <div class="hint"><span>▲ ${t('Buy','خرید')}　▼ ${t('Sell','فروش')}　<b style="color:#eaca8c">━ ${t('Equity','ارزش حساب')}</b></span><output id="cursor"></output></div>
+   <input type="range" min="0" max="${s.rolling_windows-1}" value="${start}" aria-label="4h UTC window" id="move">
+   <div class="row"><small>${t('Shift the 4h window one minute at a time','پنجرهٔ چهارساعته را دقیقه به دقیقه جابه‌جا کنید')}</small><output id="count"></output></div></section>
+   <section><div class="row"><strong>${t('All windows · SMA20','همهٔ پنجره‌ها · میانگین ۲۰ دقیقه')}</strong><small>${t('Closing balances in USDT','ماندهٔ پایانی به تتر')}</small></div>
+   <article><table><thead><tr>${[t('Pair','جفت'),t('Period','بازه'),t('Windows','پنجره‌ها'),t('Best','بهترین'),t('Median','میانه'),t('Profitable','سودده'),t('Above 18k','بیش از ۱۸ هزار')].map(x=>'<th>'+x+'</th>').join('')}</tr></thead>
+   <tbody>${cases.map(q=>{const r=q.outcomes['sma_'+key()];return '<tr>'+[q.file.slice(0,3),q.file.endsWith('zip')?'2026-11':'12/30–31',n(q.rolling_windows,0),n(r.best_end,4),n(r.median_end,4),r.above_start,r.above_target].map(x=>'<td><bdi>'+x+'</bdi></td>').join('')+'</tr>'}).join('')}</tbody></table></article>
+   <p class="note">${t('Windows overlap. Only 184 non-overlapping time intervals across the two samples. Prices and fees on other venues remain unverified.','پنجره‌ها هم‌پوشانی دارند. در دو نمونه فقط ۱۸۴ بازهٔ زمانی مجزا وجود دارد. قیمت و کارمزد بازارهای دیگر تأیید نشده است.')}</p></section>
+   <section><details open><summary>${t('Could perfect foresight change the result?','اگر آینده را از قبل می‌دانستیم چه می‌شد؟')}</summary><p>
+   ${t('For the selected period, even the most generous upper limit on 360 sequential trips with one shared balance across BTC and ETH is','در کل دورهٔ انتخابی، بزرگ‌ترین حد بالای محاسبه‌شده برای حداکثر ۳۶۰ رفت‌وبرگشت متوالی با یک حساب مشترک بین بیت‌کوین و اتریوم برابر است با')}
+   <bdi>${n(a.upper_360_inconclusive_if_above_target.best_end)} USDT</bdi>.
+   ${t('This loose bound assumes zero fees and unlimited liquidity. It is not an achievable return or a forecast.','این حد بسیار خوش‌بینانه با هزینهٔ صفر و نقدشوندگی نامحدود حساب شده است. این عدد سود قابل دستیابی یا پیش‌بینی نیست.')}</p>
+   <p>${t('Buy above the mean of 20 closes, exit at or below it. Wait one full minute, fill at the next open and close any remaining position at the last close. Each leg assumes 0.10% fee and 0.05% adverse price, both doubled for stress. No borrowing, exchange size filters or live orders. The actual Arz reserve blocks a 10 USDT account.','بالای میانگین ۲۰ قیمت پایانی خرید و روی میانگین یا پایین‌تر فروش انجام می‌شود. پس از یک دقیقهٔ کامل، اجرا در قیمت بازشدن بعدی فرض می‌شود. موقعیت باقی‌مانده در پایان بسته می‌شود. فرض هر سمت ۰٫۱٪ کارمزد و ۰٫۰۵٪ تغییر نامطلوب قیمت است. در حالت فشار هر دو دوبرابر می‌شوند. اهرم، محدودیت اندازهٔ سفارش صرافی و سفارش واقعی در این شبیه‌سازی وجود ندارد. ذخیرهٔ نقدی Arz مانع شروع با ۱۰ واحد است.')}</p></details></section>`;
+  $('period').value=recent?'recent':'month';
+  $('period').onchange=e=>{recent=e.target.value==='recent';start=sample().rolling_windows-1;render()};
+  $('btc').onclick=()=>{asset='BTCUSDT';render()};$('eth').onclick=()=>{asset='ETHUSDT';render()};
+  $('cost').onclick=()=>{stress=!stress;render()};
+  $('last').onclick=()=>{start=s.rolling_windows-1;update()};
+  $('best').onclick=()=>{start=(Date.parse(s.outcomes['sma_'+key()].best_start_utc)-Date.parse(s.start_utc))/60000;update()};
+  $('move').oninput=e=>{start=+e.target.value;update()};update();
+}
+function update(){
+ const s=sample(),ms=stamps(s,start),bars=s.bars.slice(start,start+240),r=account(bars,stress?2:1);
+ $('move').value=start;$('count').textContent=n(start+1,0)+' / '+n(s.rolling_windows,0);
+ $('dates').textContent=date(ms)+' → '+date(ms+14400000)+' UTC';
+ $('metrics').innerHTML=metric(t('SMA20 balance','ماندهٔ استراتژی'),n(r.cash,4),r.cash>=10?'up':'down')+
+ metric(t('Hold balance','ماندهٔ نگهداری'),n(r.hold,4),r.hold>=10?'up':'down')+metric(t('Cash only','وجه نقد'),n(10,4))+
+ metric(t('Closed trades','معاملهٔ بسته'),r.events.length/2);
+ const cv=$('chart'),ctx=cv.getContext('2d'),w=cv.clientWidth,h=cv.clientHeight,ratio=window.devicePixelRatio||1;
+ cv.width=Math.round(w*ratio);cv.height=Math.round(h*ratio);ctx.scale(ratio,ratio);ctx.direction='ltr';
+ const x=i=>5+(w-74)*(i+.5)/240, lo=Math.min(...bars.map(b=>b[2])),hi=Math.max(...bars.map(b=>b[1]));
+ const y=p=>21+(hi-p)/(hi-lo||1)*(h*.58-26),emin=Math.min(10,...r.curve),emax=Math.max(10,...r.curve);
+ const ey=v=>h*.70+(emax-v)/(emax-emin||1)*h*.19;
+ function draw(ix){
+  ctx.clearRect(0,0,w,h);ctx.font='11px Consolas, monospace';ctx.textAlign='left';
+  const line=(x1,y1,x2,y2,c)=>{ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.stroke()};
+  for(let i=0;i<4;i++){const p=lo+(hi-lo)*i/3;line(4,y(p),w-68,y(p),'#30313b');ctx.fillStyle='#b4b1b1';ctx.fillText(n(p/1e8),w-64,y(p)+3)}
+  for(let i=0;i<240;i+=60){line(x(i),12,x(i),h-24,'#25272d');ctx.fillStyle='#a5a4ad';ctx.fillText(date(ms+i*60000).slice(11),x(i),h-6)}
+  bars.forEach(([o,top,bottom,c],i)=>{const col=c>=o?'#6dc5a9':'#e37f8d';line(x(i),y(top),x(i),y(bottom),col);
+    const bw=Math.max(1,(w-74)/330);ctx.fillStyle=col;ctx.fillRect(x(i)-bw/2,y(Math.max(o,c)),bw,Math.max(1,Math.abs(y(c)-y(o))))});
+  ctx.textAlign='center';r.events.forEach(([i,b])=>{ctx.fillStyle=b?'#85ebc6':'#ff9da8';ctx.fillText(b?'▲':'▼',x(i),b?y(bars[i][2])+12:y(bars[i][1])-6)});
+  ctx.textAlign='left';line(4,ey(10),w-68,ey(10),'#545049');ctx.strokeStyle='#eaca8c';ctx.beginPath();
+  r.curve.forEach((v,i)=>ctx.lineTo(x(i),ey(v)));ctx.stroke();ctx.fillStyle='#f0d7a1';ctx.fillText(n(r.cash,4),w-64,ey(r.cash)+3);
+  if(ix!==239)line(x(ix),10,x(ix),h-24,'#b7b3a9');
+  $('cursor').textContent=date(ms+ix*60000).slice(11)+' UTC · '+n(bars[ix][3]/1e8)+' · '+n(r.curve[ix],4)+' USDT';
+ }
+ cv.onpointermove=e=>draw(Math.max(0,Math.min(239,Math.floor((e.offsetX-5)*240/(w-74)))));
+ cv.onpointerleave=()=>draw(239);draw(239);
+}
+$('lang').onclick=()=>{fa=!fa;render()};window.onresize=update;render();
+</script></body></html>

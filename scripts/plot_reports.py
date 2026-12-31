@@ -211,6 +211,29 @@ def write_desk(snapshot, output, lang="fa"):
         f.write(page)
 
 
+def write_spot_desk(folder, output, lang="fa"):
+    """Keep the one-minute exchange view isolated from legacy Base evidence."""
+    import json
+    from scripts import strat01_four_hour_spot as spot
+
+    if output.resolve().is_relative_to(spot.ROOT) or lang not in ("fa", "en"):
+        raise ValueError("Use a supported language and a private path outside Git")
+    report = json.loads(spot.pinned(folder / "spot-switch.json",
+        "979861c4516a8ddcd31bb8a6c6b8d7b70744cfd2d69b3d1e2238723db5ccc498"))
+    pins = json.loads(spot.pinned(spot.INPUTS, spot.INPUTS_SHA))
+    for symbol in ("BTCUSDT", "ETHUSDT"):
+        for recent in (True, False):
+            seq, meta = spot.read_sample(folder, pins, symbol, recent)
+            sample = report["samples"][meta["file"]]
+            if sample["input_sha256"] != meta["input_sha256"] or sample["minutes"] != len(seq):
+                raise ValueError("Spot sample mismatch")
+            sample["bars"] = [bar[1:5] for bar in seq]
+    template = (Path(__file__).with_name("desk") / "spot.html").read_text(encoding="utf-8")
+    data = json.dumps(report, separators=(",", ":"), allow_nan=False).replace("<", "\\u003c")
+    with output.open("x", encoding="utf-8", newline="\n") as f:
+        f.write(template.replace("{{LANG}}", lang).replace("{{SPOT}}", data))
+
+
 if __name__ == "__main__":
     import argparse
     import sys
@@ -218,12 +241,18 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--desk", type=Path, help="Export a new, self-contained offline dashboard")
     parser.add_argument("--lang", choices=("fa", "en"), default="fa")
+    parser.add_argument("--spot-inputs", type=Path, help="Render the private pinned 1m spot study only")
     args = parser.parse_args()
+    if args.spot_inputs and not args.desk:
+        parser.error("--spot-inputs requires --desk")
     if args.desk:
         if args.desk.resolve().is_relative_to(root):
             parser.error("Choose a private file outside the repository for the archived candles.")
         sys.path.insert(0, str(root))
         sys.path.insert(0, str(root / "src"))
-        write_desk(desk_snapshot(root), args.desk, args.lang)
+        if args.spot_inputs:
+            write_spot_desk(args.spot_inputs, args.desk, args.lang)
+        else:
+            write_desk(desk_snapshot(root), args.desk, args.lang)
     else:
         create_plots(root / "reports/backtests")
