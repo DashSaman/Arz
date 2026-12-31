@@ -9,6 +9,12 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 31 December 2026 Tehran | Binance Spot four-hour falsification
+
+[English](docs/en/four_hour_spot_20261231.md) · [فارسی](docs/fa/four_hour_spot_20261231.md). Main `39ff216`, frozen study `81a8232`, refinement `84fd812`, rotation check `03ba280`, code `c4f9393`. Reopen the private result using `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/plot_reports.py --spot-inputs ../Arz-Spot-4h-20261231 --desk "$out/spot.html" --lang fa && echo "$out/spot.html"`. Input pins, coverage and reproduction are in both reports.
+
+Public BTCUSDT and ETHUSDT minute samples cover November 2026 and 999 closed minutes ending 31 December 00:36 UTC. Zero successes from 10 to above 18,000 USDT across 87,442 symbol windows. Even free hindsight rotation through one shared cash budget falls short in all 43,721 synchronized windows under the 360-trip limit. Reject the SMA20 rule. Do not select or tune a winner on these data. No Toobit, TradingView or Base prices entered this study. No qualified days or verified costs. NO-GO, live DISABLED, authorized $0. Preserve prior experiments. Any new candidate needs distinct preregistration, independent same-venue observations, authenticated settlement and review.
+
 ## 31 December 2026 Tehran | Four-hour range, paper reconciliation and Spot fee reserves
 
 [English](docs/en/offline_trading_desk_20261231.md) · [فارسی](docs/fa/offline_trading_desk_20261231.md). Main `39ff216`, freeze `4f8ea0f`, desk `7e31ecc`, settlement `f156b08`. POSIX export to a fresh private path with `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/plot_reports.py --desk "$out/desk-v2.html" --lang fa && echo "$out/desk-v2.html"`. Select **Live disabled** to review coverage and target arithmetic.
