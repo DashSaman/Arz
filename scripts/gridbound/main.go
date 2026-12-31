@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"io"
 	"math"
+	"math/bits"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -34,6 +35,36 @@ type sample struct {
 	AtLeastTargetUpper int `json:",omitempty"`
 }
 type report struct{ All, Complete sample }
+
+// A purchase and sale less than a minute apart must fall in the same
+// or adjacent UTC buckets. Ignore intrabar ordering and exact elapsed time
+// to get a generous upper bound, never a claim of achievable execution.
+type singleBound struct {
+	TradedMinutes, AdjacentPairs int
+	LowTicks, HighTicks          uint64
+	BuyMinuteUTC, SellMinuteUTC  time.Time
+	lastTime                     int64
+	lastLow                      uint64
+}
+
+func (b *singleBound) addPrint(at int64, low, high uint64) {
+	entry, buy := low, at
+	if b.TradedMinutes > 0 && at-b.lastTime == 60 {
+		b.AdjacentPairs++
+		if b.lastLow < low {
+			entry, buy = b.lastLow, b.lastTime
+		}
+	}
+	b.TradedMinutes++
+	b.lastTime, b.lastLow = at, low
+	// Compare high/entry against the best previous rational exactly.
+	ah, al := bits.Mul64(high, b.LowTicks)
+	bh, bl := bits.Mul64(b.HighTicks, entry)
+	if b.LowTicks == 0 || ah > bh || (ah == bh && al > bl) {
+		b.LowTicks, b.HighTicks = entry, high
+		b.BuyMinuteUTC, b.SellMinuteUTC = time.Unix(buy, 0).UTC(), time.Unix(at, 0).UTC()
+	}
+}
 
 func ticks(s string) (float64, error) {
 	whole, part, _ := strings.Cut(s, ".")
@@ -64,6 +95,10 @@ func readMonth(data []byte, name string, rows []row, asset int, first time.Time)
 }
 
 func readScaled(data []byte, name string, rows []row, asset int, first time.Time, scale int64) error {
+	return readPrices(data, name, rows, asset, first, scale, nil)
+}
+
+func readPrices(data []byte, name string, rows []row, asset int, first time.Time, scale int64, bound *singleBound) error {
 	if scale != 1000 && scale != 1000000 {
 		return fmt.Errorf("unknown source clock")
 	}
@@ -104,6 +139,15 @@ func readScaled(data []byte, name string, rows []row, asset int, first time.Time
 		if e != nil {
 			return e
 		}
+		if bound != nil {
+			open, e1 := ticks(fields[1])
+			high, e2 := ticks(fields[2])
+			low, e3 := ticks(fields[3])
+			if e1 != nil || e2 != nil || e3 != nil || low > min(open, rows[i][asset]) || high < max(open, rows[i][asset]) {
+				return fmt.Errorf("invalid traded range")
+			}
+			bound.addPrint(opened/scale, uint64(low), uint64(high))
+		}
 	}
 	if _, e = r.Read(); e != io.EOF {
 		return fmt.Errorf("extra row or invalid stream")
@@ -111,7 +155,7 @@ func readScaled(data []byte, name string, rows []row, asset int, first time.Time
 	return nil
 }
 
-func load(root string, recent bool) ([]row, error) {
+func load(root string, recent bool, bounds *[len(names)]singleBound) ([]row, error) {
 	first, months, scale := start, 6, int64(1000)
 	path, digest := "research/strat01/2026-12-31-scalp-transfer-pins.json", pinSHA
 	if recent {
@@ -137,7 +181,11 @@ func load(root string, recent bool) ([]row, error) {
 			if e != nil {
 				return nil, fmt.Errorf("%s: %w", name, e)
 			}
-			if e = readScaled(data, name, rows[begin:end], s, month, scale); e != nil {
+			var bound *singleBound
+			if bounds != nil {
+				bound = &bounds[s]
+			}
+			if e = readPrices(data, name, rows[begin:end], s, month, scale, bound); e != nil {
 				return nil, fmt.Errorf("%s: %w", name, e)
 			}
 		}
@@ -205,18 +253,36 @@ func measureWidth(rows []row, width int) report {
 
 func main() {
 	dual := len(os.Args) == 3 && (os.Args[1] == "--both-2023" || os.Args[1] == "--both-2026")
-	if len(os.Args) != 2 && !dual {
-		fmt.Fprintln(os.Stderr, "usage: gridbound [--both-2023|--both-2026] ARCHIVES")
+	single := len(os.Args) == 3 && (os.Args[1] == "--single-2023" || os.Args[1] == "--single-2026")
+	if len(os.Args) != 2 && !dual && !single {
+		fmt.Fprintln(os.Stderr, "usage: gridbound [--both-2023|--both-2026|--single-2023|--single-2026] ARCHIVES")
 		os.Exit(2)
 	}
-	rows, e := load(os.Args[len(os.Args)-1], dual && os.Args[1] == "--both-2026")
+	var bounds *[len(names)]singleBound
+	if single {
+		bounds = new([len(names)]singleBound)
+	}
+	rows, e := load(os.Args[len(os.Args)-1], (dual || single) && strings.HasSuffix(os.Args[1], "-2026"), bounds)
 	if e != nil {
 		fmt.Fprintln(os.Stderr, e)
 		os.Exit(1)
 	}
-	var out any = measure(rows)
-	if dual {
-		out = map[string]any{"four": out, "day": measureWidth(rows, 1440), "sample": os.Args[1], "minutes": len(rows)}
+	var out any
+	if single {
+		pairs := make(map[string]singleBound)
+		for s, name := range names {
+			if bounds[s].TradedMinutes == 0 {
+				fmt.Fprintln(os.Stderr, "no traded range", name)
+				os.Exit(1)
+			}
+			pairs[name] = bounds[s]
+		}
+		out = map[string]any{"sample": os.Args[1], "minutes": len(rows), "gross_upper_only": pairs}
+	} else {
+		out = measure(rows)
+		if dual {
+			out = map[string]any{"four": out, "day": measureWidth(rows, 1440), "sample": os.Args[1], "minutes": len(rows)}
+		}
 	}
 	if e = json.NewEncoder(os.Stdout).Encode(out); e != nil {
 		fmt.Fprintln(os.Stderr, e)

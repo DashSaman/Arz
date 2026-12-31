@@ -269,6 +269,95 @@ def write_session_desk(folder, output, lang="fa", *, terminal=None, through=None
         f.write(page.replace("{{DATA}}", blob))
 
 
+ARENA_SHA = "769d172f5a15005376485579fc438909dbe624b067cfb4ec118e723d9ae38c94"
+SINGLE_BOUNDS = {
+    "2023": "96aa42bd3cc1eb059c5bde1ede7a03f36c794ba6443a99d0d98d96b59a71ddac",
+    "2026": "744e0e62261b17c4c64e36ff20ba8619f71c9fd4858d63edc84eca2e20867b16",
+}
+
+
+def arena_window(row, minutes):
+    """Reconcile each round trip and keep rejected requests out of cash and fees."""
+    from decimal import Decimal as D
+
+    if "untraded_minute" in row:
+        return {"start": row["start"], "missing": [s[:-4] for s in row["untraded_minute"]]}
+    if row["end_if_flat"] is None:
+        raise ValueError("This export supports only unavailable or fully closed windows")
+    cash, fees, held = D(10), D(0), None
+    previous = closed = 0
+    events = []
+    for e in row["events"]:
+        minute = e["block"] * 240 + e["step"]
+        if not (1 <= e["step"] <= 240 and previous < minute <= minutes):
+            raise ValueError("Invalid execution clock")
+        previous = minute
+        symbol, side = e["symbol"][:-4], e["side"]
+        if not e["filled"]:
+            events.append([minute, symbol, side, None, None, None, None, str(cash)])
+            continue
+        units, gross, fee = (D(e[k]) for k in ("units", "gross", "fee_if_filled"))
+        pnl = None
+        if side == "buy" and held is None:
+            held = symbol, units, gross + fee
+            cash -= gross + fee
+        elif side == "sell" and held and held[:2] == (symbol, units):
+            pnl = gross - fee - held[2]
+            if pnl != D(row["pnl"][closed]):
+                raise ValueError("Net close mismatch")
+            closed += 1
+            held = None
+            cash += gross - fee
+        else:
+            raise ValueError("Unmatched fill")
+        fees += fee
+        events.append([minute, symbol, side, str(units), str(gross), str(fee),
+                       None if pnl is None else str(pnl), str(cash)])
+    if (held or not closed == row["closed"] == len(row["pnl"])
+            or not cash == D(row["end_if_flat"]) == D(row["cash"])):
+        raise ValueError("Unreconciled trial")
+    return {"start": row["start"], "end": str(cash), "fees": str(fees), "events": events,
+            "lock": row["stopped"], "dd": row["drawdown"], "closed": closed}
+
+
+def arena_snapshot(folder):
+    """Only accept the exact audited study. Never rescore or combine horizons."""
+    import json
+    from scripts import strat01_four_hour_spot as spot
+
+    report = json.loads(spot.pinned(folder / "study.json", ARENA_SHA))
+    data = {"id": report["id"], "sha": ARENA_SHA, "cases": []}
+    if any((folder / f"single-{year}.json").exists() for year in SINGLE_BOUNDS):
+        data["bounds"] = {}
+        for year, digest in SINGLE_BOUNDS.items():
+            source = json.loads(spot.pinned(folder / f"single-{year}.json", digest))
+            data["bounds"][year] = {"sha": digest, "pairs": source["gross_upper_only"]}
+    for run in report["results"]:
+        case = {}
+        for key, minutes in (("four", 240), ("day", 1440)):
+            group = run[key]
+            case[key] = {k: group[k] for k in ("wins", "losses", "ties", "flat", "closed",
+                                               "median", "best", "worst", "target_hits")}
+            case[key]["windows"] = [arena_window(row, minutes) for row in group["windows"]]
+        data["cases"].append(case)
+    return data
+
+
+def write_arena(folder, output, lang="fa"):
+    """Build a private interactive view of the archived Spot challenges."""
+    import json
+
+    if output.resolve().is_relative_to(Path(__file__).resolve().parents[1]) or lang not in ("fa", "en"):
+        raise ValueError("Use a supported language and a private path outside Git")
+    data = json.dumps(arena_snapshot(folder), separators=(",", ":"), allow_nan=False)
+    assets = Path(__file__).with_name("desk")
+    page = (assets / "arena.html").read_text(encoding="utf-8").replace("{{LANG}}", lang)
+    for token, name in (("{{CSS}}", "arena.css"), ("{{JS}}", "arena.js")):
+        page = page.replace(token, (assets / name).read_text(encoding="utf-8"))
+    with output.open("x", encoding="utf-8", newline="\n") as f:
+        f.write(page.replace("{{DATA}}", data.replace("<", "\\u003c")))
+
+
 if __name__ == "__main__":
     import argparse
     import sys
@@ -277,6 +366,7 @@ if __name__ == "__main__":
     parser.add_argument("--desk", type=Path, help="Export a new, self-contained offline dashboard")
     parser.add_argument("--lang", choices=("fa", "en"), default="fa")
     sources = parser.add_mutually_exclusive_group()
+    sources.add_argument("--arena-inputs", type=Path, help="Explore the pinned 4h and 24h Spot study")
     sources.add_argument("--spot-inputs", type=Path, help="Render the private pinned 1m spot study only")
     sources.add_argument("--session-inputs", type=Path, help="Render an audited virtual rotation")
     binding = parser.add_mutually_exclusive_group()
@@ -284,7 +374,7 @@ if __name__ == "__main__":
     binding.add_argument("--through", type=int, help="Last step of an incomplete prefix, 0 to 239")
     parser.add_argument("--studies", type=Path, help="Parent of the two private historical studies")
     args = parser.parse_args()
-    if (args.spot_inputs or args.session_inputs) and not args.desk:
+    if (args.spot_inputs or args.session_inputs or args.arena_inputs) and not args.desk:
         parser.error("Choose --desk for the private export")
     if (args.studies or args.terminal_sha256 or args.through is not None) and not args.session_inputs:
         parser.error("Session options require --session-inputs")
@@ -293,7 +383,9 @@ if __name__ == "__main__":
             parser.error("Choose a private file outside the repository for the archived candles.")
         sys.path.insert(0, str(root))
         sys.path.insert(0, str(root / "src"))
-        if args.session_inputs:
+        if args.arena_inputs:
+            write_arena(args.arena_inputs, args.desk, args.lang)
+        elif args.session_inputs:
             write_session_desk(args.session_inputs, args.desk, args.lang,
                                terminal=args.terminal_sha256, through=args.through, studies=args.studies)
         elif args.spot_inputs:
