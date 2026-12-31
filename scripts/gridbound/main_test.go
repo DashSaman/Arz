@@ -91,3 +91,50 @@ func TestTickValidation(t *testing.T) {
 		t.Fatal(n, e)
 	}
 }
+
+func TestExtendedWindowClockAndThreshold(t *testing.T) {
+	var s sample
+	s.add(10, 18000)
+	s.add(11, 18001)
+	if s.AtLeastTargetUpper != 2 || s.OverTargetUpper != 1 {
+		t.Fatal(s)
+	}
+	rows := make([]row, 1442)
+	for i := range rows {
+		rows[i] = row{10, 10, 10, 10}
+	}
+	rows[0][0] = 0
+	rows[1441][1] = 20
+	got := measureWidth(rows, 1440)
+	if got.All.Windows != 2 || got.Complete.Windows != 1 || got.All.End != 1441 ||
+		got.All.Max < 20 || got.All.Max > 20.000000001 {
+		t.Fatal(got)
+	}
+	if measureWidth(rows[:1440], 1440).All.Windows != 0 {
+		t.Fatal("counted an incomplete day")
+	}
+}
+
+func TestMicrosecondBoundaryAndSilence(t *testing.T) {
+	for _, tc := range []struct {
+		end   string
+		valid bool
+	}{{"59999999", true}, {"59999", false}, {"60000000", false}} {
+		var buf bytes.Buffer
+		z := zip.NewWriter(&buf)
+		w, err := z.Create("test.csv")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := w.Write([]byte("0,1,1,1,1,1," + tc.end + ",1,1,1,1,0\n")); err != nil {
+			t.Fatal(err)
+		}
+		if err := z.Close(); err != nil {
+			t.Fatal(err)
+		}
+		err = readScaled(buf.Bytes(), "test.zip", make([]row, 1), 0, time.Unix(0, 0), 1000000)
+		if (err == nil) != tc.valid {
+			t.Fatal(tc, err)
+		}
+	}
+}
