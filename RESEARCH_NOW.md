@@ -9,6 +9,12 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 31 December 2026 Tehran | Arz learning path and cost attribution
+
+[English](docs/en/arz_learning_path_20261231.md) · [فارسی](docs/fa/arz_learning_path_20261231.md). Start with exercises 1–5. Main `39ff216`, prior result `7a09d92`, lesson plan `0d8dd92`, fixed-path diagnostic `6faf3cf`. Reproduce privately with `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/strat01_four_hour_spot.py --attribute --private-inputs ../Arz-Spot-4h-20261231 --out "$out/spot-attribution.json" && sha256sum "$out/spot-attribution.json"`. Both guides contain the source pins and expected output hash.
+
+The November BTC and ETH SMA20 accounts lost money before costs. Of 368 disjoint symbol windows across 184 shared times, only three beat cash and none beat both cash and matched hold at 10 + 5 bps per leg. Post hoc diagnosis only. Keep the rejection. Next require independent authorized same-venue observations, executable quotes and verified settlement before a new preregistered evaluation. No new paper days, financial NO-GO, live DISABLED, authorized capital zero.
+
 ## 31 December 2026 Tehran | Binance Spot four-hour falsification
 
 [English](docs/en/four_hour_spot_20261231.md) · [فارسی](docs/fa/four_hour_spot_20261231.md). Main `39ff216`, frozen study `81a8232`, refinement `84fd812`, rotation check `03ba280`, code `c4f9393`. Reopen the private result using `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/plot_reports.py --spot-inputs ../Arz-Spot-4h-20261231 --desk "$out/spot.html" --lang fa && echo "$out/spot.html"`. Input pins, coverage and reproduction are in both reports.
