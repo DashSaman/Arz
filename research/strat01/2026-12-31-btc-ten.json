@@ -1,0 +1,28 @@
+{
+  "id": "ARZ-BTC-TEN-20261231-V1",
+  "parent": "01482f3",
+  "role": "Predeclared exploratory comparison on new hourly archives. Calendar overlap with other studies and familiarity with Bitcoin prevent an independent profitability claim. No tuning after scoring.",
+  "symbol": "BTCUSDT",
+  "venue": "Binance Spot",
+  "index": "Public monthly 1h ZIP plus SHA256, 2024-01 through 2026-10. Stop on protocol errors. Reuse local Binance filter snapshot, no account or fresh fees.",
+  "filters": "dfd56e52ebba2a0f7e98c066fbf47ef33de8cba6695a8bd2d7580678d0964c5a",
+  "windows": "Jan-Jun 2024 warm-up. Development Jul-Oct 2024. Freeze implementation before scoring. Score Nov 2024 through Oct 2026 separately, then the full continuous Jul 2024 through Oct 2026 without resets. Walk forward daily. Four six-month panels in the reserve.",
+  "question": "Do seven simultaneous positive votes among ten causal signals improve risk-adjusted long-only net growth relative to cash and the passive control? Compare each signal alone and all ten leave-one-out variants with the same seven-vote requirement. No strategy selection from held-out outcomes.",
+  "boundary": "00 UTC, only completed prior bars. D is the latest daily close. Use rolling prior 90 daily feature states and their already completed next 01-13 UTC open-to-open simple returns. Hurdle 0.0041. All rules vote or abstain. Fixed constants across costs.",
+  "models": {
+    "power": "180 trailing daily closes, OLS log price vs log days since 2009-01-03, forecast half a day beyond D. Vote above D*(1+hurdle).",
+    "analog": "Delay embedding inspired by nonlinear dynamics. Seven nearest historical triples of daily log returns by Euclidean distance. Vote if average subsequent session return exceeds hurdle. No inference of deterministic chaos.",
+    "bayes": "Beta(1,1) posterior mean above 0.5 for return exceeding hurdle conditional on previous day sign.",
+    "fourier": "Last 84 session returns, extrapolate mean plus least-squares harmonics with fixed periods 7, 14, 28 days one step. Vote above hurdle.",
+    "gradient": "Binary logistic regression trained by batch gradient descent, 24 steps from zero, rate .5. Intercept and tanh-scaled lagged 1d, 7d and taker imbalance. Vote at probability above .5 for beating hurdle.",
+    "kalman": "Scalar local level filter over 90 session returns, initial mean 0 and variance 1, process variance .05 and observation variance 1. Vote above hurdle.",
+    "ewma": "Exponential average session return, decay .90 over 90 observations, above hurdle.",
+    "reversion": "AR(1) on 60 daily log closes. Require 0<slope<1 and expected log price gain above log1p(hurdle) in one daily step.",
+    "markov": "Three states on realized session returns below -hurdle, inside, above hurdle. Vote if the upper state occurs more often than either other next state given the latest state, at least 5 transitions.",
+    "flow": "Taker-buy quote fraction above .5 in both previous 12-hour halves with a positive daily close change."
+  },
+  "regimes": "Trailing 30-day close change at 00 UTC above 5%, below -5%, or sideways inclusive. Attribute daily whole-account returns including idle days with no reset. Descriptive only.",
+  "execution": "Reuse participation accounting and permanent locks. 100 simulated USDT, retain 10, up to 20 debit by prior volatility, one long, delayed one hour from decision to buy then hold 12 hours or earlier risk exit. Quote commission on both sides or base on buy with segregated unsellable units. Model 10 bp per leg commission plus price haircut 2 half spread + 3 impact + 5 slippage bp, double all under stress. Entry/liquidation constrained by prior hourly turnover and lot/notional. No forced terminal close. No DEX gas. Real costs, books, partial fills unknown.",
+  "diagnostics": "Full ensemble only, ordinary quote fee. Also test two-hour delay, thin capacity (1 ppm of previous quote turnover vs 1000 ppm), and both together. Risk sells delayed after completed signal, hard constraints preserved. Passive 20 USDT entry uses same delay, exit marked. Thin scenario passive is an unconstrained price benchmark.",
+  "inference": "21 paths x 4 cost cases + 3 diagnostics, each over 3 spans and 2 block lengths, plus 352 prior comparisons = 874. Existing circular 7/30-day block bootstrap at 20000 draws, one-sided .05/874. Report discreteness. All results retained. A model is historically rejected unless all four cost cases on reserved and continuous paths beat cash and passive, geometric return positive, PF >=1.5, drawdown <=10%, 100 closes, flat and unlocked, both corrected lower bounds >0. Additional diagnostics can veto the full ensemble. No promotion from exploration, no paper days, no live use."
+}
