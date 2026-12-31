@@ -9,6 +9,12 @@
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
 
+## 31 December 2026 Tehran | Positive range replay fails qualification
+
+Main `66d9c51` adds a Base source-only observation with both candles ambiguous. Supplemental Binance Spot research remains on PR #118. Read the [range study](docs/en/range_release_20261231.md) · [فارسی](docs/fa/range_release_20261231.md). Plan `bf7e277`, implementation `20f79e7`, 210 archive pins and development receipt `ae65fc5`. Replay with retained private inputs from the repository using `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/strat01_range_release.py --final --private-inputs ../Arz-Spot-Range-20261231 --index-sha256 b34baa8485ee5d26d7d007b9657c7ede8546d4792c1edf2c0e3cbe9ad727349a --out "$out/final.json" && sha256sum "$out/final.json"`.
+
+The 100 USDT simulated reserved account ended at 112.16446512 or 112.02680362 under doubled assumptions. One TRX winner covered one ATOM loss. The daily risk lock on 4 December 2024 left 726 full days in cash. The continuous account closed 67 cycles and trailed capped TRX holding. Every corrected lower growth bound was negative. Reject V1, preserve the locks and do not refit on these results. Require a distinct preregistration, review, unused same-venue data and verified settlement before any separately authorized qualification run. No new activation, zero qualified days, unknown actual profit, financial NO-GO, live DISABLED and zero authorized capital.
+
 ## 31 December 2026 Tehran | Four-hour rotation and three hourly rules rejected
 
 Main `39ff216`, supplemental research on PR #118 only. Start with the [observed virtual trials](docs/en/spot_session_20261231.md) · [فارسی](docs/fa/spot_session_20261231.md), [minute replication](docs/en/scalp_transfer_20261231.md) · [فارسی](docs/fa/scalp_transfer_20261231.md), and [hourly test](docs/en/binance_holdout_20261231.md) · [فارسی](docs/fa/binance_holdout_20261231.md). Each includes private replay commands and SHA-256 receipts.
