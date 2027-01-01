@@ -188,3 +188,19 @@ class LiquidityRotationTests(unittest.TestCase):
                          "staged", lab.CASES[0])
         self.assertEqual(a["closed"], 1)
         self.assertEqual(a["fills"][0]["symbol"], lab.TRANSFER[0])
+
+    def test_guarded_retry_does_not_strand_the_observed_fil_remainder(self):
+        rule = lab.h.Rule(D(".01"), D("100000"), D(".01"), D(5), D("9000000"), D("1e-8"))
+        args = rule, D("1.70"), D("6.089904"), D("5.31566631566")
+        self.assertEqual(lab.sell_size(*args, "staged", False), D(".87"))
+        self.assertEqual(lab.sell_size(*args, "guarded", False), 0)
+        self.assertEqual(lab.sell_size(*args[:3], D(20), "guarded", False), D("1.70"))
+
+    def test_extra_buffer_applies_only_to_partial_orders(self):
+        rule = rules()[A]
+        self.assertEqual(lab.sell_size(rule, D(".15"), D(100), D(10), "guarded", False), D(".094"))
+        self.assertEqual(lab.sell_size(rule, D(".05"), D(100), D(10), "guarded", False), D(".05"))
+        account = setup_cash(fixture(), style="guarded")
+        self.assertEqual(account["partial_sales"], 1)
+        self.assertEqual(account["closed"], 1)
+        self.assertEqual(lab.GUARD_COMPARISONS, lab.COMPARISONS+28)

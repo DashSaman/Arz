@@ -25,6 +25,9 @@ SELECTORS = ("fast", "liquid")
 EXITS = ("whole", "adaptive", "staged")
 CASES = v1.CASES + v1.STRESS
 COMPARISONS, REPS = 1162, 50000
+GUARD_PLAN = PLAN.with_name("2027-01-01-liquidity-exit-safety.json")
+GUARD_SHA = "1fb9a9795fa538184cd97c1db7c590406756315f7a226ef0991197d3a76d6836"
+GUARD_COMPARISONS = 1190
 
 
 def plan():
@@ -72,30 +75,31 @@ def select(markets, i):
 
 def sell_size(rule, units, price, capacity, style, stage):
     """Take one feasible lot. Reserve headroom for the planned second order."""
-    require(style in EXITS and (not stage or style == "staged")
+    require(style in (*EXITS, "guarded") and (not stage or style in ("staged", "guarded"))
             and all(x.is_finite() and x > 0 for x in (units, price, capacity)), "Invalid sale")
     if style == "whole":
         return p.prior.sale_size(rule, units, price)
     limits = replace(rule, max_notional=min(rule.max_notional, capacity))
     qty = p.prior.sale_size(limits, units, price)
-    if stage:
-        half = (units//(2*rule.step))*rule.step
+    if stage or (style == "guarded" and qty < units):
         buffer = (rule.notional/(price*D(".9")*rule.step)).to_integral_value(rounding=ROUND_CEILING)
-        qty = min(qty, half, units-max(rule.minimum, buffer*rule.step))
+        qty = min(qty, units-max(rule.minimum, buffer*rule.step))
+    if stage:
+        qty = min(qty, (units//(2*rule.step))*rule.step)
     if not h.valid_lot(rule, qty, price) or qty*price > capacity:
         return D(0)
     if qty < units:
         remainder = units-qty
-        floor_price = price*D(".9") if stage else price
+        floor_price = price*D(".9") if stage or style == "guarded" else price
         if remainder < rule.minimum or remainder*floor_price < rule.notional:
             return D(0)
     return qty
 
 
-def performance(daily, cycles, dd, holds, halt, held):
+def performance(daily, cycles, dd, holds, halt, held, comparisons):
     returns = [b/a-1 for a,b in zip([100.]+daily, daily)]
     logs = [math.log1p(x) for x in returns]
-    lower = {str(b):p.bootstrap(logs, COMPARISONS, b, reps=REPS) for b in (7,30)}
+    lower = {str(b):p.bootstrap(logs, comparisons, b, reps=REPS) for b in (7,30)}
     sd = statistics.stdev(returns) if len(returns) > 1 else 0
     loss = -sum(x for x in cycles if x < 0)
     pf = float(sum(x for x in cycles if x > 0)/loss) if loss else None
@@ -113,7 +117,7 @@ def performance(daily, cycles, dd, holds, halt, held):
 
 def simulate(markets, rules, precision, start, end, schedule, style, case):
     currency, factor, delay, thin = case
-    require(style in EXITS and type(factor) is int and type(delay) is int and type(thin) is bool
+    require(style in (*EXITS, "guarded") and type(factor) is int and type(delay) is int and type(thin) is bool
             and case in CASES, "Invalid execution case")
     symbols = tuple(sorted(markets))
     require(symbols in (p.SYMBOLS, TRANSFER) and set(rules) == set(precision) == set(symbols),
@@ -154,7 +158,7 @@ def simulate(markets, rules, precision, start, end, schedule, style, case):
             signals.append({"ts":t, "symbol":schedule[j], "eligible":eligible})
             if eligible:
                 pending = j+delay, schedule[j]
-        stage = (held is not None and style == "staged" and not risk.halt_reason
+        stage = (held is not None and style in ("staged", "guarded") and not risk.halt_reason
                  and j == opened+6 and j < due)
         sell = held is not None and (stage or j >= due)
         if sell or buy:
@@ -242,7 +246,8 @@ def simulate(markets, rules, precision, start, end, schedule, style, case):
                 for s,seq in markets.items()}
     holds = {s:x[0] for s,x in controls.items()}
     residual = sum((q*markets[s][end-1].close/h.SCALE for s,q in dust.items()), D(0))
-    return {**performance(daily,cycles,dd,holds,risk.halt_reason,held),
+    comparisons = GUARD_COMPARISONS if style == "guarded" else COMPARISONS
+    return {**performance(daily,cycles,dd,holds,risk.halt_reason,held,comparisons),
             "start":p.spot.iso(ref[start].t), "end_exclusive":p.spot.iso(ref[end-1].t+h.HOUR),
             "factor":factor, "buy_fee":currency, "delay_hours":delay, "thin":thin,
             "cash":str(cash), "held":held, "units":str(units), "open_hours":end-opened if held else None,
@@ -327,8 +332,11 @@ def worker(task):
     return account
 
 
-def study(known, early, transfer, digest, workers):
+def study(known, early, transfer, digest, workers, *, exit_safety=False):
     config = plan()
+    if exit_safety:
+        diagnostic = json.loads(p.spot.pinned(GUARD_PLAN, GUARD_SHA))
+        require(diagnostic["parent"] == config["id"], "Wrong safety protocol")
     require(type(workers) is int and 1 <= workers <= 6, "Invalid worker count")
     if transfer is None:
         require(known is not None and early is not None and digest is None, "Need legacy inputs")
@@ -347,7 +355,8 @@ def study(known, early, transfer, digest, workers):
         pair = select(markets, i)
         for selector, symbol in pair.items():
             schedules[selector][i] = symbol
-    tasks = [(s,e,c) for s in SELECTORS for e in EXITS for c in CASES]
+    arms = [("liquid", "guarded")] if exit_safety else [(s,e) for s in SELECTORS for e in EXITS]
+    tasks = [(s,e,c) for s,e in arms for c in CASES]
     args = inputs, schedules, bounds
     if workers == 1:
         init_worker(*args)
@@ -355,19 +364,22 @@ def study(known, early, transfer, digest, workers):
     else:
         with ProcessPoolExecutor(workers, initializer=init_worker, initargs=args) as pool:
             rows = list(pool.map(worker, tasks))
-    paths = {s+"/"+e:[] for s in SELECTORS for e in EXITS}
+    paths = {s+"/"+e:[] for s,e in arms}
     for (selector, style, _), result in zip(tasks, rows, strict=True):
         paths[selector+"/"+style].append(result)
-    if transfer is None:
+    if transfer is None and not exit_safety:
         for actual, previous in zip(paths["fast/whole"], original["paths"]["fast/continuous"], strict=True):
             verify_control(actual, previous)
     changed = sum(schedules["fast"][i] != s for i,s in schedules["liquid"].items())
-    return {"id":config["id"], "plan_sha256":PLAN_SHA, "transfer_index_sha256":digest,
+    return {"id":diagnostic["id"] if exit_safety else config["id"],
+            "plan_sha256":GUARD_SHA if exit_safety else PLAN_SHA, "transfer_index_sha256":digest,
             "implementation_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             "cohort":"legacy" if transfer is None else "transfer", "symbols":sorted(markets),
             "hours_each":len(seq), "decisions":len(schedules["fast"]), "changed_picks":changed,
-            "comparisons":COMPARISONS, "draws":REPS, "cohort_screen":screen(paths), "paths":paths,
-            "scope":"EXPLORATORY_HISTORICAL_SPOT_ONLY", "financial_decision":"NO-GO",
+            "comparisons":GUARD_COMPARISONS if exit_safety else COMPARISONS, "draws":REPS,
+            "cohort_screen":False if exit_safety else screen(paths), "paths":paths,
+            "scope":"POSTHOC_EXIT_SAFETY_ONLY" if exit_safety else "EXPLORATORY_HISTORICAL_SPOT_ONLY",
+            "financial_decision":"NO-GO",
             "authorized_capital":0, "live_trading":"DISABLED", "actual_pnl":None,
             "qualified_days":0, "actual_cost_verified":False}
 
@@ -379,9 +391,11 @@ if __name__ == "__main__":
     group.add_argument("--transfer", type=Path)
     cli.add_argument("--early", type=Path)
     cli.add_argument("--index-sha256")
+    cli.add_argument("--exit-safety", action="store_true", help="Run only the post hoc remainder check")
     cli.add_argument("--workers", type=int, default=1, choices=range(1,7))
     cli.add_argument("--out", type=Path, required=True)
     args = cli.parse_args()
     if args.out.resolve().is_relative_to(p.spot.ROOT) or args.out.exists():
         cli.error("Choose a new output file outside Git")
-    p.spot.write(args.out, study(args.known, args.early, args.transfer, args.index_sha256, args.workers))
+    p.spot.write(args.out, study(args.known, args.early, args.transfer, args.index_sha256,
+                                 args.workers, exit_safety=args.exit_safety))
