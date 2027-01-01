@@ -1,0 +1,12 @@
+{
+  "id": "ARZ-SPOT-EXIT-SAFETY-20270101-V1",
+  "role": "Post hoc execution safety check on consumed data only. No search, promotion or changes to the original results.",
+  "parent": "ARZ-SPOT-LIQUIDITY-20270101-V1",
+  "registered_source": "235cf97",
+  "legacy_seal": "efc05fc",
+  "legacy_result_sha256": "888412ce64523c50b6945c63751f6d445f65a9bee3368e0520755a2131e05bf3",
+  "transfer_result_sha256": "1f55501cf00763b60073960e3b01108abb9c67417d2f32938a294459dc56ae12",
+  "reason": "All 84 original accounts failed. The 2h thin legacy liquid/staged exit left 0.83 FIL worth 5.05462032 USDT at the reference after sale costs in price. No later hour met both minimum order and participation limits. Never treat that mark as cash.",
+  "change": "Apply the existing 10% sale headroom check to the residue of every partial reduction in liquid/staged, including retries after time or risk exits. Keep a full exit if feasible. Otherwise shrink only the partial quantity as needed to leave the valid buffer. Wait if the remaining sale amount would itself be too small. All decisions, costs and hard limits unchanged. Guarding may also delay sales or fail. Compare open inventory, maximum hold and closes for all seven cases in both cohorts without resetting accounts.",
+  "inference": "Both consumed cohorts, 14 diagnostic paths only. No primary strategy replacement. Same historical gates, 50000 draws, denominator 1190 = 1162 + 2 x 14. Verify every original path remains identical apart from the implementation hash. Live trading DISABLED, authorized capital zero, financial NO-GO."
+}
