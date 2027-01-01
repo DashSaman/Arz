@@ -1,0 +1,11 @@
+{
+  "id": "ARZ-SPOT-LIQUIDITY-20270101-V1",
+  "plan": "7fcbcc3",
+  "implementation": "235cf97",
+  "plan_sha256": "a15d54ae9165b7fa17f7239680a023eda6c3bee488233393036dd8c65d653497",
+  "implementation_sha256": "ff7a50558e77d6c9b200e9b35cdb88ddacaf6e7a18f25e40b3c0a0593fa30ea7",
+  "source": "Binance public Spot 1h archives with checksums, 150 ZIPs for the registered transfer symbols. Retrieved 2027-01-01 11:40:58 to 11:46:28 UTC. The retained symbol filters are a proxy only.",
+  "transfer_index_sha256": "0fb3d23c0cc95cbabd82930da19d3cd433e9e10721b8284a5b9985949f824847",
+  "legacy_result_sha256": "888412ce64523c50b6945c63751f6d445f65a9bee3368e0520755a2131e05bf3",
+  "legacy_result": "All seven control paths matched the former continuous ledgers. Liquid/staged Q1 closed 341 cycles and ended at 94.3088. None of 42 paths passed. No parameter change or new candidate before transfer scoring."
+}
