@@ -13,17 +13,17 @@ class Strategy:
         self.name=name
 
     def signal(self,history,holding):
-        c=[b.close for b in history]
         p=PARAMETERS[self.name]
         if self.name=="trend":
-            if len(c)<p["slow"]:return False
+            if len(history)<p["slow"]:return False
+            c=[b.close for b in history[-p["slow"]:]]
             return statistics.fmean(c[-p["fast"]:])>statistics.fmean(c[-p["slow"]:])
         if self.name=="momentum":
-            if len(c)<=p["lookback"]:return False
-            ret=c[-1]/c[-1-p["lookback"]]-1
+            if len(history)<=p["lookback"]:return False
+            ret=history[-1].close/history[-1-p["lookback"]].close-1
             return ret> (p["exit_return"] if holding else p["entry_return"])
-        if len(c)<p["window"]:return False
-        window=c[-p["window"]:];sd=statistics.pstdev(window)
+        if len(history)<p["window"]:return False
+        window=[b.close for b in history[-p["window"]:]];sd=statistics.pstdev(window)
         if sd<=0:return False
-        z=(c[-1]-statistics.fmean(window))/sd
+        z=(window[-1]-statistics.fmean(window))/sd
         return z<p["exit_z"] if holding else z<=p["entry_z"]

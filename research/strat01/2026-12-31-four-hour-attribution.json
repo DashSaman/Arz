@@ -1,0 +1,11 @@
+{
+  "id": "ARZ-4H-SPOT-ATTRIBUTION-20261231-V1",
+  "parent": "7a09d92bca2ac0e9f6a1e8146b1a891a642d1705",
+  "parent_result_sha256": "e0878f1817f3ec78480bb2a502a48346de7805de405338397d467c0184ec3753",
+  "scope": "Post hoc diagnosis of previously inspected Binance Spot history only. No strategy search, new validation, live execution or paper credit.",
+  "question": "On the frozen SMA20 path, how many gross wins survive the original fee and adverse price assumptions? Can any nonnegative friction break even for each uninterrupted account?",
+  "design": "Keep the pinned minute inputs, 10 USDT, decision lag, units and terminal exit unchanged. For BTCUSDT and ETHUSDT separately count every rolling 240-minute start and the disjoint subset anchored at the first bar, dropping partial tails. Replay each sample continuously without resets and report the last four hours separately.",
+  "factors": "Counterfactual fee/adverse price in bps per leg: 0/0, 10/0, 0/5, 10/5 and 20/10. Compare strict cash wins and joint wins over cash and matching hold. Overlapping windows are dependent. Effects interact and cannot be added as USDT losses.",
+  "threshold": "For gross multiple G and n closed cycles solve G*((1-c)/(1+c))**n=1 for equivalent single proportional cost per leg. Undefined with no cycles or G<1. A measured flat traded path has a zero threshold. Counterfactual costs never replace unknown real settlement.",
+  "checks": "Abort on mismatched source hashes, clock gaps, inconsistent baseline window counts, gross/net nesting or discrepancies with saved continuous and last 1x/2x balances. Independently check continuous and last paths via Decimal units. Prior rejection stands regardless of result."
+}

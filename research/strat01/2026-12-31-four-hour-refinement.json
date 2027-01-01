@@ -1,0 +1,8 @@
+{
+  "id": "ARZ-4H-SPOT-TIME-REFINEMENT-20261231-V1",
+  "parent_protocol_sha256": "b7f1789208015bed5488093e3355dfdcec38821f2665531ed81a5ffe3126efc3",
+  "parent_result_sha256": "e0878f1817f3ec78480bb2a502a48346de7805de405338397d467c0184ec3753",
+  "scope": "Post hoc diagnostic to reduce ambiguity, not strategy selection. The original upper bound is inconclusive on 960 ETH windows. No return, signal, price extremum or cost model is changed.",
+  "rule": "For all six ETHUSDT November minutes with high/low at least 1.017, split that minute into all sixty official Spot 1s bars from the public data-only interface. Require continuous timestamps and identical aggregated OHLC, base volume and trade count. Reject incompleteness. Zero-trade seconds cannot supply execution prices. If any subsecond order still matters, refine any remaining seconds at or above the same ratio using only complete, reconciled public aggregate trades. Missing or restricted data stay inconclusive.",
+  "measurement": "Recompute the original hindsight bound on every window affected. Keep the smaller proven upper bound. An upper bound over 18000 USDT is inconclusive. Keep the original result, costs, selection and outcomes. No trading, no credit."
+}

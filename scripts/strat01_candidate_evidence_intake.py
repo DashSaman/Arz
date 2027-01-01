@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import datetime, timezone, timedelta
-from decimal import Decimal
+from decimal import Decimal, localcontext
 import hashlib
 import json
 import math
@@ -322,20 +322,39 @@ def ledger(p,h,quotes,phase,start,end,minimum_cycles,comparisons,used,cycle_ids,
         req(start<=bs and prev_end<=bs<bt<=ss<st<end, "CYCLE_OVERLAP_OR_OUT_OF_WINDOW")
         req(bn>0 and sn>0, "NONPOSITIVE_CYCLE")
         net=[]
+        held_cash=[]
         for i,k in enumerate((1,2)):
             debit=bn+bc*k
             proceeds=sn-sc*k
             req(debit<=CAP and cash[i]-debit>=RESERVE and proceeds>0, "ACCOUNT_CAP_RESERVE_OR_PROCEEDS")
+            held_cash.append(cash[i]-debit)
             pnl=proceeds-debit
             cash[i]+=pnl
             net.append(pnl)
-        cycles.append((bt,st,net))
+        cycles.append((bt,st,net,held_cash,bq))
         prev_end=st
         used.update((buy,sell))
     prior=[INITIAL,INITIAL]; peak=[INITIAL,INITIAL]; dd=[ZERO,ZERO]; logs=[[],[]]
+    # One chronological pass. An exit at midnight belongs to the new day:
+    # the preceding close must still account for the open inventory.
+    settled=[INITIAL,INITIAL]
+    cursor=held_days=idle_days=0
     for i,d in enumerate(p["days"]):
-        obj(d, ("day_utc","first_seen_utc","source_receipt_sha256","base","stress"), "INVALID_DAILY_MARK_SCHEMA")
         day=start+i*DAY
+        close=day+DAY
+        exits=[]
+        while cursor<len(cycles) and cycles[cursor][1]<close:
+            for j in (0,1):
+                settled[j]+=cycles[cursor][2][j]
+            exits.append(tuple(settled))
+            cursor+=1
+        held=cursor<len(cycles) and cycles[cursor][0]<close
+        idle=not held and not exits
+        held_days+=int(held)
+        idle_days+=int(idle)
+        req(type(d) is dict and ("inventory_mark" in d)==held, "MISSING_OR_UNEXPECTED_INVENTORY_MARK")
+        keys=("day_utc","first_seen_utc","source_receipt_sha256","base","stress")
+        obj(d, keys+(("inventory_mark",) if held else ()), "INVALID_DAILY_MARK_SCHEMA")
         req(midnight(d["day_utc"])==day, "GAP_OR_DUPLICATED_CALENDAR_DAY")
         observed=utc(d["first_seen_utc"])
         # The clock is alleged until independently authenticated. A retroactive
@@ -344,25 +363,38 @@ def ledger(p,h,quotes,phase,start,end,minimum_cycles,comparisons,used,cycle_ids,
         ds=digest(d["source_receipt_sha256"])
         req(ds not in seen_receipts, "REUSED_DAILY_RECEIPT")
         seen_receipts.add(ds)
+        if held:
+            item=obj(d["inventory_mark"], ("observed_utc","price_quote_per_base","source_sha256"),
+                     "INVALID_INVENTORY_MARK")
+            req(utc(item["observed_utc"])==close, "INVALID_INVENTORY_MARK_CLOCK")
+            proof=digest(item["source_sha256"])
+            req(proof not in seen_receipts, "REUSED_INVENTORY_RECEIPT")
+            seen_receipts.add(proof)
+            price=amount(item["price_quote_per_base"])
+            req(price>0,"INVALID_INVENTORY_PRICE")
+            _,_,_,held_cash,quantity=cycles[cursor]
         for j,k in enumerate(("base","stress")):
             mark=obj(d[k], ("low","high","close"), "INVALID_WHOLE_ACCOUNT_MARK")
             lo,hi,cl=(amount(mark[a]) for a in ("low","high","close"))
             req(lo>0 and lo<=min(prior[j],cl)<=max(prior[j],cl)<=hi, "INVALID_ACCOUNT_MARK_ENVELOPE")
             peak[j]=max(peak[j],hi)
             dd[j]=max(dd[j],1-lo/peak[j])
-            close=day+DAY
-            # At a flat boundary, fully reconcile all closed cycle net PnL to
-            # portfolio equity. Held marks still need a native replay adapter.
-            held=any(bt<close<=st for bt,st,_ in cycles)
-            if not held:
-                expected=INITIAL+sum((net[j] for _,st,net in cycles if st<close),ZERO)
-                req(cl==expected, "FLAT_ACCOUNT_MARK_RECONCILIATION")
+            if held:
+                # Both stresses share one observed asset price. Exit costs
+                # are posted on sale only. Receipt bytes do not establish trust.
+                with localcontext() as ctx:
+                    ctx.prec=60
+                    req(cl==held_cash[j]+quantity*price, "INVENTORY_MARK_RECONCILIATION")
+            else:
+                req(cl==settled[j], "FLAT_ACCOUNT_MARK_RECONCILIATION")
+            req(not idle or lo==hi==cl, "UNEXPLAINED_FLAT_DAY_RANGE")
+            req(all(lo<=cash_at_exit[j]<=hi for cash_at_exit in exits), "REALIZED_EQUITY_OUTSIDE_DAILY_ENVELOPE")
             logs[j].append(math.log(float(cl/prior[j])))
             prior[j]=cl
     req(prior==cash, "TERMINAL_CASH_RECONCILIATION")
     out={}
     for i,k in enumerate(("base","stress")):
-        pnl=[net[i] for _,_,net in cycles]
+        pnl=[cycle[2][i] for cycle in cycles]
         gain=sum((x for x in pnl if x>0),ZERO)
         loss=-sum((x for x in pnl if x<0),ZERO)
         pf=gain/loss if loss>0 else None  # Zero losses is not infinite PF proof.
@@ -371,6 +403,7 @@ def ledger(p,h,quotes,phase,start,end,minimum_cycles,comparisons,used,cycle_ids,
         passed=(len(cycles)>=minimum_cycles and pf is not None and pf>=Decimal("1.5")
                 and dd[i]<=Decimal(".10") and geo>0 and all(v is not None and v>0 for v in bounds.values()))
         out[k]={"unique_structural_cycles":len(cycles),"ending_marked_equity":str(prior[i]),
+                "marked_inventory_days":held_days,"flat_inactive_days":idle_days,
                 "net_geometric_daily":geo,"closed_cycle_profit_factor":None if pf is None else str(pf),
                 "conservative_possible_drawdown":str(dd[i]),"corrected_lower_bounds":bounds,
                 "numeric_diagnostics_pass":passed}
@@ -437,12 +470,14 @@ def validate(root):
     for k in ("code_sha256","config_sha256","review_receipt_sha256"):
         digest(runtime[k])
     quotes=source_quotes(p["native_source"],h,c)
-    used,ids,seen_receipts=set(),set(),set()
+    used,ids=set(),set()
+    seen_receipts={q[0]["source_sha256"] for q in quotes.values()}
     oos=ledger(p["oos_ledger"],h,quotes,"OOS",start,end,min_cycles,comparisons,used,ids,seen_receipts)
     preg=obj(p["paper_journal"]["paper_registration"], ("registered_utc","historical_reviewed_utc","oos_ledger_sha256",
              "historical_review_receipt_sha256","paper_registration_receipt_sha256"), "INVALID_PAPER_REGISTRATION")
     bindings(preg,h,("oos_ledger",))
-    req(utc(preg["registered_utc"])==paper_reg and end<=utc(preg["historical_reviewed_utc"])<=paper_reg,
+    last_seen=utc(p["oos_ledger"]["days"][-1]["first_seen_utc"])
+    req(utc(preg["registered_utc"])==paper_reg and last_seen<=utc(preg["historical_reviewed_utc"])<=paper_reg,
         "PAPER_PREREQUISITE_REVIEW_CHRONOLOGY")
     digest(preg["historical_review_receipt_sha256"]); digest(preg["paper_registration_receipt_sha256"])
     paper=ledger(p["paper_journal"],h,quotes,"PAPER",paper_start,paper_end,min_cycles,comparisons,used,ids,seen_receipts)

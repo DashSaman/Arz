@@ -1,0 +1,6 @@
+{
+  "id": "ARZ-4H-SPOT-SWITCH-20261231-V1",
+  "parent_result_sha256": "52a0209a6ac78c8c0cfbca847c44e78d31b6cb7f7f29265782ebe4245d1f684e",
+  "scope": "Post hoc adversarial check. Use all equal-timestamp BTCUSDT and ETHUSDT Spot windows from the same frozen venue, allowing switches through a shared 10 USDT cash balance. No new market reads or strategy search.",
+  "rule": "At most 360 nonoverlapping round trips in total, free and arbitrarily divisible, no shorts, leverage or funding. R is the largest within-slice high/low across either instrument. Within each refined ETH slice permit BTC's entire parent-minute price range. Cost-adjust both buys by R. Allow all carried units to sell at each slice high and all proceeds to buy either instrument at its adjusted low. Bound terminal USDT by adjusted optimal cash times R**360. Treat any bound greater than 18000 as inconclusive. An upper bound is never a strategy or a measured gain."
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'">
+<title>Arz · Liquidity lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f18;color:#e8f1fa;font:14px/1.75 Tahoma,Segoe UI,sans-serif}
+main{max-width:1220px;width:95%;margin:auto;padding:20px 0 35px}header,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}h1,h2,p{margin:0}h1{font:650 25px Segoe UI,sans-serif;letter-spacing:-.6px}
+h2{font-size:15px}bdi,svg{direction:ltr;font-family:Segoe UI,sans-serif;font-variant-numeric:tabular-nums}
+small,p,th{color:#b8c9db;font-size:12px;font-weight:400}strong,.up{color:#61dfc0}.gold{color:#ffcc82}.loss{color:#ffa0ac}
+button,select{border:1px solid #38516b;background:#142437;color:inherit;border-radius:8px;font:inherit;padding:7px 12px;max-width:100%;cursor:pointer}
+button:hover,select:focus,button:focus-visible{outline:2px solid #51ddc4}nav{margin:16px 0}nav label{display:flex;gap:8px;align-items:center;max-width:100%}
+.grid{display:grid;gap:11px;margin-bottom:11px}.cards{grid-template-columns:repeat(4,1fr)}.pair{grid-template-columns:1.65fr 1fr}
+article,section{min-width:0;background:#111d2c;padding:16px;border-radius:12px;border:1px solid #26384c}
+article>bdi{display:block;font-size:26px;font-weight:600}article small{display:block}svg{display:block;width:100%;font-size:12px}
+.scroll{overflow:auto}table{white-space:nowrap;border-collapse:collapse;width:100%}td,th{text-align:start;border-bottom:1px solid #25374b;padding:7px}
+td button{padding:4px 10px;font-size:13px}tr.focus{background:#183940}tr.focus button{color:#071820;background:#64ddc8}
+.note{border-inline-start:3px solid #edbf85;background:#27251f;color:#ffe1ac;padding:10px 14px;margin-bottom:12px}
+.line.money{border-bottom:1px solid #294057;padding:6px 0}.money bdi{font-size:16px;font-weight:600}
+section p{margin-top:7px}footer{margin-top:12px}footer bdi{color:#d6e7fa}
+@media(max-width:820px){.pair{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}
+article,section{padding:11px}article>bdi{font-size:21px}h1{font-size:20px}body{font-size:13px}select{padding:5px}nav{gap:8px}.grid{gap:8px}}
+</style></head><body><main id="app"></main>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),data=JSON.parse(el('data').textContent);
+let fa=true,cohort='transfer',arm='liquid/staged',choice=0;
+const t=(en,per)=>fa?per:en;
+const n=(v,k=3)=>v==null?'—':Number(v).toFixed(k);
+const pct=(v,k=2)=>v==null?'—':n(v*100,k)+'%';
+const color=x=>x>0?'up':x<0?'loss':'';
+const badge=(title,v,desc,cls='')=>`<article><small>${title}</small><bdi class="${cls}">${v}</bdi><small>${desc}</small></article>`;
+const select=(id,labels,v)=>`<select id="${id}">${Object.entries(labels).map(([k,x])=>`<option value="${k}" ${k==v?'selected':''}>${x}</option>`).join('')}</select>`;
+function chart(x,y){
+  const a=[100,...x.daily],b=[100,...y.daily],lo=Math.floor(Math.min(99,...a,...b)),hi=Math.ceil(Math.max(101,...a,...b));
+  const h=v=>184-160*(v-lo)/(hi-lo);
+  const line=(v,c)=>`<polyline points="${v.map((z,i)=>`${12+i*576/x.days},${h(z)}`).join(' ')}" fill="none" stroke="${c}" stroke-width="1.8"/>`;
+  return `<svg viewBox="0 0 660 221" role="img" aria-label="Daily equity USDT">
+    ${[lo,100,hi].map(v=>`<path d="M12 ${h(v)} H588" stroke="#40516b" stroke-dasharray="5 5"/><text x="598" y="${h(v)+4}" fill="#bbcee4">${n(v,2)}</text>`).join('')}
+    ${line(b,'#f4bb73')}${line(a,'#61dfc0')}
+    <text x="12" y="209" fill="#b6c8da">${x.start.slice(0,10)}</text>
+    <text x="588" y="209" text-anchor="end" fill="#b6c8da">${new Date(Date.parse(x.end_exclusive)-86400000).toISOString().slice(0,10)}</text>
+    </svg>`;
+}
+function render(){
+ const active=document.activeElement?.id;
+ document.documentElement.dir=fa?'rtl':'ltr';
+ document.documentElement.lang=fa?'fa':'en';
+ const labels={'liquid/staged':t('Liquidity · staged','نقدشوندگی و مرحله‌ای'),'liquid/whole':t('Liquidity · whole','نقدشوندگی و یک‌جا'),
+ 'liquid/adaptive':t('Liquidity · adaptive','نقدشوندگی و متناسب با ظرفیت'),'fast/whole':t('Volatility · whole','نوسان و یک‌جا'),
+ 'fast/adaptive':t('Volatility · adaptive','نوسان و متناسب با ظرفیت'),'fast/staged':t('Volatility · staged','نوسان و مرحله‌ای'),
+ 'liquid/guarded':t('Residual buffer · post hoc','حاشیهٔ مانده · تکمیلی')};
+ const costs=[t('USDT fees · 1×','کارمزد تتر · عادی'),t('USDT fees · 2×','کارمزد تتر · دوبرابر'),t('Token fees · 1×','کارمزد ارز خرید · عادی'),t('Token fees · 2×','کارمزد ارز خرید · دوبرابر'),t('2h delay','تأخیر دو ساعت'),t('Thin · 1h','نقدشوندگی کم · یک ساعت'),t('Thin · 2h','نقدشوندگی کم · دو ساعت')];
+ const periods={transfer:t('New assets · 730 days','ارزهای جدید · ۷۳۰ روز'),legacy:t('Original assets · 1,279 days','ارزهای قبلی · ۱۲۷۹ روز')};
+ const block=data[cohort],a=block.paths[arm][choice];
+ const alt=arm==='liquid/staged'?'fast/whole':'liquid/staged',b=block.paths[alt][choice];
+ const warning=arm==='liquid/guarded'?t('Post hoc only. Every partial sale checks the remaining lot against a further 10% price drop.','بررسی تکمیلی پس از دیدن نتیجه. در هر فروش جزئی، امکان فروش باقی‌مانده با افت ۱۰٪ دیگر سنجیده می‌شود.'):
+ t('All 84 registered paths failed. Costs are modeled. No prospective credit or trading authorization.','هر ۸۴ مسیر ثبت‌شده رد شدند. هزینه‌ها فرضی‌اند. روز معتبر آینده‌نگر و مجوز معاملهٔ واقعی نداریم.');
+ const details=[[t('Gross price movement','اثر ناخالص قیمت'),n(a.gross_move,5)],[t('Commission','کارمزد'),n(a.fees,5)],[t('Spread, impact, slippage','اسپرد، اثر سفارش و لغزش'),n(a.adverse,5)],[t('Segregated fractions at entry','بهای مانده‌های ریز'),n(a.dust_cost,5)],[t('Open inventory, net mark','ارزش خالص موقعیت باز'),n(a.inventory_mark,5)],[t('Liquid cash','وجه نقد'),n(a.cash,5)]];
+ const columns=[t('Selector and exit','انتخاب و خروج'),t('End','مانده'),t('Closed','بسته'),t('Partials','فروش جزئی'),t('Max DD','افت بیشینه'),'PF','Sharpe','LB 7d','LB 30d'];
+ el('app').innerHTML=`<header dir="ltr"><h1><strong>Arz</strong> / Liquidity lab</h1><bdi class="gold">BINANCE SPOT · OFFLINE · NO-GO</bdi><button id="lang">${fa?'English':'فارسی'}</button></header>
+ <nav>${[[t('Cohort','گروه'),'cohort',periods,cohort],[t('Strategy','راهبرد'),'arm',labels,arm],[t('Costs','شرایط اجرا'),'choice',costs,choice]].map(([k,id,o,v])=>`<label>${k}${select(id,o,v)}</label>`).join('')}</nav>
+ <div class="note line">${warning}<button id="guard">${t('Inspect the FIL case','بررسی ماندهٔ FIL')}</button></div>
+ <div class="grid cards">
+ ${badge(t('Equity from 100 USDT','مانده از ۱۰۰ تتر'),n(a.end,5),`<bdi>${pct(a.total_return,4)}</bdi>`,color(a.end-100))}
+ ${badge(t('Geometric daily growth','رشد هندسی روزانه'),pct(a.daily_geometric,5),t('All calendar days','با روزهای بی‌معامله'),color(a.daily_geometric))}
+ ${badge(t('Closed trades','معاملات بسته'),a.closed,t('Partial sales','فروش جزئی')+' '+a.partial_sales)}
+ ${badge(t('Best capped hold','بهترین نگهداری محدود'),n(a.best_hold,4),`<bdi>${a.hold_symbol}</bdi>`)}</div>
+ <div class="grid pair"><section><div class="line"><h2>${t('Daily account equity','ارزش روزانهٔ حساب')}</h2>
+ <small><span class="up">● ${labels[arm]}</span> <span class="gold">● ${labels[alt]}</span></small></div>
+ ${chart(a,b)}
+ <p>${t('Risk lock','توقف ریسک')} <bdi>${a.halt_utc??'—'}</bdi> · ${t('Open position','موقعیت باز')} <bdi>${a.held?`${a.units} ${a.held} · ${a.open_hours} h`:'—'}</bdi></p>
+ <p>${t('Longest completed hold (h)','طولانی‌ترین نگهداری بسته (ساعت)')} <bdi>${a.max_closed_hours??'—'}</bdi> · ${t('Blocked sale attempts','تلاش فروش ردشده')} <bdi>${a.sell_rejections}</bdi> · ${t('Skipped first stages','مرحلهٔ اول انجام‌نشده')} <bdi>${a.skipped_stages}</bdi></p></section>
+ <section><div class="line"><h2>${t('Account breakdown','تفکیک حساب')}</h2><bdi>USDT</bdi></div>
+ ${details.map(([k,v])=>`<div class="line money"><small>${k}</small><bdi>${v}</bdi></div>`).join('')}
+ <p>${t('Price movement is unavailable for an open position. Costs already enter the balance.','تا وقتی موقعیت باز است، اثر ناخالص قیمت گزارش نمی‌شود. هزینه‌ها در مانده منظور شده‌اند.')}</p></section></div>
+ <section><div class="line"><h2>${t('Compare execution rules','مقایسهٔ روش‌های اجرا')}</h2><small>${costs[choice]}</small></div>
+ <div class="scroll"><table><thead><tr>${columns.map(x=>`<th>${x}</th>`).join('')}</tr></thead>
+ <tbody>${Object.entries(labels).map(([k,label])=>{
+ const row=block.paths[k][choice];
+ return `<tr class="${k===arm?'focus':''}"><td><button data-arm="${k}">${label}</button></td><td><bdi class="${color(row.end-100)}">${n(row.end,4)}</bdi></td>
+ ${[row.closed,row.partial_sales,pct(row.drawdown),n(row.profit_factor),n(row.sharpe),pct(row.lower_7,5),pct(row.lower_30,5)].map(v=>`<td><bdi>${v}</bdi></td>`).join('')}</tr>`}).join('')}</tbody></table></div>
+ <p>${t('Changed decisions using turnover','تعداد انتخاب‌های متفاوت با معیار گردش معاملات')} <bdi>${block.changed} / ${block.decisions}</bdi> · <bdi>${block.symbols.map(x=>x.slice(0,-4)).join(' · ')}</bdi></p></section>
+ <footer><p>${t('A stage targets half at 6h and the rest from 12h. Prior quote turnover is a proxy for liquidity. LB is the adjusted daily lower bound. Passive positions use a 20 USDT cap without the thin constraint.','خروج مرحله‌ای برای نصف مقدار در ساعت ششم و باقی‌مانده از ساعت دوازدهم تلاش می‌کند. گردش معاملات گذشته تخمینی از نقدشوندگی است. LB کران پایین اصلاح‌شدهٔ رشد روزانه است. سقف خرید نگهداری ۲۰ تتر است و محدودیت نقدشوندگی کم ندارد.')}</p></footer>`;
+ el(active)?.focus({preventScroll:true});
+}
+el('app').addEventListener('change',e=>{
+ if(e.target.id==='cohort')cohort=e.target.value;
+ if(e.target.id==='arm')arm=e.target.value;
+ if(e.target.id==='choice')choice=Number(e.target.value);
+ render();
+});
+el('app').addEventListener('click',e=>{
+ if(e.target.id==='lang')fa=!fa;
+ else if(e.target.id==='guard'){arm='liquid/guarded';cohort='legacy';choice=6}
+ else if(e.target.dataset.arm)arm=e.target.dataset.arm;
+ else return;
+ render();
+});
+render();
+</script></body></html>

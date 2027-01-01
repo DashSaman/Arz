@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Arz Arena · Binance Spot · Offline</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<main>
+  <header id="bar"></header>
+  <nav id="tools"></nav>
+  <div id="board">
+    <section id="stage">
+      <div id="heading"></div>
+      <div id="field"></div>
+      <div id="legend"></div>
+    </section>
+    <aside id="detail"></aside>
+  </div>
+  <section id="history"></section>
+  <section id="test" hidden></section>
+  <section id="ledger"></section>
+  <footer id="note"></footer>
+  <dialog id="sources"></dialog>
+  <noscript>Arz Arena · Historical simulation only. JavaScript required. Live trading disabled.</noscript>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "id": "ARZ-BTC-TEN-20261231-V1",
+  "plan": "ccbda59",
+  "implementation": "1181609",
+  "plan_sha256": "1d576940eb9254a909a1062ba683fa07ac13c7f87e15ab0ee140acc52b0843f9",
+  "engine_sha256": "4ba7345345a6b1c334cc0cdbb17ae277a91d25eadc50e26d1a46729708b9b715",
+  "implementation_sha256": "99d7d08ae96b29142fa31af791b1e38eae48bcf611997ea454b9dca68a8dd7fa",
+  "source": "Binance public Spot monthly 1h BTCUSDT archives and published checksums. Preserve archives outside Git with UTC manifests.",
+  "development_index_sha256": "c1d6c09f1836ae46551202002da0694aaf646b77123eb0a4b14e7c64161f61c9",
+  "development_report_sha256": "0dcda7d4c5ec4dccbc4fee5f4136480989766463f813743ef34c587f93666078",
+  "development_result": "123 days, 87 paths, 0 passes. No ensemble entry. Keep all ten signals and seven-vote threshold fixed. No refit or new variant.",
+  "reserved_index_sha256": "357e5358d8a2a683c6849e6f891c3183e0e04d68233cb3308b5d83c3b4f508dc",
+  "final_report_sha256": "a40ed16e9511aa06c541c3528d0e239a04ff5611819c2a99cb79c92ea81c8262",
+  "first_request_utc": "2026-12-31T19:28:31.501700+00:00",
+  "first_reserved_request_utc": "2026-12-31T19:32:25.160352+00:00",
+  "last_receipt_utc": "2026-12-31T19:33:31.655047+00:00",
+  "historical_result": "All 21 variants rejected. 108 of 261 account paths lost under the registered accounting, 153 did not trade. No qualified day.",
+  "posthoc": "The inactive ensemble cannot measure fill sensitivity. Without changing signals or gates, describe all ten standalone signals on the consumed reserve under two-hour delay, one ppm liquidity and both combined at ordinary quote costs. These 30 diagnostic accounts cannot qualify. Use 934 comparisons for these bounds. Also report terminal gross residual sensitivity. No search over thresholds."
+}

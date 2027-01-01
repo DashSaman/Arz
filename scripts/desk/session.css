@@ -1,0 +1,51 @@
+.midplot{width:100%;height:auto;max-height:274px;display:block;font:11px var(--mono)}
+.spark svg,.inspect svg{width:100%;height:100%}
+.inspect{height:94px;margin:12px auto;width:85%}
+.art,.spark,.flow-left>svg,.inspect{direction:ltr}
+.token{display:grid;place-items:center;flex:none;width:24px;height:24px;background:linear-gradient(145deg,#fff2ce,#c69c58);color:#40321e;border-radius:50%;font-weight:750;border:1px solid #f7dca3}
+.symbol select{font-weight:650;font-size:15px;letter-spacing:-.25px;line-height:1.2;background:transparent;border:none;padding:2px;max-width:145px}
+.symbol option{background:#161619}
+.pricehead{flex-wrap:wrap}
+.candles .chartfoot{justify-content:space-between;padding-top:4px;padding-bottom:10px}
+.candles .legend bdi:first-of-type{color:#dcb977}
+.candles .legend bdi:nth-of-type(2){color:#c79da9}
+.balance .big,.pricehead .price,.tile strong,.stat b,.trade-table td{font-variant-numeric:tabular-nums}
+.tile-top>span{color:#a39786;font-size:11px}
+.rtable tbody td{direction:ltr}
+.tile .art svg{overflow:hidden}
+.evidence-grid{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.evidence-grid strong{display:block;color:var(--gold);font:600 14px var(--mono);margin-top:5px}
+.reviewline{display:grid;align-items:center;grid-template-columns:1fr 1.7fr .8fr;gap:14px}
+.reviewline svg{width:100%;height:42px}
+.reviewline span{direction:ltr}
+.reviewline bdi{text-align:end;font:600 14px var(--mono)}
+.reviewsub{font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+#display .balance{direction:ltr}
+.logfooter button,.foot button,.flow-left strong{color:var(--gold)}
+html[lang=fa] .foot,html[lang=fa] .tools,html[lang=fa] .flow,html[lang=fa] dialog{direction:rtl}
+html[lang=fa] .meta,html[lang=fa] .balance small{letter-spacing:0}
+.flow dd,.flow dt{white-space:nowrap}
+#detail .pill{min-height:31px}
+@media(min-width:1050px){
+  #app{max-width:1240px}
+  .row{grid-template-columns:1.05fr 1fr}
+  .midplot{height:clamp(182px,22vh,237px)}
+}
+@media(max-width:620px){
+  .pricehead .price{margin-left:0}
+  .pricehead .symbol select{font-size:13px;max-width:126px}
+  .symbol{flex-wrap:wrap}
+  .chart-options .group button{font-size:10px}
+  .midplot{min-height:138px}
+  .tile .art svg{max-height:59px}
+  .pricehead .symbol{gap:4px}
+  .ledger-wrap{max-height:185px}
+  .trade-table td:nth-child(3),.trade-table th:nth-child(3){display:table-cell}
+  .trade-table td:nth-child(4),.trade-table th:nth-child(4){display:none}
+  .flow .flow-left strong{font-size:11px}
+  .rtable th,.rtable td{padding-inline:4px!important}
+  .rtable th:first-child,.rtable td:first-child{padding-inline-start:10px!important}
+  .rtable .spark{width:54px}
+  .trade-table td{font-size:11px;padding-inline:5px}
+}
+@media(max-width:370px){.rtable .spark{width:40px}.symbol .price{display:none}.meta{gap:5px}}

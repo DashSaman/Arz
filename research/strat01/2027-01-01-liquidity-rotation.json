@@ -1,0 +1,22 @@
+{
+  "id": "ARZ-SPOT-LIQUIDITY-20270101-V1",
+  "parent": "944dacf59568cc855cea98fb552904bd9d9440e2",
+  "rotation_sha256": "f550f7064fecea2dcd7d9b09c2783998564cd64583ac0010ac40c4ca4cc76b5c",
+  "baseline_sha256": "9f3bc3a3b7010cbbdc8eab01759e673e6b49483cacbb5a1d688b05786c7ca47c",
+  "filters_sha256": "dfd56e52ebba2a0f7e98c066fbf47ef33de8cba6695a8bd2d7580678d0964c5a",
+  "transfer": [
+    "ARBUSDT",
+    "HBARUSDT",
+    "INJUSDT",
+    "NEARUSDT",
+    "SUIUSDT",
+    "UNIUSDT"
+  ],
+  "hypothesis": "Ranking qualifying moves by recurring USDT turnover and selling in stages can reduce blocked exposure and improve continuous net growth. Primary arm liquid/staged. Other arms are attribution controls only. No selection of the winner or retuning on either cohort.",
+  "data": "Binance public monthly Spot 1h ZIPs with SHA256 plus retained Spot rules. Reuse the earlier six-pair rotation archive, May 2023 warm-up then June 2023 through November 2026. Transfer once to six different symbols, November 2024 warm-up then December 2024 through November 2026. Register before acquisition. Freeze implementation before scoring. Seal legacy-cohort scores before transfer scoring. Calendar overlap, prior observations at other frequencies, correlation and survivor bias prevent independent proof. No missing, duplicated or untraded hours, replacements or imputation. If transfer integrity fails report it separately and retain the first cohort.",
+  "signal": "Freeze V1 eligibility and 6h schedule. For the same 2+ distinct volatility scores, fast chooses largest 7R/B as before. Liquid ranks all qualifiers by min(last fully closed hour quote turnover, median of the prior 14 same UTC hours preceding a nominal 01:00-offset 12h exit). Specifically at index i use i-1 and i+12-24*k for k=1..14. Tie by larger 7R/B then alphabetic. Always use the same selection under stress. This is a historical turnover proxy, not book depth.",
+  "exit": "Whole is the original 12h exit. Adaptive retries the largest permissible reduction each hour starting at 12h with a saleable remainder at current price. Staged first attempts half the initial saleable lot (round down) six hours after entry, only once, constrained by the same capacity with a valid remaining lot at 10% lower reference. Otherwise defer this stage. From 12h retry the adaptive policy. In all arms accelerate the final exit on risk lock after the same delay, never postpone a previously due final exit. No new buys while units remain. One action per hour. No terminal fill. Consumption of funds, later decisions, locks, rejects, realized cycles and open net marks flow through each complete account.",
+  "account": "Single long, simulated 100 USDT, reserve 10. Reuse V1 sizing, exact price model, min/max notional and lots, fee rounding, quote on sales, quote or base on buys with base remnants segregated at no liquidation credit. Per leg commission 10 bp, half spread 2 bp, impact 3 bp, slippage 5 bp. Double all in stress. Entry open one hour after decision, stress two. Prior traded quote cap 1000 ppm, stress 1 ppm. One-hour high/low/close net marks. Permanent 3% daily and 8% drawdown locks. Failed orders have no modeled fill or fill fee, actual charges unknown. No DEX gas. No claims about verified executions, historical filters or Toobit.",
+  "cases": "Per cohort and arm Q1, Q2, B1, B2 and three Q1 diagnostics with two-hour delay, thin capacity and both. 2 cohorts x 2 selectors x 3 exits x 7 cases = 84 continuous accounts. Compare cash and each capped 20 USDT passive reference at matching entry delay without capacity constraint. Report rolling chronological panels without resets and gross residual sensitivity. V1 fast/whole must reproduce every original continuous cash path and fill.",
+  "gates": "994 prior + 84 x 2 = 1162 comparisons. Canonical 7d/30d circular bootstrap of calendar log returns, 50000 draws (20000 cannot resolve adjusted alpha), seed 20261228, one-sided .05/1162. Require strictly positive corrected lower daily growth in both blocks, positive whole-account geometric growth, above cash and each passive, PF >= 1.5, 100 or more closed cycles, maximum drawdown <= 10%, no lock or open units for every case in each cohort. Primary must also beat fast/whole, liquid/whole and fast/staged for Q1 and Q2 on both cohorts. Negative controls cannot qualify. No prospective days or capital from historical replay. A separate reviewed experiment, 90+ qualifying prospective days and verified execution evidence still required. Live DISABLED, real capital zero."
+}

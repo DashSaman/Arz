@@ -1,0 +1,25 @@
+{
+  "id": "ARZ-BINANCE-NEW-PAIRS-20261231-V1",
+  "baseline": "7a7480a2f0514217d74cd465d55dfb26760d3447",
+  "scope": "Offline simulation only. Binance Spot, USDT units, no USD parity assumption. No settlement authentication, live orders, paper credit, investment authority or reuse of other venues.",
+  "universe": [
+    "LINKUSDT",
+    "LTCUSDT",
+    "SOLUSDT",
+    "XRPUSDT"
+  ],
+  "source": "Public Binance monthly 1h Spot klines Jan 2024 through Oct 2026 inclusive. Verify each ZIP against its published SHA-256, exact symbol and month, time unit switch in Jan 2025, UTC hourly grid, OHLC and turnover. No previous use of these exact symbols found in this repository. Same calendar regimes as other assets, ex-post survivor selection, no guarantee of external novelty. No filling gaps or deleting weak assets. Archive missing or incomplete means affected contiguous evaluation unavailable. Retain all source metadata. Current public basic lot rules are proxies only.",
+  "split": "Use January 2024 as initial history. Development Feb–Jun 2024 and rolling Jul–Dec 2024, Jan–Jun 2025, no fitting or tuning. Freeze code before first holdout read. Separate single-use holdout from 2025-07-01 through 2026-10-31 inclusive, initialized once flat with prior history available. Also report full uninterrupted 2024-02-01 through 2026-10-31 paths with no reset after stops. Never pool paths or count a cost copy as new trades. No re-selection using holdout results.",
+  "clocks": "Every 00:00 and 12:00 UTC, preceding closed bars only. If flat and eligible, buy at open one full hour later. One long, no averaging, no re-entry at exit. Preschedule exit 10 hours after entry. If rejected buy, wait for a new signal. Retry blocked exit on later hours. Mark open terminal inventory net of modeled exit. Keep all signals, attempts, rejections and idle days.",
+  "models": {
+    "trend_pullback": "Close is above 7-day VWAP and 7-day price return is positive but 12h return negative. Rank by greatest 7-day return. Tests a temporary dip during broad price appreciation.",
+    "relative_recovery": "Prior 24h return ending two hours ago trails the four-asset median by at least 2 percentage points, then latest 2h price return is positive. Rank by greatest prior lag. No requirement about other assets moving up.",
+    "volume_expansion": "Last six complete hours total quote volume at least 1.5 times the median of the seven prior same UTC six-hour blocks. Last six-hour close in the top quarter of their nonflat range and above the first open. Rank by largest volume multiple."
+  },
+  "ties": "Alphabetical ascending on exact ties. All three are co-primary, no switching between them. Report every outcome.",
+  "sizing": "Simulated 100 USDT account. Per entry all-in debit cap min(20, 20% cash, cash minus 10, 0.30 divided by trailing 7-day hourly sample SD of log returns scaled by sqrt(10), floor volatility 0.015). Round down to lot. Min notional max(5, proxy minimum), max 25, cap 0.1% prior completed quote volume. Entry limited to 4 fills and 2 fees per day, exits prioritized, large sales split. Quote commission rounded up to supplied quote commission quantum. No transfer or deposit in this closed simulation.",
+  "frictions": "Each side assumes fee 10 bps, half-spread 2 bps, depth impact 3 bps and additional adverse slippage 5 bps on top of the explicit one-hour delay. Add adverse components once in price, then commission on notional. Double all four at stress. DEX gas inapplicable. Unknown actual costs, limits, fees in other currencies, partial or failed attempts and slippage remain unverified. No net external cash flows.",
+  "risk": "Daily loss 3%, conservative high-before-low liquidation equity permanent soft lock at 8% peak drawdown, limit 10%. Liquidate at earlier scheduled exit or after one whole hour from detection. No reset in a path. Safety halt does not guarantee a maximum realized loss.",
+  "metrics": "Compare all accounts to cash and each same-cost single-asset passive 20-debit hold entered at second open, residual in cash. Whole-account net total and daily geometric returns, max drawdown, closed cycles, PF, Sharpe (sqrt(365), sample SD daily, zero risk-free, at least 30 days), 7 and 30 day circular block one-sided 95% lower bounds on daily log growth transformed back, 20000 draws seed 20261228. Bonferroni denominator 268 = prior 244 plus 3 models x 2 costs x 2 bounds x 2 reported paths. Earlier development folds descriptive only. Repeated historical exploration and market dependence remain.",
+  "gate": "Screen all three jointly without retuning. Require each path and both cost cases to beat cash and all four capped passive controls, positive daily geometric return and both corrected bounds, PF >= 1.5, max DD <= 10%, >=100 closed cycles, no unresolved exits or lock. Unavailable never passes. Separate verified settlement, genuinely independent review and at least 90 prospective days still mandatory, H3 200 closes and H4 180 days if applicable. Research only, live disabled, zero funds."
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ARZ-BASE-TREND-CONFIRMATION-20261231-V1",
+  "base": "39ff216eace4c6c40ccef2d9e638c7fa5c1fb60b",
+  "scope": "Offline exploratory decision filter on previously seen simulations. No new sample, live strategy, journal or independent OOS.",
+  "hypothesis": "Pullback entries may avoid prolonged downtrends if a separate slow trend account already has material exposure. Veto mean-reversion entries without that confirmation. No alternative thresholds or parameter search.",
+  "signal": "At each archived mean-reversion buy opportunity t require the same-window normal-cost trend shadow position_value at bar start t-28800 (close t-14400) >= the existing minimum order USD 5. This leaves an entire 4h observation lag. Missing history means abstain. Never use a future outcome. Leave the shadow running when flat and skip the full rejected cycle. No forced end exit.",
+  "execution": "Base WETH/USDC only. Replay preserved next-open reference prices of the original opportunities. Reprice 20 USD notional, each fee, directional slippage and gas using Portfolio. Credit held units only at archived closes. Stop on malformed or missing marks, unmatched cycles, attempts or unsupported liquidity/stop path. Preserve 3% daily and 10% peak locks on available marks. No new quotes or claim of tradable liquidity, intrabar risk, mid-gap stops or independent signals.",
+  "paths": "Compare filtered vs unfiltered full 999 marks, no reset, show changes across 0:399,399:599,599:799,799:999. Separately replay saved final window at 1x and 2x to check old results, no extra holdout. Compare cash and archived normal $20 buy and hold marked open. Reprice stressed buy and hold from the archived opening fill economics and terminal mark. No fitted fold.",
+  "costs": "Normal 5 bps commission, 10 bps directional slippage and $0.01 gas each leg. Stress doubles all three. No Toobit data.",
+  "inference": "Total includes partial days. Midnight close marks for daily log growth and simple-return Sharpe (sample SD, 365, rf=0). 20000 circular draws each, seed 20261228, 7 and 30 day blocks, minimum four blocks, 0.05/512 one-sided with unused comparison capacity. Reuse earlier research, no global selection correction claimed.",
+  "rejection": "Reject unless each cost has positive full-account net and daily growth, beats cash, matched hold and unfiltered, positive corrected bounds for both blocks, at least 100 independent closes, PF >=1.5, DD <=10% and no unresolved risks. A diagnostic pass cannot qualify investment. No activation.",
+  "inputs": {
+    "configs/research.json": "8cfb8c9549c1be7a84e6fc282c14af7c02d6ea21986d5f1b5faeb750ac548fb4",
+    "reports/backtests/benchmarks.csv": "b9e6ffa2f45b1b17bb9470999ebb2e9578dd16be1087be6ef73c92b7ca15e61c",
+    "scripts/mission03_quant_reaudit.py": "9197a3a419e3dce834e7c1b8e5bec6c14251616616d710a68761a43c3761c2c6",
+    "reports/backtests/summary.csv": "25d5ccf029171ba16b7b87ce697110cabd53d4cb3fa8d43c3edf8ada9a2f502c"
+  },
+  "archive": "Use the pinned Mission 03 equity and closed trades. Additionally require the following SHA256 for the archived execution opportunities. Events must be the empty no_records CSV.",
+  "fills": {
+    "full_exploratory": "d51a67cefc4c5c80d159ccc6c7e5a6d4424390a2c7dcb8e661ee7af79b905921",
+    "final_holdout": "17966742101ea18b928fdd9e3696061f8ecbaeb112b2a0a1eeeb290db421b533",
+    "holdout_double_cost": "ff325cc77d7995fe56bada02adfa5bac85889330d677f532f5980fe3b8a88679"
+  },
+  "future": "Freeze a new ID after technical review, then require an untouched same-venue history with independently priced attempts and costs, rolling splits and prospective gates. Existing journals stay sealed."
+}

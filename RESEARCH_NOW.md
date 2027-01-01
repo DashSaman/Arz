@@ -1,6 +1,6 @@
 # ARZ RESEARCH NOW — single restart checkpoint
 
-**Latest supplemental research 2026-12-28 UTC (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
+**Latest supplemental research 2027-01-01 Tehran (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
 
 > **Start here before doing anything in Arz.** This is the entry point on `main` even when newer research work lives in unmerged draft branches. `PROJECT_STATUS.md` begins with the older 2026-10-13 MVP checkpoint and must not be mistaken for the latest research status.
 
@@ -8,6 +8,86 @@
 **Detailed Persian:** [docs/fa/research_current_checkpoint.md](docs/fa/research_current_checkpoint.md)  
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
+
+## 1 January 2027 Tehran | Liquidity ranking and staged sales
+
+Main `66d9c51`, unmerged PR #118. [English](docs/en/liquidity_rotation_20270101.md) · [فارسی](docs/fa/liquidity_rotation_20270101.md). Plan `7fcbcc3`, engine `235cf97`, original and transfer seals `efc05fc` and `b0bc72b`, separate sale check `6efafd7`, report `7b530ef`. With the four retained results, run `PYTHONPATH=src:. python scripts/strat01_liquidity_report.py --results ../Arz-Spot-Liquidity-20270101 --out ../Arz-liquidity-review-new` once per fresh output path. Both reports give the independent check, complete replay commands and hashes.
+
+Reject the registered strategy. From 100 simulated USDT, ordinary liquid/staged ended at 94.3088 on the original six pairs and 96.7778 on six different pairs. No pass in 84 historical paths or 14 post hoc checks. Preserving a saleable remainder fixed one stranded FIL example without improving ordinary balances. Retain the original results. Require independent order book, fee and execution evidence from the intended venue, technical review and a new experiment ID before further validation. Zero prospective days, financial NO-GO, live DISABLED, authorized capital zero.
+
+## 31 December 2026 Tehran | Paired residual volatility and blocked sales
+
+Main `66d9c51`, unmerged PR #118. [English](docs/en/residual_rotation_20261231.md) · [فارسی](docs/fa/residual_rotation_20261231.md). Protocol `47114eb`, engine and early data seal `cf179f4`, results `b9f759c`, review `2f0f34a`. With retained inputs and result run `PYTHONPATH=src:. python scripts/strat01_rotation_review.py --known ../Arz-Spot-Participation-20261231 --early ../Arz-Spot-Rotation-20261231 --output-dir ../Arz-rotation-review-new` with a fresh output path. Windows commands and hashes are in the reports.
+
+Reject all 30 historical paths. Fast ended at 96.6469 from 100 USDT across 1,279 continuous days at ordinary quote costs. One 1,602-hour AAVE position accounted for 77% of the apparent thin-case gain. Partial reductions can strand inventory. Keep the diagnostic separate from account returns. Require independent execution evidence and a reviewed new identifier before another experiment. No prospective credit, financial NO-GO, live DISABLED, authorized capital zero.
+
+## 31 December 2026 Tehran | Ten Bitcoin signals and fixed-quorum exclusions
+
+Main `66d9c51`, unmerged PR #118. [English](docs/en/btc_ten_20261231.md) · [فارسی](docs/fa/btc_ten_20261231.md). Plan `ccbda59`, code `1181609`, development seal `ede3a21`, diagnostics `a39f04a`, reader `9e7dac0`. With the two sealed local receipts, run `PYTHONPATH=src:. python scripts/strat01_btc_ten_review.py --private-inputs ../Arz-Spot-Models-20261231 --output-dir ../Arz-BTC-review-new` once per new directory. Both reports include Windows commands and hashes. A second offline run reproduced all three JSON results, CSV and HTML byte for byte.
+
+All 21 variants failed the exploratory screen. Across 853 scored days the maximum was six votes, below seven. Nine standalone models lost on the 730-day reserve at ordinary quote costs and Bayes stayed in cash. Two small post hoc gains on 2–3 closes trailed passive. Do not tune the threshold on this consumed period. Preserve evidence and require a distinct reviewed hypothesis, independent inputs and a new ID before any new experiment. No prospective credit, verified venue costs or profit. Real capital zero, live DISABLED, financial NO-GO.
+
+## 31 December 2026 Tehran | Offline Arena and one short Spot trade
+
+Main `66d9c51`, unmerged PR #118, code `ab91e2d`. [English](docs/en/arena_20261231.md) · [فارسی](docs/fa/arena_20261231.md). With retained local inputs run `python scripts/plot_reports.py --arena-inputs ../Arz-Spot-Horizons-20261231 --desk ../Arz-Arena-review.html` using a new output path. The two optional pinned Go outputs add the 40-second check. See the reports for their commands and hashes.
+
+One long Spot round trip on the four archived pairs, 50 virtual USDT, generous gross ceiling 59.440770 in 2023 and 51.914740 in 2026. No 3.3× result. Existing horizon replays match. Windows and simulated closes are separate. No paper credit or cost verification. Keep real capital zero, live DISABLED, financial NO-GO. Next evidence requires a reviewed distinct hypothesis and independent venue-specific observations.
+
+## 31 December 2026 Tehran | Four-hour and 24-hour cash target ruled out
+
+Main `66d9c51`, PR #118 research only. [English](docs/en/scalp_horizons_20261231.md) · [فارسی](docs/fa/scalp_horizons_20261231.md). Plan `ea7c54a`, inputs and implementation `a68f201`. Replay with `python ../Arz-Spot-Horizons-20261231/replay.py` in the Windows checkout with retained archives. Both reports have the direct commands and hashes.
+
+The sandbox starts with 10 USDT and permits at most one action per minute. A 6 minimum purchase and 25 maximum full sale bound terminal cash by 2,290 at four hours and 13,690 at 24 hours. The best available ordinary-cost 2026 challenges ended at 10.129602 and 9.868531. No doubled-cost win. The continuous path was unavailable from the first block. No retuning, real return, paper credit or Toobit inference. Keep the ordinary 10 reserve, live DISABLED, capital zero and financial NO-GO.
+
+## 31 December 2026 Tehran | Three six-hour Spot hypotheses rejected
+
+Main `66d9c51`, supplemental PR #118 only. See [English](docs/en/participation_20261231.md) · [فارسی](docs/fa/participation_20261231.md). Plan `84d9c97`, implementation `8c2b0c2`, development `a2f6f10`, final inputs `250c634`. With the retained private files on Windows, run `python ../Arz-Spot-Participation-20261231/replay.py` from the checkout. The reports include the direct commands, sample dates, cost assumptions, SHA-256 and all 36 results.
+
+The small-trade rule closed 112 reserved cycles. At assumed quote fees 100 simulated USDT became 105.346924 or 100.235578 at doubled cost. Its 147-cycle continuous path ended at 106.410696 or 99.623721. Base-fee residuals materially affect balances. No model cleared the gates. Every corrected lower bound was negative. Preserve the locks and all consumed data. Before further validation reconcile fees and residuals against independent same-venue settlement evidence. No automatic activation, no Toobit inference, zero qualifying days, actual net P&L unknown, financial NO-GO, live DISABLED, capital zero.
+
+## 31 December 2026 Tehran | Positive range replay fails qualification
+
+Main `66d9c51` adds a Base source-only observation with both candles ambiguous. Supplemental Binance Spot research remains on PR #118. Read the [range study](docs/en/range_release_20261231.md) · [فارسی](docs/fa/range_release_20261231.md). Plan `bf7e277`, implementation `20f79e7`, 210 archive pins and development receipt `ae65fc5`. Replay with retained private inputs from the repository using `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/strat01_range_release.py --final --private-inputs ../Arz-Spot-Range-20261231 --index-sha256 b34baa8485ee5d26d7d007b9657c7ede8546d4792c1edf2c0e3cbe9ad727349a --out "$out/final.json" && sha256sum "$out/final.json"`.
+
+The 100 USDT simulated reserved account ended at 112.16446512 or 112.02680362 under doubled assumptions. One TRX winner covered one ATOM loss. The daily risk lock on 4 December 2024 left 726 full days in cash. The continuous account closed 67 cycles and trailed capped TRX holding. Every corrected lower growth bound was negative. Reject V1, preserve the locks and do not refit on these results. Require a distinct preregistration, review, unused same-venue data and verified settlement before any separately authorized qualification run. No new activation, zero qualified days, unknown actual profit, financial NO-GO, live DISABLED and zero authorized capital.
+
+## 31 December 2026 Tehran | Four-hour rotation and three hourly rules rejected
+
+Main `39ff216`, supplemental research on PR #118 only. Start with the [observed virtual trials](docs/en/spot_session_20261231.md) · [فارسی](docs/fa/spot_session_20261231.md), [minute replication](docs/en/scalp_transfer_20261231.md) · [فارسی](docs/fa/scalp_transfer_20261231.md), and [hourly test](docs/en/binance_holdout_20261231.md) · [فارسی](docs/fa/binance_holdout_20261231.md). Each includes private replay commands and SHA-256 receipts.
+
+The eight-pair Binance Spot experiment ran from 02:02:10 to 06:02:11 UTC with 241 observations. The 10 USDT virtual account ended at 9.69357173 after six closes and 9.68144730 after four at doubled costs. Both locked. The separate ETH endpoint test ended at 10.025982959 and 9.999315968. The historical minute replication has no valid continuous path. All three hourly rules failed their reserved or uninterrupted screens. No durable profit, no confirmed actual costs, zero qualified days and no transfer to Toobit. Financial NO-GO, live DISABLED, authorized capital zero.
+
+Auditor `19776d6`, roster and kernel `2353fb6`, dashboard `0b446ba`, historical code `4fd13a7` / `03ca125`, independent Go verifier `b9482fe`. From the repository with retained private data, use `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/plot_reports.py --session-inputs ../Arz-Spot-Scalp-20261231 --terminal-sha256 d92bd337bf5a4e90ada10d7656b1d054add98c7a76410d5ac64b185b4f664d9f --studies .. --desk "$out/desk.html" && echo "$out/desk.html"`. This never collects new data. Do not select or refit on these results. Keep the existing journals and require technical review, a distinct preregistered hypothesis, unused same-venue observations and independently verified settlement before any new qualification attempt. No production change or automatic activation.
+
+## 31 December 2026 Tehran | Fixed seller-flow test rejected
+
+[English](docs/en/spot_flow_20261231.md) · [فارسی](docs/fa/spot_flow_20261231.md). Main `39ff216`, prior research `1fb4073`, plan `912ec64`, offline code `ed72913`. Reproduce with `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/strat01_spot_flow.py --private-inputs ../Arz-Spot-4h-20261231 --out "$out/flow.json" && sha256sum "$out/flow.json"`. Both reports record the pins and future validation protocol.
+
+The shared Binance Spot simulation closed 41 November cycles. Net loss 4.875% at assumed costs and 7.172% at doubled costs. Even removing costs at fixed debits and times left both paths below cash. The separate 999-minute sample was also negative. Reject the rule and do not retune on these data. No independent holdout, authenticated settlement or qualified prospective days. Require a distinct preregistration, independently sourced same-venue evidence and review. Financial NO-GO, live DISABLED, authorized capital zero.
+
+## 31 December 2026 Tehran | Arz learning path and cost attribution
+
+[English](docs/en/arz_learning_path_20261231.md) · [فارسی](docs/fa/arz_learning_path_20261231.md). Start with exercises 1–5. Main `39ff216`, prior result `7a09d92`, lesson plan `0d8dd92`, fixed-path diagnostic `6faf3cf`. Reproduce privately with `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/strat01_four_hour_spot.py --attribute --private-inputs ../Arz-Spot-4h-20261231 --out "$out/spot-attribution.json" && sha256sum "$out/spot-attribution.json"`. Both guides contain the source pins and expected output hash.
+
+The November BTC and ETH SMA20 accounts lost money before costs. Of 368 disjoint symbol windows across 184 shared times, only three beat cash and none beat both cash and matched hold at 10 + 5 bps per leg. Post hoc diagnosis only. Keep the rejection. Next require independent authorized same-venue observations, executable quotes and verified settlement before a new preregistered evaluation. No new paper days, financial NO-GO, live DISABLED, authorized capital zero.
+
+## 31 December 2026 Tehran | Binance Spot four-hour falsification
+
+[English](docs/en/four_hour_spot_20261231.md) · [فارسی](docs/fa/four_hour_spot_20261231.md). Main `39ff216`, frozen study `81a8232`, refinement `84fd812`, rotation check `03ba280`, code `c4f9393`. Reopen the private result using `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/plot_reports.py --spot-inputs ../Arz-Spot-4h-20261231 --desk "$out/spot.html" --lang fa && echo "$out/spot.html"`. Input pins, coverage and reproduction are in both reports.
+
+Public BTCUSDT and ETHUSDT minute samples cover November 2026 and 999 closed minutes ending 31 December 00:36 UTC. Zero successes from 10 to above 18,000 USDT across 87,442 symbol windows. Even free hindsight rotation through one shared cash budget falls short in all 43,721 synchronized windows under the 360-trip limit. Reject the SMA20 rule. Do not select or tune a winner on these data. No Toobit, TradingView or Base prices entered this study. No qualified days or verified costs. NO-GO, live DISABLED, authorized $0. Preserve prior experiments. Any new candidate needs distinct preregistration, independent same-venue observations, authenticated settlement and review.
+
+## 31 December 2026 Tehran | Four-hour range, paper reconciliation and Spot fee reserves
+
+[English](docs/en/offline_trading_desk_20261231.md) · [فارسی](docs/fa/offline_trading_desk_20261231.md). Main `39ff216`, freeze `4f8ea0f`, desk `7e31ecc`, settlement `f156b08`. POSIX export to a fresh private path with `out=$(mktemp -d) && PYTHONPATH=src:. python3 scripts/plot_reports.py --desk "$out/desk-v2.html" --lang fa && echo "$out/desk-v2.html"`. Select **Live disabled** to review coverage and target arithmetic.
+
+385 Base slots comprise 202 without saved requests, 58 without complete pairs despite requests, 82 late pairs and 43 timely pairs. Longest run 5/194. The optimistic single-trip range gives +2.93164% / +2.84430% on $20 of $100 at modeled 1× / 2×. Execution at extrema is unproved. No new candidate, real fee evidence, fills or qualifying days. Live DISABLED, $0, NO-GO. Require new independent same-venue observations and authenticated settlement evidence before a fresh reviewed experiment. Keep old journals sealed. Review selected overlaps with open PRs 112 and 113 before integration. No activation.
+
+## 31 December 2026 Tehran | Offline trading desk and rejected trend confirmation
+
+[English](docs/en/offline_trading_desk_20261231.md) · [فارسی](docs/fa/offline_trading_desk_20261231.md). Reviewed main `39ff216`, frozen rule `dc8286f`, code `6f00f56`. Run `PYTHONPATH=src:. python3 scripts/plot_reports.py --desk ../desk.html --lang fa` on POSIX with a fresh private output path. Never publish the embedded archive.
+
+Arz replays 24 saved accounts and separately displays 125/385 paired observations. No original 999-bar CSV. The filtered 999-mark Base replay returned +1.8418% / +1.2771% at 1× / 2×, only seven closes and negative adjusted lower bounds. A residual trend position vetoed all final-fold entries. A separate 200-mark start lost 0.6026% / 0.8412%. Reject the filter. Zero paper days, actual P&L unknown, authorized $0. Bounded signal reads change code identity. Preserve old journals, require technical review and a new ID before any new paper experiment. Next require independent same-venue observations and verified costs.
 
 ## 29 December 2026 Tehran | Verified registration publication, actual archive replay, settlement intake, 471-trade signal falsification; NO-GO
 

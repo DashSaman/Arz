@@ -1,0 +1,15 @@
+{
+  "id": "ARZ-4H-SPOT-1M-20261231-V1",
+  "parent": "c7915c674ebef2f1230a8152e3ae6ec7c6afb25f",
+  "purpose": "Attempt to falsify an extreme four-hour spot return. Exploratory, no activation, no spending or paper credit.",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "sources": "Separate public Spot 1m series only where permitted. Binance monthly 2026-11 UTC archive plus recent latest 1000 1m bars per symbol from the public market-data interface. An unavailable monthly archive may be evaluated on the fixed 2026-11-15 UTC first 1000 minutes via the documented market-data interface if allowed. No retries on access restrictions. Do not mix sources. TradingView is display-only. Blocked venues stay missing.",
+  "grid": "All rolling 240-minute windows, 1-minute stride. No imputed prices. Require positive volume and trade count, complete closed UTC bars in strict order. Deduplicate no observations. Latest means the last available complete window with receipt age reported. Count distinct nonoverlapping blocks separately.",
+  "test": "10 USDT to strictly above 18000 USDT (a nominal quote-unit comparison, no USD conversion). Compare cash, buy and hold from first open to last close and a fixed long-only SMA20 rule. Starting flat per independent challenge, buy when close exceeds mean of last 20 closes including that close, exit when at or below. Earliest order at open of bar i+2 from close of i. No new action on last bar. Liquidate on last close by prescheduled convention. No warmup outside window. No parameter tuning, asset switching or leverage.",
+  "cost": "For both hold and SMA, deduct 10 bps notional fee and 5 bps adverse execution per leg, then double both. Hypothetical full-allocation divisible spot without exchange filters, no real fill claim. Existing Arz reserve and risk limits unchanged. Report continuous same-rule replay separately without rolling resets.",
+  "ceiling": "Compute most favorable high/low single trip and an upper bound on final wealth over at most 360 nonoverlapping round trips per 4h window. Per window R=max(high/low) across its minutes. Raising each buy low by R makes same-minute adjusted round trips nonprofitable. Compute optimum adjusted cash and units with hindsight using highs for sells and adjusted lows for buys. Multiply adjusted terminal cash by R**360. Zero fees and no liquidity limit. If this exceeds target it is inconclusive, never an attained return.",
+  "decision": "Report all attempts, largest final values, counts above target and no extrapolation. A selected positive window cannot establish a repeatable strategy. Independent prospective evidence, verified venue, net costs, settlement, review and a new experiment remain mandatory."
+}

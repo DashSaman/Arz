@@ -1,0 +1,10 @@
+{
+  "id": "ARZ-BASE-FOUR-HOUR-ENVELOPE-20261231-V1",
+  "parent": "317a7b1c03fdfee2867d65c8dc104dd4be123f8b",
+  "archive_manifest_sha256": "98940d7c82787ea0afb283b73677507c6d45ad20ad786e1e12de4552ca1937d4",
+  "research_config_sha256": "8cfb8c9549c1be7a84e6fc282c14af7c02d6ea21986d5f1b5faeb750ac548fb4",
+  "scope": "Retrospective impossibility screen only. No new signal or candidate selection. Treat a four-hour interval as half-open. Do not impute missing bars or infer intrabar chronology.",
+  "hypothesis": "Even an oracle allowed to buy exactly at a retained WETH/USDC four-hour low and sell exactly at its high cannot multiply an unleveraged account 100-fold in a single such trip in this sample.",
+  "measure": "Use every distinct complete paired archive slot. Only the configured Base WETH/USDC pool determines this envelope. Report best full-allocation zero-friction high/low multiple and best all-equity return at fixed USD 20 notional on USD 100, adverse directional slippage and costs per leg at 1x and 2x. Ignore fill constraints and ordering only for the optimistic ceiling. Never chain overlapping or disconnected ranges.",
+  "rejection": "A high/low ratio >=100 anywhere falsifies this narrow impossibility statement. A qualifying range cannot prove feasibility. A missing slot tells nothing. No test credit, spending or extrapolation to other pairs, venues or multiple intrabar trips."
+}

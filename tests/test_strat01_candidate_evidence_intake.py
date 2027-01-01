@@ -59,7 +59,7 @@ class SyntheticNegative:
             self.p[label]={"phase":phase,"start_utc":utc(s),"end_utc":utc(e),"cycles":[
                 {"id":cycle,"buy_quote_id":refs[0],"sell_quote_id":refs[1]}],"days":days}
         self.p["paper_journal"]["paper_registration"]={"registered_utc":utc(end+m.DAY),
-            "historical_reviewed_utc":utc(end),"oos_ledger_sha256":None,
+            "historical_reviewed_utc":utc(end+timedelta(seconds=30)),"oos_ledger_sha256":None,
             "historical_review_receipt_sha256":self.proof("synthetic_oos_review"),
             "paper_registration_receipt_sha256":self.proof("synthetic_paper_registration")}
         self.p["independent_review"]={"reviewer_id":"SYNTHETIC_SELF_ATTESTATION","reviewed_utc":utc(pe+m.DAY),
@@ -180,6 +180,69 @@ class TestIntake(unittest.TestCase):
         self.fixture.p["native_source"]["records"][0]["notional"]="24.85"
         self.rejected("ACCOUNT_CAP_RESERVE_OR_PROCEEDS")
 
+    def two_intraday_cycles(self):
+        # A loss followed by a recovery. Both ledgers end close to their opening cash.
+        p = self.fixture.p
+        quotes = p["native_source"]["records"]
+        quotes[1]["notional"] = "10"
+        book = p["oos_ledger"]
+        again = {"id": "second", "buy_quote_id": "buy2", "sell_quote_id": "sell2"}
+        book["cycles"].append(again)
+        for leg, amount in zip(quotes[:2], ("10", "20")):
+            item = deepcopy(leg)
+            item["id"] = again[item["side"].lower() + "_quote_id"]
+            item["cycle_id"] = again["id"]
+            item["notional"] = amount
+            item["source_sha256"] = self.fixture.proof(item["id"])
+            for clock in ("signal_utc", "observed_utc"):
+                item[clock] = utc(m.utc(item[clock]) + timedelta(hours=2))
+            quotes.append(item)
+        for day in book["days"]:
+            for mode, value in (("base", "99.6"), ("stress", "99.2")):
+                day[mode] = {"low": value, "high": value, "close": value}
+        first = book["days"][0]
+        for mode in ("base", "stress"):
+            first[mode]["high"] = "100"
+        return first
+
+    def test_base_cannot_hide_intraday_loss_behind_recovery(self):
+        self.two_intraday_cycles()
+        self.rejected("REALIZED_EQUITY_OUTSIDE_DAILY_ENVELOPE")
+
+    def test_stress_must_cover_its_own_settlements(self):
+        first = self.two_intraday_cycles()
+        first["base"]["low"] = "89.8"
+        first["stress"]["low"] = "89.8"
+        self.rejected("REALIZED_EQUITY_OUTSIDE_DAILY_ENVELOPE")
+
+    def test_recovered_loss_is_in_drawdown_even_with_near_flat_close(self):
+        first = self.two_intraday_cycles()
+        first["base"]["low"] = "89.8"
+        first["stress"]["low"] = "89.6"
+        self.fixture.write()
+        out = m.intake(self.fixture.root)
+        self.assertFalse(out["capital_authorization"])
+        self.assertEqual(out["qualified_prospective_days"], 0)
+        for mode, frac in (("base", ".102"), ("stress", ".104")):
+            row = out["oos_diagnostics"][mode]
+            self.assertEqual(m.Decimal(row["conservative_possible_drawdown"]), m.Decimal(frac))
+
+    def test_midnight_settlement_belongs_to_next_day(self):
+        sale = self.fixture.p["native_source"]["records"][1]
+        days = self.fixture.p["oos_ledger"]["days"]
+        midnight = days[1]["day_utc"]
+        sale["observed_utc"] = midnight
+        sale["signal_utc"] = utc(m.utc(midnight) - timedelta(seconds=60))
+        days[0]["inventory_mark"]={"observed_utc":midnight,"price_quote_per_base":"20",
+                                   "source_sha256":self.fixture.proof("oos-midnight")}
+        for mode,value in (("base","99.9"),("stress","99.8")):
+            days[0][mode].update(low=value, close=value)
+            days[1][mode]["high"] = value
+        self.fixture.write()
+        result = m.intake(self.fixture.root)
+        self.assertEqual(result["oos_diagnostics"]["base"]["ending_marked_equity"], "98.8")
+        self.assertFalse(result["capital_authorization"])
+
     def test_false_flat_mark_rejected(self):
         d=self.fixture.p["oos_ledger"]["days"][0]["base"]
         d["close"]="99"
@@ -224,6 +287,61 @@ class TestIntake(unittest.TestCase):
     def test_fake_review_pass_extra_field_rejected(self):
         self.fixture.p["independent_review"]["approved"]=True
         self.rejected("INVALID_REVIEW_SCHEMA")
+
+    def test_idle_cash_day_cannot_have_a_fictitious_range(self):
+        self.fixture.p["paper_journal"]["days"][1]["base"]["high"]="1000"
+        self.rejected("UNEXPLAINED_FLAT_DAY_RANGE")
+
+    def test_review_cannot_precede_the_last_observed_oos_close(self):
+        p=self.fixture.p
+        p["paper_journal"]["paper_registration"]["historical_reviewed_utc"]=p["protocol"]["oos_end"]
+        self.rejected("PAPER_PREREQUISITE_REVIEW_CHRONOLOGY")
+
+    def overnight(self):
+        p=self.fixture.p
+        days=p["paper_journal"]["days"]
+        end=m.utc(days[1]["day_utc"])
+        sell=p["native_source"]["records"][3]
+        sell.update(signal_utc=utc(end+timedelta(seconds=30)),
+                    observed_utc=utc(end+timedelta(seconds=90)))
+        for key,value in (("base","99.9"),("stress","99.8")):
+            days[0][key].update(close=value,low=value)
+            days[1][key]["high"]=value
+        return days[0]
+
+    def test_open_inventory_needs_native_price(self):
+        self.overnight()
+        self.rejected("MISSING_OR_UNEXPECTED_INVENTORY_MARK")
+
+    def add_mark(self):
+        day=self.overnight()
+        day["inventory_mark"]={"observed_utc":self.fixture.p["paper_journal"]["days"][1]["day_utc"],
+                               "price_quote_per_base":"20","source_sha256":self.fixture.proof("mark")}
+        return day
+
+    def test_overnight_reconciles_both_costs_without_day_credit(self):
+        self.add_mark()
+        self.fixture.write()
+        output=m.intake(self.fixture.root)
+        self.assertEqual(output["qualified_prospective_days"],0)
+        for key in ("base","stress"):
+            diag=output["paper_diagnostics"][key]
+            self.assertEqual(diag["marked_inventory_days"],1)
+            self.assertEqual(diag["flat_inactive_days"],118)
+
+    def test_unreconciled_held_stress_mark_rejected(self):
+        self.add_mark()["stress"]["close"]="99.9"
+        self.rejected("INVENTORY_MARK_RECONCILIATION")
+
+    def test_repeated_mark_source_rejected(self):
+        day=self.add_mark()
+        day["inventory_mark"]["source_sha256"]=day["source_receipt_sha256"]
+        self.rejected("REUSED_INVENTORY_RECEIPT")
+
+    def test_late_inventory_mark_rejected(self):
+        day=self.add_mark()
+        day["inventory_mark"]["observed_utc"]=day["first_seen_utc"]
+        self.rejected("INVALID_INVENTORY_MARK_CLOCK")
 
     def test_missing_proof_bytes_rejected(self):
         h=self.fixture.p["protocol"]["registration_receipt_sha256"]

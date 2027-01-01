@@ -184,30 +184,39 @@ def _buy_budget(book,budget,rate,buy_fee_asset):
     return qty,gross,used,base_fee,quote_fee,cost(gross)
 
 
-def paired_taker(book_buy,book_sell,budget,rate_buy,rate_sell,buy_fee_asset):
+def paired_taker(book_buy,book_sell,budget,rate_buy,rate_sell,buy_fee_asset,sell_fee_asset="QUOTE"):
     """Hypothetical paired taker model; no real venue quote, order, fill or net proof."""
     require(type(book_buy) is Book and type(book_sell) is Book,"INVALID_SPOT_BOOK_INPUT")
     rb,rs=book_buy.rules,book_sell.rules
     require((rb.symbol,rb.base_asset,rb.quote_asset)==(rs.symbol,rs.base_asset,rs.quote_asset),"PAIR_IDENTITY_MISMATCH")
     require(type(budget) is Fraction and 0<budget<=MAX_RESEARCH_BUDGET and aligned(budget,rb.quote_quantum),"INVALID_OR_UNALIGNED_RESEARCH_BUDGET")
     require(all(type(x) is Fraction and 0<=x<=Fraction(1,10) for x in (rate_buy,rate_sell)),"UNBOUNDED_HYPOTHETICAL_FEE")
-    require(buy_fee_asset in ("BASE","QUOTE"),"UNKNOWN_HYPOTHETICAL_FEE_ASSET")
+    require(buy_fee_asset in ("BASE","QUOTE") and sell_fee_asset in ("BASE","QUOTE"),"UNKNOWN_HYPOTHETICAL_FEE_ASSET")
     qty,gross,used,bfee,qfee,debit=_buy_budget(book_buy,budget,rate_buy,buy_fee_asset)
-    shadow=qty-bfee;sqty=floorq(shadow,rs.qty_step);dust=shadow-sqty
+    shadow=qty-bfee
+    # A base-denominated sell fee must come from the remaining inventory.
+    # First round the available balance down to the sell precision. Since a
+    # lot is a multiple of that quantum, ceil(fee) then still fits exactly.
+    base_rate=rate_sell if sell_fee_asset=="BASE" else Fraction(0)
+    sqty=floorq(floorq(shadow,rs.base_quantum)/(1+base_rate),rs.qty_step)
+    sell_base_fee=ceilq(sqty*base_rate,rs.base_quantum)
+    dust=shadow-sqty-sell_base_fee
+    require(dust>=0,"INSUFFICIENT_BASE_FOR_SELL_FEE")
     require(sqty>0,"SELL_DUST_BELOW_LOT")
     sg,sused=walk(book_sell.bids,sqty);rule_check(book_sell,sqty,sg,"SELL",sused)
-    sf=ceilq(sg*rate_sell,rs.quote_quantum);scredit=floorq(sg,rs.quote_quantum)-sf
+    sf=ceilq(sg*rate_sell,rs.quote_quantum) if sell_fee_asset=="QUOTE" else Fraction(0)
+    scredit=floorq(sg,rs.quote_quantum)-sf
     require(scredit>=0,"SELL_FEE_EXCEEDS_PROCEEDS")
     final_cash=budget-debit+scredit;conditional_delta=final_cash-budget
     return {"classification":"HYPOTHETICAL_TAKER_BOOK_WALK_NOT_FILL_OR_VERIFIED_COST", "buy_fee_asset_assumption":buy_fee_asset,
-            "sell_fee_asset_assumption":"QUOTE","rate_buy_fraction":str(rate_buy),"rate_sell_fraction":str(rate_sell),
+            "sell_fee_asset_assumption":sell_fee_asset,"rate_buy_fraction":str(rate_buy),"rate_sell_fraction":str(rate_sell),
             "rounding_assumption":"Per-leg gross quote rounded up BUY/down SELL and scenario commissions rounded up to supplied quanta; actual fee asset/rounding unknown.",
             "budget_quote":exact(budget),"buy":{**_shortfall(book_buy,"BUY",qty,gross,used),
                 "modeled_gross_quote_debit_before_commission":exact(ceilq(gross,rb.quote_quantum)),
                 "modeled_quote_commission":exact(qfee),"modeled_base_commission":exact(bfee),"modeled_total_quote_debit":exact(debit),
                 "quoted_shadow_base_after_assumed_buy_fee":exact(shadow)},
             "sell":{**_shortfall(book_sell,"SELL",sqty,sg,sused),"modeled_gross_quote_credit_before_commission":exact(floorq(sg,rs.quote_quantum)),
-                "modeled_quote_commission":exact(sf),"modeled_quote_credit_after_commission":exact(scredit)},
+                "modeled_base_commission":exact(sell_base_fee),"modeled_quote_commission":exact(sf),"modeled_quote_credit_after_commission":exact(scredit)},
             "unspent_quote_after_buy":exact(budget-debit),"remaining_base_dust_unvalued":exact(dust),"hypothetical_quote_cash_after_pair":exact(final_cash),
             "hypothetical_quote_cash_delta_after_modeled_commissions_not_all_costs":exact(conditional_delta),
             "basic_price_lot_notional_filters_compatible":True,"full_market_order_rules_verified":False,
