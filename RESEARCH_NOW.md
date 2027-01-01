@@ -1,6 +1,6 @@
 # ARZ RESEARCH NOW — single restart checkpoint
 
-**Latest supplemental research 2026-12-31 Tehran (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
+**Latest supplemental research 2027-01-01 Tehran (base control checkpoint 2026-10-31) · STRAT-01 IN PROGRESS, WAL-01 PARTIAL · Financial NO-GO · Live trading DISABLED**
 
 > **Start here before doing anything in Arz.** This is the entry point on `main` even when newer research work lives in unmerged draft branches. `PROJECT_STATUS.md` begins with the older 2026-10-13 MVP checkpoint and must not be mistaken for the latest research status.
 
@@ -8,6 +8,12 @@
 **Detailed Persian:** [docs/fa/research_current_checkpoint.md](docs/fa/research_current_checkpoint.md)  
 **Detailed English:** [docs/en/research_current_checkpoint.md](docs/en/research_current_checkpoint.md)  
 **Offline consistency check:** `PYTHONPATH=src:. python scripts/verify_research_control.py`
+
+## 1 January 2027 Tehran | Liquidity ranking and staged sales
+
+Main `66d9c51`, unmerged PR #118. [English](docs/en/liquidity_rotation_20270101.md) · [فارسی](docs/fa/liquidity_rotation_20270101.md). Plan `7fcbcc3`, engine `235cf97`, original and transfer seals `efc05fc` and `b0bc72b`, separate sale check `6efafd7`, report `7b530ef`. With the four retained results, run `PYTHONPATH=src:. python scripts/strat01_liquidity_report.py --results ../Arz-Spot-Liquidity-20270101 --out ../Arz-liquidity-review-new` once per fresh output path. Both reports give the independent check, complete replay commands and hashes.
+
+Reject the registered strategy. From 100 simulated USDT, ordinary liquid/staged ended at 94.3088 on the original six pairs and 96.7778 on six different pairs. No pass in 84 historical paths or 14 post hoc checks. Preserving a saleable remainder fixed one stranded FIL example without improving ordinary balances. Retain the original results. Require independent order book, fee and execution evidence from the intended venue, technical review and a new experiment ID before further validation. Zero prospective days, financial NO-GO, live DISABLED, authorized capital zero.
 
 ## 31 December 2026 Tehran | Paired residual volatility and blocked sales
 
